@@ -8,9 +8,9 @@ export const whyNothingWorksAfterEveryDiet: Article = {
   category: "Weight",
   publishedAt: "2026-11-28",
   image: "/images/blog/why-nothing-works-after-every-diet.webp",
-  imageAlt: "A white plate with only a few peas, circled by a measuring tape and a fork",
-  imageCredit: "Photo: Elena Leya, Unsplash",
-  imageSource: "https://unsplash.com/photos/a-white-plate-topped-with-peas-and-measuring-tape-kQs6Z3SJEns",
+  imageAlt: "A woman resting her head on her hand, looking weary, behind a basket of fruit and vegetables",
+  imageCredit: "Photo: Dharma Saputra, Unsplash",
+  imageSource: "https://unsplash.com/photos/a-girl-sitting-at-a-table-with-a-basket-of-fruit-and-vegetables-BUDM2ApittE",
   blocks: [
     { kind: "p", text: "I hear this sentence almost every week. It usually comes out quietly, sometimes with a small laugh, as if the person is a little embarrassed to say it." },
     { kind: "p", text: "\"Ma'am, I've tried everything. Keto, intermittent fasting, the soup diet, the one my cousin did before her wedding. Nothing works for me.\" And then, almost always, the next sentence: \"You can be as strict as you want with me. I'm ready.\"" },

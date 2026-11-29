@@ -4,8 +4,8 @@ Featured images for the blog articles in `public/images/blog/`. They come from U
 
 | File (`public/images/blog/`) | Article | Photo author | Licence | Photo page |
 | --- | --- | --- | --- | --- |
-| `why-nothing-works-after-every-diet.webp` | "I've tried every diet and nothing works." | Elena Leya | Unsplash License | https://unsplash.com/photos/a-white-plate-topped-with-peas-and-measuring-tape-kQs6Z3SJEns |
-| `nutrition-is-not-weight-loss.webp` | Nutrition is not weight loss | Anna Pelzer | Unsplash License | https://unsplash.com/photos/bowl-of-vegetable-salads-IGfIGP5ONV0 |
+| `why-nothing-works-after-every-diet.webp` | "I've tried every diet and nothing works." | Dharma Saputra | Unsplash License | https://unsplash.com/photos/a-girl-sitting-at-a-table-with-a-basket-of-fruit-and-vegetables-BUDM2ApittE |
+| `nutrition-is-not-weight-loss.webp` | Nutrition is not weight loss | Elena Leya | Unsplash License | https://unsplash.com/photos/a-white-plate-topped-with-peas-and-measuring-tape-kQs6Z3SJEns |
 | `ripple-effect-of-eating-right.webp` | The Ripple Effect | Koen Emmers | Unsplash License | https://unsplash.com/photos/water-drop-on-body-of-water-Da1Wv-XC43k |
 | `lose-weight-without-giving-up-indian-food.webp` | Losing weight without giving up dal-chawal | Sannidhishetty | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dal_Chawal.jpg |
 | `why-you-bloat-five-everyday-habits.webp` | Your bloating isn't random | PagesAndPathsPH | CC0 (public domain dedication) | https://commons.wikimedia.org/wiki/File:Herbal_Tea_01.jpg |
@@ -17,5 +17,5 @@ Featured images for the blog articles in `public/images/blog/`. They come from U
 
 Notes:
 - Files were resized to 1200 px wide and converted to WebP (quality 82). Nothing else was changed.
-- Photos of people (gut, perimenopause) have no model release on record. Mukta to confirm she is happy with them, or swap for object photos.
+- Photos of people (first article, gut, perimenopause) have no model release on record. Mukta to confirm she is happy with them, or swap for object photos.
 - The PMOS image looks like a rendered picture, not a camera photo. Check it before launch.
