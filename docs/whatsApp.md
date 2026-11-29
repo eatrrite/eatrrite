@@ -52,7 +52,7 @@ The test buttons open www.eatrrite.com (the templates hold the live domain).
 
 1. **Sending number.** Never register a WhatsApp Business **app** number straight on the Cloud API: it stops working in the app. Use **coexistence** to keep +91 96398 77483 in both the app and the API: app version 2.24.17 or later, used in the app for at least 7 days, app opened at least every 14 days. Most sources say it goes through Meta's Embedded Signup with a Tech Provider, not a plain developer app; confirm during setup. If it does not work, use a second number that is not on WhatsApp.
 2. In **Mukta's** business portfolio: a WhatsApp Business account with her number connected, display name "Eat Rrite" approved, a payment method in Billing Hub.
-3. Create the same 6 templates there, exactly as in `messages.md`, and wait until all are Active. Templates do not move between accounts.
+3. Create the same 6 templates there, with the same names, exactly as in `messages.md`, and wait until all are Active. Templates do not move between accounts.
 4. A system user in her portfolio with a never-expiring token (`whatsapp_business_messaging`, `whatsapp_business_management`).
 5. On the host (and `.env.local` if testing live locally):
    ```

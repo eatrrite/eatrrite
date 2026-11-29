@@ -9,7 +9,7 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [x] **Data:** Neon Postgres from `db/migrations/001_initial.sql` (`database.md`); site copy in Cosmic with a JSON fallback and a publish webhook (`cosmic.md`)
 - [x] **SEO:** the brief's titles and descriptions, one H1 per page, clean slugs with 301s from the old `.php` addresses, www as the one address, sitemap, robots, canonicals, `en-IN`, share card, favicons; Organization, Person, Service, BreadcrumbList and home FAQPage data; Search Console verified and sitemap submitted on 19 Nov 2026 (`seo.md`)
 - [x] **Brief fixes:** tap-to-call and mail, hours line, sticky WhatsApp and Book bar, WhatsApp message per page, footer year and disclaimer, and the home, About (Credentials & Media), program, pricing, booking (consent tick, line under the pay button), contact and blog fixes
-- [x] **Speed:** home on Lighthouse mobile from 44 to 82, accessibility 100 (CSS reveals, GSAP and toasts loaded late, only the first hero image at load)
+- [x] **Speed:** home scores 100 on Lighthouse for performance, accessibility, best practices and SEO; performance was 44 (CSS reveals, GSAP and toasts loaded late, only the first hero image at load)
 - [x] **Google Business Profile:** run from the marketing account; the site shows the same 4.7★
 ## Checks and approvals
 - [ ] Full test booking in the browser: Razorpay test card, booking in the admin, questionnaire, a real Meet link and calendar event, the three emails; then a failed payment, a cancelled checkout and a Meet failure
@@ -51,7 +51,7 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [x] Build the sender beside the emails: 6 templates (booking, reminder, Meet link, team booking with "Today's appointments", enquiry received, team enquiry)
 - [x] Test setup (27 Nov 2026): Farhan's Meta app and test number (+1 555 168 8902), recipient 7993896266 verified, system-user token and phone number ID in `.env.local`, Graph API v25.0, 6 templates submitted for review
 - [x] Template fix 1 (28 Nov 2026): the Meet button in `meet_link_ready` and `admin_new_booking` was saved as `https://meet.google.com/%7B%7B1%7D%7D{{1}}`. Recreated by API as `consultation_meet_link` and `admin_booking_alert` with `https://meet.google.com/{{1}}` (a deleted name is blocked for 30 days); code and docs use the new names
-- [ ] Delete `meet_link_ready` and `admin_new_booking` in WhatsApp Manager (the token cannot delete)
+- [x] Old `meet_link_ready` and `admin_new_booking` deleted in WhatsApp Manager (28 Nov 2026). The six names in `messages.md` are final, on the test account and Mukta's account alike
 - [x] Template fix 2 (27 Nov 2026): `admin_new_enquiry` has no button (Meta rejects `wa.me` links); body ends "Any message they wrote is in the team email."; Active
 - [ ] Before testing: all 6 templates Active (`consultation_meet_link` and `admin_booking_alert` in review since 28 Nov 2026)
 - [ ] Local test (28 Nov 2026), on the test number with 7993896266 as team and customer: one booking (`booking_confirmed`, questionnaire → `consultation_meet_link` and `admin_booking_alert`), one contact enquiry (`admin_new_enquiry`, `enquiry_received`), one reminder after 3 hours; then commit and push

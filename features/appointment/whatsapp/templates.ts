@@ -38,9 +38,9 @@ export function questionnaireReminderMessage(data: BookingMessageData): WhatsApp
 }
 
 // consultation_meet_link: {{1}} first name, {{2}} date, {{3}} time. Button 0 ends in the Meet code.
-export function meetLinkReadyMessage(data: BookingMessageData, code: string): WhatsAppMessage {
+export function consultationMeetLinkMessage(data: BookingMessageData, code: string): WhatsAppMessage {
   return {
-    template: WHATSAPP_TEMPLATES.meetLinkReady,
+    template: WHATSAPP_TEMPLATES.consultationMeetLink,
     bodyParams: [greetingName(data), data.displayDate, data.displayTime],
     buttons: [{ index: 0, text: code }],
   };
@@ -48,9 +48,9 @@ export function meetLinkReadyMessage(data: BookingMessageData, code: string): Wh
 
 // admin_booking_alert: {{1}} name, {{2}} program, {{3}} date, {{4}} time, {{5}} mobile.
 // Button 0 ends in the Meet code; button 1 (Today's appointments) is fixed in the template.
-export function adminNewBookingMessage(data: BookingMessageData, code: string): WhatsAppMessage {
+export function adminBookingAlertMessage(data: BookingMessageData, code: string): WhatsAppMessage {
   return {
-    template: WHATSAPP_TEMPLATES.adminNewBooking,
+    template: WHATSAPP_TEMPLATES.adminBookingAlert,
     bodyParams: [data.name, data.service, data.displayDate, data.displayTime, data.phone],
     buttons: [{ index: 0, text: code }],
   };

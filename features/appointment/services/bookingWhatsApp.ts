@@ -1,7 +1,7 @@
 import "server-only";
 import { bookingMessageData } from "@/features/appointment/services/bookingMessageData";
 import {
-  adminNewBookingMessage, bookingConfirmedMessage, meetCode, meetLinkReadyMessage, questionnaireReminderMessage,
+  adminBookingAlertMessage, bookingConfirmedMessage, consultationMeetLinkMessage, meetCode, questionnaireReminderMessage,
 } from "@/features/appointment/whatsapp/templates";
 import { sendWhatsAppMessage, sendWhatsAppToTeam } from "@/services/whatsapp";
 
@@ -32,7 +32,7 @@ export async function sendMeetLinkWhatsApp(appointmentId: string): Promise<boole
     console.warn(`WhatsApp skipped (no Google Meet link): consultation_meet_link, appointment ${appointmentId}`);
     return false;
   }
-  return sendWhatsAppMessage(data.phone, meetLinkReadyMessage(data, code));
+  return sendWhatsAppMessage(data.phone, consultationMeetLinkMessage(data, code));
 }
 
 // Team, after the questionnaire: the new consultation, to every WHATSAPP_ADMIN_NUMBERS number.
@@ -44,5 +44,5 @@ export async function sendAdminBookingWhatsApp(appointmentId: string): Promise<b
     console.warn(`WhatsApp skipped (no Google Meet link): admin_booking_alert, appointment ${appointmentId}`);
     return false;
   }
-  return sendWhatsAppToTeam(adminNewBookingMessage(data, code));
+  return sendWhatsAppToTeam(adminBookingAlertMessage(data, code));
 }

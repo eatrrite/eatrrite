@@ -37,7 +37,7 @@ So: **6 WhatsApp templates**, **6 email templates**, **12 send functions** (one 
 
 ## WhatsApp templates to create in Meta
 
-Create each template once per WhatsApp Business account: once on the test account now, again on Mukta's account at go-live (templates do not move between accounts). Copy every value exactly; the name, language, number of variables and button order must match the code.
+Create each template once per WhatsApp Business account: once on the test account now, again on Mukta's account at go-live (templates do not move between accounts). The six names below are final on every account; never reuse the retired `meet_link_ready` or `admin_new_booking`. Copy every value exactly; the name, language, number of variables and button order must match the code.
 
 ### How to create one (same for all six)
 
