@@ -8,9 +8,9 @@ export const nutritionIsNotWeightLoss: Article = {
   category: "Mind & Lifestyle",
   publishedAt: "2026-11-28",
   image: "/images/blog/nutrition-is-not-weight-loss.webp",
-  imageAlt: "A bowl of healthy lentil salad with carrots, greens and herbs",
-  imageCredit: "Photo: James Sutton, CC0, Wikimedia Commons",
-  imageSource: "https://commons.wikimedia.org/wiki/File:Healthy_Lentil_Salad_(Unsplash).jpg",
+  imageAlt: "A full, colourful bowl of vegetables, avocado and chickpeas",
+  imageCredit: "Photo: Anna Pelzer, Unsplash",
+  imageSource: "https://unsplash.com/photos/bowl-of-vegetable-salads-IGfIGP5ONV0",
   blocks: [
     { kind: "p", text: "Somewhere along the way, two words got stuck together." },
     { kind: "p", text: "Say nutrition to most people today and they hear weight loss. Say nutritionist and they picture someone with a weighing scale and a list of things you're no longer allowed to eat." },

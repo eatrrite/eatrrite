@@ -8,9 +8,9 @@ export const rippleEffectOfEatingRight: Article = {
   category: "Mind & Lifestyle",
   publishedAt: "2026-11-28",
   image: "/images/blog/ripple-effect-of-eating-right.webp",
-  imageAlt: "A fingertip touching calm blue water, sending rings across the surface",
-  imageCredit: "Photo: Agustín Ruiz from Mendoza, Argentina, CC BY 2.0, Wikimedia Commons",
-  imageSource: "https://commons.wikimedia.org/wiki/File:Espejo_(3207185886).jpg",
+  imageAlt: "A single drop falling into still water, sending rings outwards",
+  imageCredit: "Photo: Koen Emmers, Unsplash",
+  imageSource: "https://unsplash.com/photos/water-drop-on-body-of-water-Da1Wv-XC43k",
   blocks: [
     { kind: "p", text: "Drop a small stone into still water and watch. The stone disappears in a second, but the circles keep moving outwards, wider and wider, long after it has sunk." },
     { kind: "p", text: "Years ago, when I was first writing about Eat Rrite, I gave a name to something I kept seeing in my clients' lives. I called it the Ripple Effect. It's a phrase I hold very close to my heart, because it explains what I do better than any qualification on my wall." },
