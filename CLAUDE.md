@@ -2,7 +2,8 @@
 
 Client work for Mukta Patil on www.eatrrite.com: fixes, SEO, speed and automation, not a redesign.
 
-- Client brief: `docs/eatrrite-developer-brief.pdf` (source of truth, with exact copy-paste text)
+- Client brief: `docs/blogs/eatrrite-developer-brief.pdf` (source of truth, with exact copy-paste text)
+- Blog article text: `docs/blogs/Eat Rrite Blogs - Set 1.pdf` (10 articles, source of truth for blog copy)
 - The Next.js app is the project root (the PHP site was removed; it lives on in git history).
 - Tick items off in `docs/tasks.md` as they are done, and wait for approval between phases.
 - Before handover: Apps Script moves to marketing.eatrrite@gmail.com, emails and reminders tested, Razorpay in live mode, then one real live booking (see `docs/tasks.md`)

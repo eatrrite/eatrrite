@@ -1,6 +1,6 @@
 # Eat Rrite: Requirements
 
-Client work for Mukta Patil on www.eatrrite.com: fixes, SEO, speed and automation from her developer brief (`eatrrite-developer-brief.pdf`), on a Next.js rebuild of the PHP site. The PHP site was removed from the repo in November 2026; it stays in git history, and its secrets and booking files are in a private backup outside the repo. Work list: `tasks.md`; code rules: `RULES.md`.
+Client work for Mukta Patil on www.eatrrite.com: fixes, SEO, speed and automation from her developer brief (`docs/blogs/eatrrite-developer-brief.pdf`), on a Next.js rebuild of the PHP site. The PHP site was removed from the repo in November 2026; it stays in git history, and its secrets and booking files are in a private backup outside the repo. Work list: `tasks.md`; code rules: `RULES.md`.
 
 ## Client rules
 
