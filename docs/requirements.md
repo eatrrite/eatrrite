@@ -72,6 +72,8 @@ The order never changes. Rules and settings: `appointment-rules.md`.
 
 `.env.local`, never committed; `.env.example` lists the names; the host has the same names. Database setup: `database.md`.
 
+**Vercel:** set these in Project Settings → Environment Variables (Production), then redeploy. Only the three `WHATSAPP_*` keys are optional: without them the site works and WhatsApp messages are skipped with a log line (`messages.md`). The other names in the table are needed for booking, payment, email and admin.
+
 | Name | Value |
 | --- | --- |
 | `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, `ADMIN_EMAILS` | Neon and admin sign-in |
