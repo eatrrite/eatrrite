@@ -16,6 +16,8 @@ export const ROUTES = {
 
 export const programPath = (slug: string) => `${ROUTES.programs}/${slug}`;
 
+export const blogPath = (slug: string) => `${ROUTES.blog}/${slug}`;
+
 
 export const confirmedPath = (appointmentId: string) =>
   `${ROUTES.appointmentConfirmed}?appointmentId=${appointmentId}`;

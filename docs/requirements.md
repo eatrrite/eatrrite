@@ -38,7 +38,7 @@ Client work for Mukta Patil on www.eatrrite.com: fixes, SEO, speed and automatio
 | --- | --- |
 | `app/(site)/`, `app/admin/`, `app/api/` | Public pages; admin sign-in and panel; slots, appointments, payments, reminder cron, auth, Cosmic webhook |
 | `components/` | UI by page, layout, shared parts, shadcn `ui/` |
-| `features/` | `appointment/` (all booking code), `contact/` (contact form messages), `admin/`, `auth/` (Neon Auth), `cms/` (Cosmic) |
+| `features/` | `appointment/` (all booking code), `contact/` (contact form messages), `admin/`, `auth/` (Neon Auth), `blog/` (the articles in `content/` and their listing and pages until they move to Cosmic), `cms/` (Cosmic) |
 | `emails/` | The shared email look; each feature's wording is in its `emails/templates.ts` |
 | `config/` | Environment getters (`env.ts`) and the 301 list (`redirects.ts`) |
 | `constants/` | Brand, routes, WhatsApp links, and the page copy JSON that seeded Cosmic and is its fallback |

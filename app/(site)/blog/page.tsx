@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ClosingBlock } from "@/components/shared/ClosingBlock";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { LinkButton } from "@/components/shared/section/LinkButton";
 import { PageSection } from "@/components/shared/section/PageSection";
+import { SectionIntro } from "@/components/shared/section/SectionIntro";
 import { pageFood } from "@/constants/home/floatingFood";
 import { ROUTES } from "@/constants/routes";
+import { BlogGrid } from "@/features/blog/components/BlogGrid";
+import { ARTICLES } from "@/features/blog/content";
 import { pageMetadata } from "@/utils/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -13,20 +17,30 @@ export const metadata: Metadata = pageMetadata({
   path: ROUTES.blog,
 });
 
-// The 3 placeholder posts are removed (brief §5.1). Mukta's articles arrive here in Phase 2;
-// until then the page points to her columns and interviews on /media.
+// The articles, newest first. Each card opens its own page at /blog/[slug] (brief §11.1).
+// With no articles, the page shows the empty state and points to the media page.
 export default function BlogPage() {
   return (
     <>
       <PageBanner title="Blog" path={ROUTES.blog} />
       <PageSection tone="beige" food={pageFood(5)}>
-        <EmptyState
-          image="search"
-          title="Articles are on their way"
-          description="Meanwhile, read Mukta's columns and interviews."
-          action={<LinkButton href={ROUTES.media}>See Mukta in the media</LinkButton>}
-        />
+        {ARTICLES.length === 0 ? (
+          <EmptyState
+            image="search"
+            title="Articles are on their way"
+            description="Meanwhile, read Mukta's columns and interviews."
+            action={<LinkButton href={ROUTES.media}>See Mukta in the media</LinkButton>}
+          />
+        ) : (
+          <>
+            <SectionIntro eyebrow="Blog" title="Articles by Mukta Patil" center eyebrowHeading />
+            <div className="mt-12">
+              <BlogGrid articles={ARTICLES} />
+            </div>
+          </>
+        )}
       </PageSection>
+      <ClosingBlock pathname={ROUTES.blog} />
     </>
   );
 }

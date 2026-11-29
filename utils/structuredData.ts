@@ -5,7 +5,7 @@ import { BRAND } from "@/constants/brand";
 const absolute = (path: string) => new URL(path, BRAND.url).toString();
 const SAME_AS = Object.values(BRAND.socials).filter(Boolean);
 const ORG_ID = `${BRAND.url}/#organization`;
-const PERSON_ID = `${BRAND.url}/#mukta-patil`;
+export const PERSON_ID = `${BRAND.url}/#mukta-patil`;
 // Other ways people type the name, so "eatrrite" and "eat rrite" match the brand (Google site names).
 const ALTERNATE_NAMES = ["Eatrrite", "EatRrite", "Eat Rrite Nutrition"];
 // Online, across India and abroad: no city limits the service.

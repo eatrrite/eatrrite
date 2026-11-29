@@ -90,6 +90,8 @@ Without the slug and read key, every page shows the JSON copy.
 
 ## Adding a blog later
 
+Until this is done, the first ten articles ("Eat Rrite Blogs - Set 1") live in code: `features/blog/content/`, one file per article, with the listing at `/blog` and pages at `/blog/[slug]`. Moving them into `posts` means the same fields, read through `getPosts()`, with the code files kept only as the fallback.
+
 1. **Cosmic:** add a multiple type `posts` with `excerpt` (textarea), `cover` (image), `content` (rich text), `published_at` (date), `seo_title`, `seo_description`.
 2. **Read:** `getPosts()` and `getPost(slug)` in `features/cms/services/`, with `"use cache"` and `cacheTag(CMS_TAG)` and a `Post` type. On failure return an empty list; `/blog` shows its empty state.
 3. **Pages:** list posts in `app/(site)/blog/page.tsx`; add `blog/[slug]/page.tsx` with `generateStaticParams` and `pageMetadata()`. Rich text arrives as HTML.
