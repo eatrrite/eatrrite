@@ -22,8 +22,9 @@ export function BlogCard({ article }: { article: Article }) {
         <p className="m-0 text-xs font-semibold tracking-wide text-muted-foreground">
           {formatArticleDate(article.publishedAt)} · {article.category}
         </p>
-        <h2 className="m-0 line-clamp-2 font-heading text-lg leading-snug font-bold text-ink">{article.title}</h2>
-        <p className="m-0 line-clamp-3 flex-1 text-sm leading-relaxed text-text">{excerptOf(article)}</p>
+        {/* Fixed heights for two title lines and three excerpt lines, so every card's buttons line up. */}
+        <h2 className="m-0 line-clamp-2 min-h-13 font-heading text-lg leading-snug font-bold text-ink">{article.title}</h2>
+        <p className="m-0 line-clamp-3 min-h-18 flex-1 text-sm leading-relaxed text-text">{excerptOf(article)}</p>
         <div className="mt-2">
           <LinkButton href={blogPath(article.slug)} ariaLabel={`Read more: ${article.title}`}>
             Read More

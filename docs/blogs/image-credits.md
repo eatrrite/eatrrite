@@ -5,8 +5,8 @@ Featured images for the blog articles in `public/images/blog/`. All come from Wi
 | File (`public/images/blog/`) | Article | Photo author | Licence | Photo page |
 | --- | --- | --- | --- | --- |
 | `why-nothing-works-after-every-diet.webp` | "I've tried every diet and nothing works." | Ashu1972 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Indian_veg_thali_20201012.jpg |
-| `nutrition-is-not-weight-loss.webp` | Nutrition is not weight loss | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Fresh_fruits_and_vegetables_placed_on_a_kitchen_table_with_jars_and_bowls.jpg |
-| `ripple-effect-of-eating-right.webp` | The Ripple Effect | Sergiu Bacioiu from Romania | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Ripple_effect_on_water.jpg |
+| `nutrition-is-not-weight-loss.webp` | Nutrition is not weight loss | James Sutton | CC0 | https://commons.wikimedia.org/wiki/File:Healthy_Lentil_Salad_(Unsplash).jpg |
+| `ripple-effect-of-eating-right.webp` | The Ripple Effect | Agustín Ruiz from Mendoza, Argentina | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Espejo_(3207185886).jpg |
 | `lose-weight-without-giving-up-indian-food.webp` | Losing weight without giving up dal-chawal | Sannidhishetty | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dal_Chawal.jpg |
 | `why-you-bloat-five-everyday-habits.webp` | Your bloating isn't random | PagesAndPathsPH | CC0 (public domain dedication) | https://commons.wikimedia.org/wiki/File:Herbal_Tea_01.jpg |
 | `gut-health-and-emotions.webp` | Your gut and your emotions | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Woman_sits_by_window_holding_cup_while_watching_rain_fall_outside.jpg |
