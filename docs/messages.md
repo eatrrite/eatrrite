@@ -37,11 +37,11 @@ So: **6 WhatsApp templates**, **6 email templates**, **12 send functions** (one 
 
 ## WhatsApp templates to create in Meta
 
-Templates belong to a **Messaging account** (Meta's WhatsApp Business account that holds templates), so each one is created once per account: on the test Messaging account now (done by API, `meta_whatsapp_flow.md` §4), again on Mukta's at go-live. The six names below are final on every account; never reuse the retired `meet_link_ready` or `admin_new_booking`. Copy every value exactly; the name, language, number of variables and button order must match the code.
+Templates belong to a **Messaging account** (Meta's WhatsApp Business account that holds templates), so each one is created once per account: on the test Messaging account now (done by API, `meta_whatsapp_flow.md` §3), again on Mukta's at go-live. The six names below are final on every account; never reuse the retired `meet_link_ready` or `admin_new_booking`. Copy every value exactly; the name, language, number of variables and button order must match the code.
 
 ### How to create one
 
-**By API (the way used):** `POST /v25.0/{Messaging account ID}/message_templates` with the name, `"language": "en"`, `"category": "UTILITY"` and the BODY (with `example.body_text`), FOOTER and BUTTONS below; a dynamic URL button holds `{{1}}` once at the end and an `example` URL. Request shape: `meta_whatsapp_flow.md` §4.
+**By API (the way used):** `POST /v25.0/{Messaging account ID}/message_templates` with the name, `"language": "en"`, `"category": "UTILITY"` and the BODY (with `example.body_text`), FOOTER and BUTTONS below; a dynamic URL button holds `{{1}}` once at the end and an `example` URL. Request shape: `meta_whatsapp_flow.md` §3.
 
 **In WhatsApp Manager (same result, by hand):**
 
