@@ -47,15 +47,13 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [ ] /thank-you after payment: slot confirmed, "Add to calendar", what to expect, WhatsApp button (the booking conversion)
 - [ ] Calendar event with the Meet link on the marketing account (built; moves there at handover); hidden UTM source, medium and campaign saved with each booking
 - [ ] Contact form connected (name, phone, city, optional email, program) with a consent tick: built, sends team and customer email and WhatsApp (`messages.md`); test it; "Not ready yet?" guides for name + WhatsApp, with consent: /guides/diwali, /guides/sugar-sense, /guides/midlife
-### 2.4 WhatsApp and email automation (`messages.md`, `whatsApp.md`)
+### 2.4 WhatsApp and email automation (`messages.md`, `meta_whatsapp_flow.md`)
 - [x] Build the sender beside the emails: 6 templates (booking, reminder, Meet link, team booking with "Today's appointments", enquiry received, team enquiry)
-- [x] Test setup (27 Nov 2026): Farhan's Meta app and test number (+1 555 168 8902), recipient 7993896266 verified, system-user token and phone number ID in `.env.local`, Graph API v25.0, 6 templates submitted for review
-- [x] Template fix 1 (28 Nov 2026): the Meet button in `meet_link_ready` and `admin_new_booking` was saved as `https://meet.google.com/%7B%7B1%7D%7D{{1}}`. Recreated by API as `consultation_meet_link` and `admin_booking_alert` with `https://meet.google.com/{{1}}` (a deleted name is blocked for 30 days); code and docs use the new names
-- [x] Old `meet_link_ready` and `admin_new_booking` deleted in WhatsApp Manager (28 Nov 2026). The six names in `messages.md` are final, on the test account and Mukta's account alike
-- [x] Template fix 2 (27 Nov 2026): `admin_new_enquiry` has no button (Meta rejects `wa.me` links); body ends "Any message they wrote is in the team email."; Active
-- [ ] Before testing: all 6 templates Active (`consultation_meet_link` and `admin_booking_alert` in review since 28 Nov 2026)
-- [ ] Local test (28 Nov 2026), on the test number with 7993896266 as team and customer: one booking (`booking_confirmed`, questionnaire → `consultation_meet_link` and `admin_booking_alert`), one contact enquiry (`admin_new_enquiry`, `enquiry_received`), one reminder after 3 hours; then commit and push
-- [ ] Live publish test on Mukta's account (`whatsApp.md`, Go-live): her number connected, the 6 templates recreated and Active, system-user token; `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS=919639877483` in Vercel; redeploy; one booking and one enquiry on the live site, all six messages arrive from "Eat Rrite"
+- [x] Template names and buttons are final (`messages.md`): the Meet button URL is `https://meet.google.com/{{1}}` (type the address without `{{1}}` in Meta's form); `admin_new_enquiry` has no button (Meta rejects `wa.me` links); never reuse the retired `meet_link_ready` and `admin_new_booking`
+- [x] Test setup in Mukta's portfolio (2 Dec 2026, `meta_whatsapp_flow.md`): Farhan is a Business admin; app `Eat Rrite`; test number with team and customer mobiles on its allowed list; system user `eatrrite-api` (Employee) with the app, Test WhatsApp Account and Test Messaging Account; never-expiring token in `.env.local`; the 6 templates created by API on the Test Messaging Account and submitted for review
+- [ ] All 6 templates Approved (in review since 2 Dec 2026)
+- [ ] Local test on the test number: one booking (questionnaire → `admin_booking_alert` to the team; customer messages arrive only on mobiles on the test number's allowed list), one contact enquiry (`admin_new_enquiry`), one reminder after 3 hours; then commit and push
+- [ ] Live publish test on Mukta's account (`meta_whatsapp_flow.md`, Go-live): her number connected, the 6 templates recreated and Active, system-user token; `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS` (her number) in Vercel; redeploy; one booking and one enquiry on the live site, all six messages arrive from "Eat Rrite"
 - [ ] Privacy Policy line in Cosmic: "Meta, for WhatsApp messages about your consultation or enquiry" (lawyer checks)
 - [ ] WhatsApp reminders 24 hours and 1 hour before the consultation; Google review request when a program ends
 ### 2.5 Legal, privacy and consent (Mukta's lawyer checks the wording)
@@ -93,7 +91,7 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [ ] Links: Google reviews profile, YouTube testimonial videos, YouTube and Facebook profiles
 - [ ] Written testimonial consent (Anju and others); certificate images and the Global Sustainability Award; event photo captions (event, place, year)
 - [ ] OK to reprint the 2019 columns in full, and the dates of the 4 undated ones
-- [ ] WhatsApp (Meta Cloud API, direct, decided): the sending number (coexistence check) and the team numbers (`whatsApp.md`)
+- [ ] WhatsApp (Meta Cloud API, direct, decided): the sending number (coexistence check) and the team numbers (`meta_whatsapp_flow.md`)
 ## Handover and go-live (in this order)
 - [ ] Choose the host and confirm it runs Next.js; deploy to staging and show Mukta; back up the live PHP site and database
 - [ ] Every variable from `.env.example` on the host, secrets never in the repo; Cosmic: show Mukta how to edit and publish, confirm the plan limits once the setup period ends

@@ -30,7 +30,7 @@ export const env = {
   // WhatsApp Cloud API (Meta, direct). When the token or number ID is missing, messages are skipped.
   whatsappToken: () => optional("WHATSAPP_TOKEN"),
   whatsappPhoneNumberId: () => optional("WHATSAPP_PHONE_NUMBER_ID"),
-  // Team numbers with country code, comma-separated: "917993896266,919639877483".
+  // Team numbers with country code, no "+" or spaces, comma-separated: "919876543210,919812345678".
   whatsappAdminNumbers: () => optional("WHATSAPP_ADMIN_NUMBERS").split(",").map((number) => number.trim()).filter(Boolean),
   // Search tools. Each is empty until the owner copies the value from the tool's own screen.
   googleSiteVerification: () => optional("GOOGLE_SITE_VERIFICATION"),

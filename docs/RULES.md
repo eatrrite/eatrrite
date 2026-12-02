@@ -57,7 +57,7 @@ No clinic, dental or other-brand wording in names, files, comments or text. The 
 - Colours, fonts, radius and shadows come only from `app/globals.css`.
 - Spacing uses the Tailwind scale (4px steps). No one-off pixel values for padding, margin or gap.
 - Public form fields are 48px high (`h-12`), 16px text. Admin fields keep the admin sizes.
-- Public buttons use `PillButton`. The admin uses the shadcn `Button`.
+- Buttons are the shadcn `Button`; a public link that looks like a button uses `LinkButton` (`components/shared/section/LinkButton.tsx`).
 - Dropdowns use the shadcn `Select`, never a native `<select>`.
 - Every eyebrow (the line above a section heading) uses `type-eyebrow`, the handwritten Caveat style from the home page. Public pages and admin page headers alike. Never an uppercase small-caps line.
 - Anything you can press or pick shows the pointer cursor. One rule in `app/globals.css` covers buttons, chips, radios, checkboxes, tabs and options; do not add `cursor-pointer` by hand.

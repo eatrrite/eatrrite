@@ -22,7 +22,7 @@ Client work for Mukta Patil on www.eatrrite.com: fixes, SEO, speed and automatio
 | Data and auth | Neon Postgres (`@neondatabase/serverless`); Neon Auth for the admin, access by `ADMIN_EMAILS` |
 | Payments | Razorpay Standard Checkout and webhook; test mode until handover |
 | Meet links | Google Apps Script web app (`apps-script/Code.gs`), Calendar advanced service |
-| Messages | Email with nodemailer over SMTP; WhatsApp through Meta's Cloud API, direct, no provider (decided with Mukta; built, testing on Meta's test number). Every message: `messages.md`; setup: `whatsApp.md` |
+| Messages | Email with nodemailer over SMTP; WhatsApp through Meta's Cloud API, direct, no provider (decided with Mukta; built, testing on the test number of Mukta's Meta app). Every message: `messages.md`; setup and status: `meta_whatsapp_flow.md` |
 | Site copy | Cosmic headless CMS, JSON files as fallback (`cosmic.md`) |
 
 ## Design
@@ -82,7 +82,7 @@ The order never changes. Rules and settings: `appointment-rules.md`.
 | `SMTP_*`, `MAIL_FROM`, `MAIL_FROM_NAME`, `ADMIN_NOTIFY_EMAIL` | Sending account; team addresses, comma-separated |
 | `CRON_SECRET` | Protects the reminder route |
 | `COSMIC_BUCKET_SLUG`, `COSMIC_READ_KEY`, `COSMIC_WEBHOOK_SECRET` | Cosmic (also on the host); `COSMIC_WRITE_KEY` only in `.env.local` |
-| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS` | WhatsApp (optional; testing: test number, team `917993896266`; live: Mukta's number, team `919639877483`) |
+| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS` | WhatsApp (optional; testing: the test number of Mukta's Meta app, team number is the developer's; live: Mukta's number as sender and team; numbers are only in `.env.local` and on the host, `meta_whatsapp_flow.md`) |
 | `SITE_URL` | `https://www.eatrrite.com` in Vercel Production, for email and sign-in links |
 
 ## Admin account
@@ -98,6 +98,6 @@ The order never changes. Rules and settings: `appointment-rules.md`.
 | Redesign | The site follows the Deccan Dentics layout (header pill, hero, sections, light footer, fonts). This breaks the brief's "no redesign" rule, so Mukta must approve it before launch |
 | Colours | Mukta asked for less green: white and beige sections, gold on headings, chips and tags; the admin and emails use the same palette |
 | Admin | Reference admin layout in Eat Rrite colours, Leads in place of patients; its theme applies only inside `.admin-shell` |
-| Buttons | Public pages use `PillButton`; shadcn `Button` with the Deccan variants elsewhere |
+| Buttons | shadcn `Button` with the Deccan variants everywhere; `LinkButton` for button-styled links on public pages |
 | Small details | Hover sits on a wrapper that does not move (no flicker); works down to 310px; "Reserve your slot" is an H2, as the brief asks |
 | Muted text | `#819291` is about 3.3:1 on white (the brief asks 4.5:1, 2.10); one line in `globals.css` if Mukta agrees |

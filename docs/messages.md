@@ -1,6 +1,6 @@
 # Messages: Emails and WhatsApp
 
-The source of truth for every message the site sends: when, to whom, the exact WhatsApp template wording to create in Meta, and the code that sends it. Change a template here first, then in WhatsApp Manager and in the code. Meta setup, numbers and costs: `whatsApp.md`.
+The source of truth for every message the site sends: when, to whom, the exact WhatsApp template wording to create in Meta, and the code that sends it. Change a template here first, then in Meta and in the code. Meta setup, IDs, current status and costs: `meta_whatsapp_flow.md`.
 
 ## Rules
 
@@ -32,14 +32,18 @@ So: **6 WhatsApp templates**, **6 email templates**, **12 send functions** (one 
 ## The contact flow
 
 1. The visitor sends `/contact` (name, mobile, city, optional email, program, message, consent tick). `submitEnquiryAction` checks it on the server.
-2. Message 5 to the team, email and WhatsApp together. If **both** fail, the visitor sees "We could not send your enquiry just now. Please WhatsApp or call us on +91 96398 77483." and nothing else is sent.
+2. Message 5 to the team, email and WhatsApp together. If **both** fail, the visitor sees "We could not send your enquiry just now. Please WhatsApp or call us on" followed by `BRAND.phone`, and nothing else is sent.
 3. If at least one reached the team: message 6 to the visitor, and a success toast. Enquiries are not stored in the database; the team messages are the record.
 
 ## WhatsApp templates to create in Meta
 
-Create each template once per WhatsApp Business account: once on the test account now, again on Mukta's account at go-live (templates do not move between accounts). The six names below are final on every account; never reuse the retired `meet_link_ready` or `admin_new_booking`. Copy every value exactly; the name, language, number of variables and button order must match the code.
+Templates belong to a **Messaging account** (Meta's WhatsApp Business account that holds templates), so each one is created once per account: on the test Messaging account now (done by API, `meta_whatsapp_flow.md` §4), again on Mukta's at go-live. The six names below are final on every account; never reuse the retired `meet_link_ready` or `admin_new_booking`. Copy every value exactly; the name, language, number of variables and button order must match the code.
 
-### How to create one (same for all six)
+### How to create one
+
+**By API (the way used):** `POST /v25.0/{Messaging account ID}/message_templates` with the name, `"language": "en"`, `"category": "UTILITY"` and the BODY (with `example.body_text`), FOOTER and BUTTONS below; a dynamic URL button holds `{{1}}` once at the end and an `example` URL. Request shape: `meta_whatsapp_flow.md` §4.
+
+**In WhatsApp Manager (same result, by hand):**
 
 1. business.facebook.com → **WhatsApp Manager** → **Message templates** → **Manage templates** → check the right WhatsApp account is selected at the top → **Create template**.
 2. **Set up template** (step one): choose **Utility**, then **Default** → **Next**.
@@ -204,11 +208,12 @@ Team emails go to every `ADMIN_NOTIFY_EMAIL` address with Reply-To set to the cu
 | `constants/whatsappTemplates.ts` | Template names, language, Graph API version, WhatsApp reminder hours |
 | `constants/routes.ts` | `ADMIN_TODAY_PATH` (`/admin/calendar?view=day`) |
 | `emails/` | Shared email look: `layout.ts`, `parts.ts`, `theme.ts`, `logo.ts` |
-| `features/appointment/emails/templates.ts`, `whatsapp/templates.ts` | Booking messages 1–4 |
+| `features/appointment/emails/templates.ts`, `features/appointment/whatsapp/templates.ts` | Booking messages 1–4 |
 | `features/appointment/services/bookingMessageData.ts` | One query for everything a booking message needs |
-| `features/appointment/services/bookingEmails.ts`, `bookingWhatsApp.ts` | Booking send functions |
-| `features/contact/emails/templates.ts`, `whatsapp/templates.ts` | Contact messages 5–6 |
-| `features/contact/services/enquiryEmails.ts`, `enquiryWhatsApp.ts`, `enquiryActions.ts` | Contact send functions and the form's server action |
+| `features/appointment/services/bookingEmails.ts`, `features/appointment/services/bookingWhatsApp.ts` | Booking send functions |
+| `features/appointment/services/questionnaireReminders.ts` | Reminder hours, the 48-hour stop and which hours also go on WhatsApp |
+| `features/contact/emails/templates.ts`, `features/contact/whatsapp/templates.ts` | Contact messages 5–6 |
+| `features/contact/services/enquiryEmails.ts`, `features/contact/services/enquiryWhatsApp.ts`, `features/contact/services/enquiryActions.ts` | Contact send functions and the form's server action |
 
 To add a message: write the template here, create it in Meta, add its name to `constants/whatsappTemplates.ts`, add a builder in the feature's `whatsapp/templates.ts` and email in `emails/templates.ts`, add one send function per channel, and call each on its own line with `after()`.
 
