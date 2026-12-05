@@ -231,8 +231,8 @@ To add a message: write the template here, create it in Meta, add its name to `c
 | Reminder email permanently failing | Reminders stay on the first unsent hour, so the WhatsApp reminders (3 and 24 h) wait too; fix SMTP |
 | Contact form filled by a bot (hidden `website` field) | Told it worked, nothing sent, log line |
 | Contact form: team email and WhatsApp both fail | Error toast with the phone number; no acknowledgement to the visitor |
-| Admin opens "Today's appointments" signed out | Sign-in page, then the dashboard (which lists today's appointments) |
+| Admin opens "Today's appointments" signed out | Sign-in page, then the calendar's day view they asked for (`?next=`) |
 | Meet button in testing | Templates hold `www.eatrrite.com`, so test buttons open the live site; the questionnaire link only works there if that deployment uses the same database |
 | Meta slow or down | Gives up after 10 seconds, logs, returns false |
 
-Meta error codes in the logs: `190` token expired; `131030` recipient not in the test number's allowed list; `132001` template not approved, or name or language differs; `132000` wrong number of variables; `131026` number not on WhatsApp; `131047` more than 24 hours since the customer's last reply (only for non-template messages, which we never send).
+Meta error codes in the logs: `190` token expired; `131030` recipient not in the test number's allowed list; `133010` sender number not registered (`meta_whatsapp_flow.md` §2); `132001` template not approved, or name or language differs; `132000` wrong number of variables; `131026` number not on WhatsApp; `131047` more than 24 hours since the customer's last reply (only for non-template messages, which we never send).

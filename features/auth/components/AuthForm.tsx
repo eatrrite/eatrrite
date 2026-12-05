@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BRAND } from "@/constants/brand";
+import { NextPageField } from "@/features/auth/components/NextPageField";
 import { signInAction, signUpAction } from "@/features/auth/services/authActions";
 import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
 
@@ -48,6 +49,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       {mode === "login" ? (
         <Suspense fallback={null}>
           <PasswordResetNotice />
+          <NextPageField />
         </Suspense>
       ) : null}
 

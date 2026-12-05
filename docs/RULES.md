@@ -92,7 +92,7 @@ No clinic, dental or other-brand wording in names, files, comments or text. The 
 - Confirm a payment only after checking the Razorpay signature.
 - No health answers or personal data in URLs, logs or tracking events. WhatsApp messages never carry questionnaire answers or the contact form's free text (`messages.md`).
 - Every email and WhatsApp message follows `messages.md`: one send function per message and channel, each called on its own `after()` line, never blocking a booking step.
-- Admin access: a Neon Auth session whose email is in `ADMIN_EMAILS`. `proxy.ts` sends visitors without a session to `/admin/login`; the admin layout and every admin action check the email again.
+- Admin access: a Neon Auth session whose email is in `ADMIN_EMAILS`. `proxy.ts` sends visitors without a session to `/admin/login?next=<page>`, and sign-in returns there (`pathAfterLogin` accepts only this site's admin pages, else the dashboard); pages add no redirect code of their own. The admin layout and every admin action check the email again.
 
 ## Done means
 

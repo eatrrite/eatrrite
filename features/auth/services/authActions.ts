@@ -5,12 +5,13 @@ import type { AuthFormState } from "@/features/auth/types";
 import { neonAuth } from "@/features/auth/services/neonAuth";
 import { ensureProfile } from "@/features/auth/services/profiles";
 import { isAdminEmail } from "@/features/auth/utils/adminEmails";
+import { NEXT_PARAM, pathAfterLogin } from "@/features/auth/utils/nextPath";
 import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 
-// Signs in with email and password, then opens the admin. The admin layout makes the profile row
-// on first sign-in (loadAdminData), so login does not wait for it twice.
+// Signs in with email and password, then opens the page the visitor asked for, or the dashboard.
+// The admin layout makes the profile row on first sign-in (loadAdminData), so login does not wait for it twice.
 export async function signInAction(_state: AuthFormState, form: FormData): Promise<AuthFormState> {
   const email = text(form, "email").toLowerCase();
   const password = String(form.get("password") ?? "");
@@ -19,7 +20,7 @@ export async function signInAction(_state: AuthFormState, form: FormData): Promi
 
   const { data, error } = await neonAuth().signIn.email({ email, password });
   if (error || !data?.user) return { error: error?.message || "Email or password is incorrect." };
-  redirect(ADMIN_ROUTES.home);
+  redirect(pathAfterLogin(text(form, NEXT_PARAM)));
 }
 
 // Creates an admin account. Only emails in ADMIN_EMAILS may sign up.

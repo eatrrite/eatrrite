@@ -4,7 +4,7 @@ How the site sends WhatsApp messages, what is configured in Meta, and where to r
 
 **Decided with Mukta:** Meta's WhatsApp Cloud API, direct, no provider. Every booking and contact email also goes out on WhatsApp.
 
-**Status (2 Dec 2026):** test setup done in Mukta's portfolio; the 6 templates are submitted and **awaiting approval**. Mukta's own number is connected later (Go-live).
+**Status (5 Dec 2026):** test setup done in Mukta's portfolio; the 6 templates are **approved**, the test number is **registered** (`CONNECTED`) and test messages arrive on the customer and team mobiles. The booking and contact flows are still to be tested on localhost. Mukta's own number is connected later (Go-live).
 
 Phone numbers of people and the token are never written in docs: the token, the phone number ID and the team numbers live in `.env.local` and on the host; Mukta's public number is `BRAND.phone` (`constants/brand.ts`).
 
@@ -36,9 +36,10 @@ Templates are created and read on the **Messaging account ID**; messages are sen
    - WhatsApp accounts → Test WhatsApp Account
    - Messaging accounts → **Test Messaging Account**
 7. **Token.** System user → **Generate token**: app `Eat Rrite`, expiry **Never**, permissions `whatsapp_business_messaging` and `whatsapp_business_management`. Stored only in `.env.local` as `WHATSAPP_TOKEN` (and on the host later).
-8. **Templates.** The 6 templates in `messages.md` were created by API on the Test Messaging Account (§3), all `UTILITY`, language `en`, and went to review.
+8. **Register the number.** Until then it shows Pending and sends fail with `133010`. With the token, `POST https://graph.facebook.com/v25.0/{Phone number ID}/register` with `{ "messaging_product": "whatsapp", "pin": "<6 digits>" }`. The PIN becomes the number's two-step PIN: keep it in a password manager, never in the repo or docs. The number then shows `CONNECTED`.
+9. **Templates.** The 6 templates in `messages.md` were created by API on the Test Messaging Account (§3), all `UTILITY`, language `en`, and went to review.
 
-## 3. Templates (submitted 2 Dec 2026)
+## 3. Templates (submitted 2 Dec 2026, approved)
 
 Created with one request each (body, footer, buttons and samples exactly as in `messages.md`):
 
@@ -52,14 +53,14 @@ Dynamic URL buttons hold `{{1}}` once, at the end, with an `example` URL (for ex
 
 | Template | ID | Status |
 | --- | --- | --- |
-| `booking_confirmed` | `1932865838074894` | Pending |
-| `questionnaire_reminder` | `40523147060663869` | Pending |
-| `consultation_meet_link` | `1961688064802265` | Pending |
-| `admin_booking_alert` | `1526143456233656` | Pending |
-| `enquiry_received` | `4711744995772738` | Pending |
-| `admin_new_enquiry` | `4725459611022957` | Pending |
+| `booking_confirmed` | `1932865838074894` | Approved |
+| `questionnaire_reminder` | `40523147060663869` | Approved |
+| `consultation_meet_link` | `1961688064802265` | Approved |
+| `admin_booking_alert` | `1526143456233656` | Approved |
+| `enquiry_received` | `4711744995772738` | Approved |
+| `admin_new_enquiry` | `4725459611022957` | Approved |
 
-Check approval (usually minutes, at most 24 hours):
+Check status (approval usually takes minutes, at most 24 hours):
 
 ```
 GET https://graph.facebook.com/v25.0/29573576805570734/message_templates?fields=name,status
@@ -73,19 +74,18 @@ GET https://graph.facebook.com/v25.0/29573576805570734/message_templates?fields=
 
 ## 5. Resume here
 
-1. Check the 6 templates show `APPROVED` (§3).
-2. Restart `bun run dev`, book with the customer test mobile, pay with a Razorpay test card → `booking_confirmed`.
-3. Submit the questionnaire → `consultation_meet_link` to the customer, `admin_booking_alert` to the team. Tap "Today's appointments": the admin calendar opens on today.
-4. Send the contact form → `admin_new_enquiry` to the team, `enquiry_received` to the customer.
-5. Leave a questionnaire empty for 3 hours with the cron running (or call `/api/cron/questionnaire-reminders` with `Authorization: Bearer <CRON_SECRET>`) → `questionnaire_reminder`.
-6. Watch the server log for `WhatsApp failed` or `WhatsApp skipped` (Meta codes in `messages.md`). Template buttons open www.eatrrite.com, the live domain.
+1. Restart `bun run dev`, book with the customer test mobile, pay with a Razorpay test card → `booking_confirmed`.
+2. Submit the questionnaire → `consultation_meet_link` to the customer, `admin_booking_alert` to the team. Tap "Today's appointments": the admin calendar opens on today.
+3. Send the contact form → `admin_new_enquiry` to the team, `enquiry_received` to the customer.
+4. Leave a questionnaire empty for 3 hours with the cron running (or call `/api/cron/questionnaire-reminders` with `Authorization: Bearer <CRON_SECRET>`) → `questionnaire_reminder`.
+5. Watch the server log for `WhatsApp failed` or `WhatsApp skipped` (Meta codes in `messages.md`). Template buttons open www.eatrrite.com, the live domain.
 
 ## 6. Go-live: Mukta's number
 
 1. **Connect her number** to "Eat Rrite - Nutrition And Wellness" with **coexistence**, so it keeps working in the WhatsApp Business app (app 2.24.17 or later, used for at least 7 days). Never register an app number straight on the Cloud API: it stops working in the app. Coexistence may need Meta's Embedded Signup through a Tech Provider; confirm during setup. Her phone is needed for the code or QR scan.
 2. Display name "Eat Rrite" approved; a payment method (her card) in Billing Hub.
 3. Assign that WhatsApp account and its Messaging account to `eatrrite-api` (full access).
-4. Create the same 6 templates on her Messaging account (§3, her ID) and wait for `APPROVED`. Templates do not move between accounts.
+4. Create the same 6 templates on her Messaging account (§3, her ID) and wait for `APPROVED`. Templates do not move between accounts. Check her number shows `CONNECTED`; if it is Pending, see §2, step 8 (coexistence numbers are connected by the signup itself).
 5. On the host: `WHATSAPP_PHONE_NUMBER_ID` = her number's Phone number ID, `WHATSAPP_ADMIN_NUMBERS` = her number plus any team numbers, `WHATSAPP_TOKEN` = the system-user token. Redeploy; no code changes.
 6. One live booking and one enquiry: all six messages arrive from "Eat Rrite" (`tasks.md`, Handover). Then remove the test recipients.
 
