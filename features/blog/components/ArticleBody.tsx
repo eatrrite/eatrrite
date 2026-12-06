@@ -2,7 +2,7 @@ import Image from "next/image";
 import { BlurIn } from "@/components/motion/BlurIn";
 import type { Article } from "@/features/blog/types/article";
 import { ArticleAuthor } from "@/features/blog/components/ArticleAuthor";
-import { ArticleBlock } from "@/features/blog/components/ArticleBlock";
+import { ArticleMarkdown } from "@/features/blog/components/ArticleMarkdown";
 
 // The article itself: author box, featured image with its photo credit, then the body at a
 // comfortable reading width (about 70 characters a line). Every part eases in on scroll, as on
@@ -23,11 +23,7 @@ export function ArticleBody({ article }: { article: Article }) {
           </a>
         </p>
       </BlurIn>
-      {article.blocks.map((block, index) => (
-        <BlurIn key={index}>
-          <ArticleBlock block={block} />
-        </BlurIn>
-      ))}
+      <ArticleMarkdown body={article.body} />
     </article>
   );
 }

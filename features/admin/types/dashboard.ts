@@ -26,7 +26,7 @@ export type RecentLeadRow = {
 };
 
 export type DashboardRange = "all" | "7d" | "month" | "3m" | "6m";
-export type DashboardStatusFilter = "all" | AppointmentStatus;
+type DashboardStatusFilter = "all" | AppointmentStatus;
 
 export type DashboardFilters = {
   range: DashboardRange;

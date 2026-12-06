@@ -51,7 +51,7 @@ export type SlotContext = {
   hidePast?: boolean;
 };
 
-export type BookingErrorCode = "invalid-date" | "not-offered" | "out-of-window" | "past" | "taken";
+type BookingErrorCode = "invalid-date" | "not-offered" | "out-of-window" | "past" | "taken";
 export type BookingError = { code: BookingErrorCode; message: string };
 
 /** What the customer-side rules read: the database's hours, rules, taken slots and hidden slots. */

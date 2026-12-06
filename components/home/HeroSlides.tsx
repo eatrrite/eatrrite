@@ -20,7 +20,7 @@ const arrow =
 // picture is in the page at load (it is the largest paint); the others are added once the page
 // has finished loading, so they never compete with it.
 /** One background picture. `mobileFocus` is the left-right point kept in view on phones, e.g. "90%". */
-export type HeroSlideImage = { image: string; mobileFocus: string };
+type HeroSlideImage = { image: string; mobileFocus: string };
 
 export function HeroSlides({ slides }: { slides: HeroSlideImage[] }) {
   const { active, go } = useHeroSlide();

@@ -12,7 +12,8 @@
     "check:cms": "bun scripts/check-cms-content.ts",
     "db:migrate": "bun --env-file=.env.local scripts/migrate.ts",
     "whatsapp:templates": "bun --env-file=.env.local scripts/whatsapp-copy-templates.ts",
-    "cms:import": "bun --env-file=.env.local scripts/cms-import.ts"
+    "cms:import": "bun --env-file=.env.local scripts/cms-import.ts",
+    "cms:import-posts": "bun --env-file=.env.local scripts/cms-import-posts.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -21,7 +22,6 @@
     "@fortawesome/free-brands-svg-icons": "6.5.2",
     "@fortawesome/free-regular-svg-icons": "6.5.2",
     "@fortawesome/free-solid-svg-icons": "6.5.2",
-    "@gsap/react": "^2.1.2",
     "@neon/auth": "0.8.2",
     "@neondatabase/serverless": "^1.2.0",
     "class-variance-authority": "^0.7.1",
@@ -37,6 +37,7 @@
     "react": "19.3.0",
     "react-day-picker": "^10.0.2",
     "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
     "recharts": "^3.10.1",
     "shadcn": "^4.23.0",
     "sonner": "^2.0.8",

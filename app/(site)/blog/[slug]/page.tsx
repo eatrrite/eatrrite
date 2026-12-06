@@ -8,28 +8,31 @@ import { pageFood } from "@/constants/home/floatingFood";
 import { blogPath, ROUTES } from "@/constants/routes";
 import { ArticleBody } from "@/features/blog/components/ArticleBody";
 import { ArticleRelated } from "@/features/blog/components/ArticleRelated";
-import { ARTICLES } from "@/features/blog/content";
 import { findArticle } from "@/features/blog/utils/articles";
 import { articleData } from "@/features/blog/utils/articleData";
+import { getPosts } from "@/features/cms/services/cmsContent";
 import { pageMetadata } from "@/utils/seo";
 
-// Every article is prerendered by generateStaticParams. An unknown slug shows the not-found page.
+// Every post is prerendered by generateStaticParams. A post published later in Cosmic renders on
+// its first visit. An unknown slug shows the not-found page.
 export const instant = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return ARTICLES.map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  return posts.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const article = findArticle((await params).slug);
+  const article = findArticle(await getPosts(), (await params).slug);
   if (!article) return {};
   return pageMetadata({ title: article.seoTitle, description: article.seoDescription, path: blogPath(article.slug) });
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const article = findArticle((await params).slug);
+  const posts = await getPosts();
+  const article = findArticle(posts, (await params).slug);
   if (!article) notFound();
   const path = blogPath(article.slug);
   return (
@@ -40,7 +43,7 @@ export default async function ArticlePage({ params }: Props) {
         <ArticleBody article={article} />
       </PageSection>
       <PageSection tone="beige" food={pageFood(4)}>
-        <ArticleRelated article={article} />
+        <ArticleRelated article={article} articles={posts} />
       </PageSection>
       <ClosingBlock pathname={ROUTES.blog} />
     </>

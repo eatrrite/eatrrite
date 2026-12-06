@@ -12,16 +12,16 @@ The source of truth for every message the site sends: when, to whom, the exact W
 
 ## Overview
 
-| # | Event | To | Email (function) | WhatsApp template (function) |
+| # | Event | To | Email (send function) | WhatsApp template (send function) |
 | --- | --- | --- | --- | --- |
-| 1 | Payment confirmed (new booking only) | Customer | `questionnaireEmail` (`sendQuestionnaireEmail`) | `booking_confirmed` (`sendBookingConfirmedWhatsApp`) |
-| 2 | Reminder while the questionnaire is empty | Customer | `reminderEmail` (`sendReminderEmail`) at 1, 3, 6, 12, 24, 30, 36 h | `questionnaire_reminder` (`sendReminderWhatsApp`) at 3 and 24 h only |
-| 3 | Questionnaire submitted (first time only) | Customer | `meetLinkEmail` (`sendMeetLinkEmail`) | `consultation_meet_link` (`sendMeetLinkWhatsApp`) |
-| 4 | Questionnaire submitted (first time only) | Team | `adminBookingEmail` (`sendAdminBookingEmail`) | `admin_booking_alert_v2` (`sendAdminBookingWhatsApp`) |
-| 5 | Contact form sent | Team | `adminNewEnquiryEmail` (`sendAdminEnquiryEmail`) | `admin_new_enquiry` (`sendAdminEnquiryWhatsApp`) |
-| 6 | Contact form reached the team | Customer | `enquiryReceivedEmail` (`sendEnquiryReceivedEmail`), only if they gave an email | `enquiry_received` (`sendEnquiryReceivedWhatsApp`) |
+| 1 | Payment confirmed (new booking only) | Customer | `sendQuestionnaireEmail` | `booking_confirmed` (`sendBookingConfirmedWhatsApp`) |
+| 2 | Reminder while the questionnaire is empty | Customer | `sendReminderEmail` at 1, 3, 6, 12, 24, 30, 36 h | `questionnaire_reminder` (`sendReminderWhatsApp`) at 3 and 24 h only |
+| 3 | Questionnaire submitted (first time only) | Customer | `sendMeetLinkEmail` | `consultation_meet_link` (`sendMeetLinkWhatsApp`) |
+| 4 | Questionnaire submitted (first time only) | Team | `sendAdminBookingEmail` | `admin_booking_alert_v2` (`sendAdminBookingWhatsApp`) |
+| 5 | Contact form sent | Team | `sendAdminEnquiryEmail` | `admin_new_enquiry` (`sendAdminEnquiryWhatsApp`) |
+| 6 | Contact form reached the team | Customer | `sendEnquiryReceivedEmail`, only if they gave an email | `enquiry_received` (`sendEnquiryReceivedWhatsApp`) |
 
-So: **6 WhatsApp templates**, **6 email templates**, **12 send functions** (one per message and channel).
+So: **6 WhatsApp templates**, **6 emails** and **12 send functions** (one per message and channel; each email function writes its own wording).
 
 ## The booking flow
 
@@ -190,12 +190,12 @@ All share one look (`emails/layout.ts`: logo, teal band, white card, beige foote
 
 | Email | Subject | Buttons |
 | --- | --- | --- |
-| `questionnaireEmail` | Booking confirmed for {date, time}: one step left | Fill in the questionnaire |
-| `reminderEmail` | Reminder: your questionnaire for {date, time} | Fill in the questionnaire |
-| `meetLinkEmail` | Your Google Meet link for {date, time} | Join Google Meet |
-| `adminBookingEmail` | New consultation: {name}, {date, time} | Join Google Meet; View appointment |
-| `adminNewEnquiryEmail` | New enquiry: {name}, {program} | Reply on WhatsApp; Call |
-| `enquiryReceivedEmail` | We have received your enquiry, {first name} | Book a consultation |
+| `sendQuestionnaireEmail` | Booking confirmed for {date, time}: one step left | Fill in the questionnaire |
+| `sendReminderEmail` | Reminder: your questionnaire for {date, time} | Fill in the questionnaire |
+| `sendMeetLinkEmail` | Your Google Meet link for {date, time} | Join Google Meet |
+| `sendAdminBookingEmail` | New consultation: {name}, {date, time} | Join Google Meet; View appointment |
+| `sendAdminEnquiryEmail` | New enquiry: {name}, {program} | Reply on WhatsApp; Call |
+| `sendEnquiryReceivedEmail` | We have received your enquiry, {first name} | Book a consultation |
 
 Team emails go to every `ADMIN_NOTIFY_EMAIL` address with Reply-To set to the customer, have no sign-off, and never include questionnaire answers.
 
@@ -204,7 +204,7 @@ Team emails go to every `ADMIN_NOTIFY_EMAIL` address with Reply-To set to the cu
 | File | Holds |
 | --- | --- |
 | `services/mailer.ts` | `sendMail`: the only function that talks to SMTP |
-| `services/whatsapp.ts` | `sendWhatsAppMessage`, `sendWhatsAppToTeam`, `cleanParam`: the only code that calls Meta |
+| `services/whatsapp.ts` | `sendWhatsAppMessage`, `sendWhatsAppToTeam` (each value cleaned for Meta first): the only code that calls Meta |
 | `utils/phone.ts`, `utils/name.ts` | `whatsAppNumber`, `indianMobile`, `firstName` |
 | `constants/messages.ts` | `MESSAGES`: every message, when it is sent, to whom, its email function and WhatsApp template name; `REMINDER_HOURS`, `WHATSAPP_REMINDER_HOURS`, the template language and Graph API version |
 | `constants/routes.ts` | `adminAppointmentPath` (`/admin/appointments?id=…`) |

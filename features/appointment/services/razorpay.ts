@@ -8,7 +8,7 @@ import { APPOINTMENT_SETTINGS } from "@/features/appointment/constants/appointme
 
 const ORDERS_URL = "https://api.razorpay.com/v1/orders";
 
-export type RazorpayOrder = { id: string; amount: number; currency: string };
+type RazorpayOrder = { id: string; amount: number; currency: string };
 
 type OrderResponse = { id?: string; amount?: number; currency?: string; error?: { description?: string } };
 

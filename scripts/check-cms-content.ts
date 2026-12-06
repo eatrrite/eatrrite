@@ -2,10 +2,12 @@
 // collection is converted to Cosmic metadata, read back as Cosmic returns it (a media field
 // becomes { url }), and must equal its JSON file. Run: bun run check:cms
 import assert from "node:assert/strict";
-import { CMS_COLLECTIONS, CMS_PAGES } from "@/features/cms/sources";
+import { CMS_COLLECTIONS, CMS_PAGES, CMS_POSTS } from "@/features/cms/sources";
 import { fromCosmic, fromCosmicItem } from "@/features/cms/utils/fromCosmic";
+import { newestFirst, readPost } from "@/features/cms/utils/posts";
 import { isImagePath, isRecord } from "@/features/cms/utils/shapes";
-import { toCosmic, toCosmicItem } from "@/features/cms/utils/toCosmic";
+import { POST_CATEGORIES, toCosmicPost } from "./cms/postFields";
+import { toCosmic, toCosmicItem } from "./cms/toCosmic";
 import { collectImagePaths } from "./cms/uploadImages";
 
 function asCosmicRead(value: unknown): unknown {
@@ -41,5 +43,24 @@ assert.deepEqual(emptied, { items: [{ name: "C" }, { name: "D" }] }, "empty list
 
 // A page field Cosmic does not return keeps the JSON value.
 assert.deepEqual(fromCosmic({}, { title: "Hi" }), { title: "Hi" }, "missing page field");
+
+// Each article survives the trip into Cosmic and back: the image is read back as { url }.
+for (const article of CMS_POSTS.fallback) {
+  const { metadata, ...object } = toCosmicPost(article, article.image);
+  const read = readPost({ ...object, metadata: { ...metadata, image: { url: metadata.image } } });
+  assert.deepEqual(read, article, `post ${article.slug}`);
+  assert.ok(POST_CATEGORIES.includes(article.category), `category of ${article.slug}`);
+}
+
+// A post with an empty required field or a bad date is left out; a select read as { value } works.
+const sample = toCosmicPost(CMS_POSTS.fallback[0], "/images/a.webp");
+assert.equal(readPost({ ...sample, metadata: { ...sample.metadata, body: "" } }), null, "post without body");
+assert.equal(readPost({ ...sample, metadata: { ...sample.metadata, publishedAt: "28 Nov" } }), null, "post with bad date");
+assert.equal(readPost({ ...sample, metadata: { ...sample.metadata, category: { value: "Yoga" } } })?.category, "Yoga", "select as object");
+
+// Newest first; the same date keeps the order.
+const dated = (slug: string, publishedAt: string) => ({ ...CMS_POSTS.fallback[0], slug, publishedAt });
+const order = newestFirst([dated("a", "2026-01-01"), dated("b", "2026-02-01"), dated("c", "2026-01-01")]).map((post) => post.slug);
+assert.deepEqual(order, ["b", "a", "c"], "posts newest first");
 
 console.log("CMS content checks passed.");

@@ -76,7 +76,7 @@ async function leadFor(input: BookingInput): Promise<string> {
 }
 
 /** `created` is false when this payment was already saved (the page and the webhook both confirm). */
-export type ConfirmOutcome = { ok: true; appointmentId: string; created: boolean } | { ok: false; error: string };
+type ConfirmOutcome = { ok: true; appointmentId: string; created: boolean } | { ok: false; error: string };
 
 // Saves the lead and the appointment after a verified payment, then frees the hold. Safe to
 // call twice for the same payment: payment_id is unique, so the second call returns the first.

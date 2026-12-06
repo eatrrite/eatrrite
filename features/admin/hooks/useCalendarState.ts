@@ -13,7 +13,7 @@ import { adminNow, toDateValue } from "@/features/admin/utils/dates";
 import type { CalendarView } from "@/features/admin/types/calendar";
 
 /** The admin “today”: the current date and time in India. */
-export function getCalendarToday(): Date {
+function getCalendarToday(): Date {
   return parseISO(adminNow());
 }
 

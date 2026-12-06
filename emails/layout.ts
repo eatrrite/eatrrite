@@ -31,7 +31,7 @@ const LINK = `color:${C.primary};font-weight:700;text-decoration:none;`;
 const DOT = `<span style="color:${C.muted};">&nbsp;·&nbsp;</span>`;
 const WHATSAPP_CHAT = `https://wa.me/${BRAND.phoneHref.replace(/\D/g, "")}`;
 
-export type EmailParts = {
+type EmailParts = {
   /** Hidden line shown after the subject in the inbox list. */
   preheader: string;
   /** Small italic line above the heading, like the site's eyebrows. */

@@ -1,16 +1,13 @@
 export type QuestionnaireAnswerValue = string | string[];
 
 /** One answered question on an appointment. */
-export type QuestionnaireAnswer = {
+type QuestionnaireAnswer = {
   key: string;
   answer: QuestionnaireAnswerValue;
 };
 
 /** Ordered list of answers for an appointment. */
 export type QuestionnaireAnswers = QuestionnaireAnswer[];
-
-/** Map form used while filling the stepper UI. */
-export type QuestionnaireAnswerMap = Record<string, QuestionnaireAnswerValue>;
 
 export type QuestionnaireQuestionType =
   | "text"

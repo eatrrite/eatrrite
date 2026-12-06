@@ -5,7 +5,7 @@ export type RazorpaySuccess = {
   razorpay_signature: string;
 };
 
-export type RazorpayFailure = { error: { description?: string; reason?: string } };
+type RazorpayFailure = { error: { description?: string; reason?: string } };
 
 export type RazorpayOptions = {
   key: string;
@@ -33,7 +33,7 @@ export type CheckoutResult =
   | { status: "dismissed" }
   | { status: "failed"; message: string };
 
-export type RazorpayInstance = {
+type RazorpayInstance = {
   open: () => void;
   on: (event: "payment.failed", callback: (response: RazorpayFailure) => void) => void;
 };

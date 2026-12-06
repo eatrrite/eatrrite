@@ -2,7 +2,7 @@ import "server-only";
 import { env } from "@/config/env";
 
 /** `appointmentId` makes the calendar event id, so one appointment never gets two events. */
-export type MeetRequest = { appointmentId: string; name: string; service: string; date: string; time: string; minutes: number };
+type MeetRequest = { appointmentId: string; name: string; service: string; date: string; time: string; minutes: number };
 
 // A Meet-style link for local development, where the Apps Script is not set up.
 function placeholderMeetLink(): string {

@@ -7,7 +7,7 @@ Next.js site and admin for www.eatrrite.com. Plan: `docs/tasks.md`. Rules: `docs
 1. `bun install`
 2. Copy `.env.example` to `.env.local` and fill it in (see `docs/requirements.md`, Environment).
 3. In Neon, turn on Neon Auth, then set up the database with `bun run db:migrate` (one file, `db/migrations/001_initial.sql`, builds everything).
-4. Add the Cosmic keys (`COSMIC_*`, see `docs/cosmic.md`). The content is already in Cosmic; without the keys the site shows the JSON copy.
+4. Add the Cosmic keys (`COSMIC_*`, see `docs/cosmic.md`). The page copy and the blog posts are already in Cosmic; without the keys the site shows the JSON copy and the Set 1 article files.
 5. `bun run dev`, then sign up once at `/admin/signup` with an email listed in `ADMIN_EMAILS`.
 
 ## Test a booking (Razorpay test mode)
@@ -32,4 +32,5 @@ Test payments move no money.
 | `constants/` | Brand, page addresses (`routes.ts`), API routes (`api.ts`), admin sidebar (`admin/nav.ts`), every email and WhatsApp message (`messages.ts`), WhatsApp chat links; page copy JSON (imported into Cosmic, now the fallback) |
 | `config/` | Server environment, redirects |
 | `db/migrations/` | SQL for Neon, numbered |
+| `scripts/` | Checks (`bun run check:rules`, `check:booking`, `check:cms`), database setup, the one-time Cosmic imports |
 | `docs/` | Requirements, tasks, rules and flows; `docs/blogs/` holds the brief, the blog PDF and the image credits |

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { cn } from "cn";
 
 // The illustrations in public/images/empty-states/, one per kind of empty or failed view.
-export const EMPTY_STATE_IMAGES = {
+const EMPTY_STATE_IMAGES = {
   appointments: "/images/empty-states/appointments.png",
   leads: "/images/empty-states/leads.png",
   todos: "/images/empty-states/todos.png",
@@ -14,7 +14,7 @@ export const EMPTY_STATE_IMAGES = {
   error: "/images/empty-states/error.png",
 } as const;
 
-export type EmptyStateImage = keyof typeof EMPTY_STATE_IMAGES;
+type EmptyStateImage = keyof typeof EMPTY_STATE_IMAGES;
 
 type EmptyStateProps = {
   image: EmptyStateImage;

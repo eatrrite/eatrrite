@@ -74,7 +74,7 @@ export function missingBasics(input: AppointmentInput): string[] {
   return missing;
 }
 
-export type AppointmentFormProgress = {
+type AppointmentFormProgress = {
   isEdit: boolean;
   step: number;
   lastStep: number;

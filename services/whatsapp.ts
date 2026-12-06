@@ -8,15 +8,15 @@ const TIMEOUT_MS = 10_000;
 const EMPTY_PARAM = "-";
 
 /** A URL button whose address ends in a variable; `index` is the button's position in the template (0 first). */
-export type UrlButtonParam = { index: number; text: string };
+type UrlButtonParam = { index: number; text: string };
 
 /** One template message: its name, the body variables {{1}}, {{2}}… in order, and any URL button variables. */
-export type WhatsAppMessage = { template: string; bodyParams: string[]; buttons?: UrlButtonParam[] };
+type WhatsAppMessage = { template: string; bodyParams: string[]; buttons?: UrlButtonParam[] };
 
 type MetaError = { error?: { code?: number; message?: string } };
 
 // Meta rejects variables with new lines, tabs or runs of spaces, so they become single spaces.
-export function cleanParam(text: string): string {
+function cleanParam(text: string): string {
   const clean = text.replace(/[\r\n\t]+/g, " ").replace(/ {2,}/g, " ").trim();
   if (!clean) return EMPTY_PARAM;
   return clean;

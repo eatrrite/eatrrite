@@ -1,9 +1,9 @@
-import { isImagePath, isRecord, ITEM_KEY, mergeShapes } from "./shapes";
+import { isImagePath, isRecord, ITEM_KEY, mergeShapes } from "@/features/cms/utils/shapes";
 
 // Builds a Cosmic content model (metafields) from a JSON template: groups become "parent"
 // fields, lists become "repeater" fields, image paths become media fields.
 
-export interface Metafield {
+interface Metafield {
   type: string;
   title: string;
   key: string;

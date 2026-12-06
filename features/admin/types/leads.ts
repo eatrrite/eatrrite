@@ -6,7 +6,7 @@ import type { AppointmentDateFilter } from "@/features/admin/types/appointments"
 export type LeadAgeFilter = "all" | "under18" | "18-30" | "31-45" | "46plus";
 
 /** List order by when the lead was added (created_at). */
-export type LeadSort = "newest" | "oldest";
+type LeadSort = "newest" | "oldest";
 
 export type LeadListFilters = {
   query: string;

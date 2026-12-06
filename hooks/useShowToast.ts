@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 import { toast } from "sonner";
 
-export type ToastType = "success" | "info" | "pending" | "error";
+type ToastType = "success" | "info" | "pending" | "error";
 
 export type ShowToastInput = {
   title: string;

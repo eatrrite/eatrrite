@@ -40,7 +40,7 @@ function watch(element: Element, margin: Margin, onEnter: () => void) {
   };
 }
 
-export type AppearProps = Omit<HTMLAttributes<HTMLElement>, "style"> & {
+type AppearProps = Omit<HTMLAttributes<HTMLElement>, "style"> & {
   as?: ElementType;
   delay?: number;
   duration?: number;

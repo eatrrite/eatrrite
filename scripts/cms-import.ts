@@ -6,8 +6,8 @@
 import { createBucketClient } from "@cosmicjs/sdk";
 import { CMS_COLLECTIONS, CMS_PAGES } from "@/features/cms/sources";
 import { isRecord, mergeShapes } from "@/features/cms/utils/shapes";
-import { buildMetafields } from "@/features/cms/utils/metafields";
-import { toCosmic, toCosmicItem } from "@/features/cms/utils/toCosmic";
+import { buildMetafields } from "./cms/metafields";
+import { toCosmic, toCosmicItem } from "./cms/toCosmic";
 import { collectImagePaths, uploadImages } from "./cms/uploadImages";
 
 const cosmic = createBucketClient({

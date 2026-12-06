@@ -12,6 +12,6 @@ export type TodoInput = {
   label: string;
 };
 
-export type TodoDayFilter = "today" | "yesterday" | "date" | "all";
-export type TodoStatusFilter = "all" | "pending" | "completed";
+type TodoDayFilter = "today" | "yesterday" | "date" | "all";
+type TodoStatusFilter = "all" | "pending" | "completed";
 export type TodoFilters = { day: TodoDayFilter; date: string; status: TodoStatusFilter };

@@ -1,7 +1,7 @@
 import { BlurIn } from "@/components/motion/BlurIn";
 import { displayDate, displayTime } from "@/features/appointment/utils/time";
 
-export type ConfirmedDetails = { name: string; service: string; date: string; time: string };
+type ConfirmedDetails = { name: string; service: string; date: string; time: string };
 
 // Left column of appointment-confirmed.php: status line and booking details.
 // "Payment received" only once the fee is paid (payment_status 'paid'); an admin booking may still owe it.

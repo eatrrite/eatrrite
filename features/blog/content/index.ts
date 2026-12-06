@@ -10,7 +10,8 @@ import { perimenopauseSignsWomenIgnore } from "@/features/blog/content/perimenop
 import { festiveSeasonEatingWithoutGuilt } from "@/features/blog/content/festive-season-eating-without-guilt";
 import { firstNutritionConsultationWhatToExpect } from "@/features/blog/content/first-nutrition-consultation-what-to-expect";
 
-// Every article, in the order of "Eat Rrite Blogs - Set 1". The listing shows them in this order.
+// Every article, in the order of "Eat Rrite Blogs - Set 1": the first import into Cosmic
+// (bun run cms:import-posts) and the copy shown if Cosmic cannot be reached.
 export const ARTICLES: readonly Article[] = [
   whyNothingWorksAfterEveryDiet,
   nutritionIsNotWeightLoss,

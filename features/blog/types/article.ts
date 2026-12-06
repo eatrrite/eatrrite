@@ -1,9 +1,3 @@
-// One block of an article's body, in the order the original article prints them.
-export type ArticleBlock =
-  | { kind: "h2"; text: string }
-  | { kind: "p"; text: string }
-  | { kind: "ul"; items: string[] };
-
 export type Article = {
   /** The address part: /blog/[slug]. Lowercase words joined with hyphens, for search. */
   slug: string;
@@ -17,12 +11,13 @@ export type Article = {
   category: string;
   /** India date, YYYY-MM-DD. */
   publishedAt: string;
-  /** Path under public/ for the featured image, WebP. */
+  /** The featured image: a path under public/ (the code copy) or a Cosmic CDN address. */
   image: string;
   imageAlt: string;
   /** Photo credit under the image, as the licence asks (CC BY and CC BY-SA need it). */
   imageCredit: string;
   /** The photo's own page, linked from the credit. */
   imageSource: string;
-  blocks: ArticleBlock[];
+  /** The article in markdown: paragraphs, "## " headings, "- " lists, bold, italics and links. */
+  body: string;
 };

@@ -5,10 +5,10 @@ import type { AppointmentStatus, PaymentStatus } from "@/types/appointment";
 
 export type AppointmentDateFilter = "all" | "today" | "this-week" | "this-month";
 
-export type AppointmentPaymentFilter = "all" | PaymentStatus;
+type AppointmentPaymentFilter = "all" | PaymentStatus;
 
 /** List order: last added or changed first (updated_at), or by appointment date and time. */
-export type AppointmentSort = "updated" | "date-asc" | "date-desc";
+type AppointmentSort = "updated" | "date-asc" | "date-desc";
 
 export type AppointmentListFilters = {
   query: string;

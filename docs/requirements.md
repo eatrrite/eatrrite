@@ -23,7 +23,7 @@ Client work for Mukta Patil on www.eatrrite.com: fixes, SEO, speed and automatio
 | Payments | Razorpay Standard Checkout and webhook; test mode until handover |
 | Meet links | Google Apps Script web app (`apps-script/Code.gs`), Calendar advanced service |
 | Messages | Email with nodemailer over SMTP; WhatsApp through Meta's Cloud API, direct, no provider (decided with Mukta; built, testing on the test number of Mukta's Meta app). Every message: `messages.md`; setup and status: `meta_whatsapp_flow.md` |
-| Site copy | Cosmic headless CMS, JSON files as fallback (`cosmic.md`) |
+| Site copy and blog | Cosmic headless CMS, JSON files and the Set 1 article files as fallback; blog posts in markdown, drawn with `react-markdown` (`cosmic.md`) |
 
 ## Design
 
@@ -38,7 +38,7 @@ Client work for Mukta Patil on www.eatrrite.com: fixes, SEO, speed and automatio
 | --- | --- |
 | `app/(site)/`, `app/admin/`, `app/api/` | Public pages; admin sign-in and panel; slots, appointments, payments, reminder cron, auth, Cosmic webhook |
 | `components/` | UI by page, layout, shared parts, shadcn `ui/` |
-| `features/` | `appointment/` (all booking code), `contact/` (contact form messages), `admin/`, `auth/` (Neon Auth), `blog/` (the articles in `content/` and their listing and pages until they move to Cosmic), `cms/` (Cosmic) |
+| `features/` | `appointment/` (all booking code), `contact/` (contact form messages), `admin/`, `auth/` (Neon Auth), `blog/` (listing and article pages; the Set 1 articles in `content/` are the fallback for the Cosmic `posts`), `cms/` (Cosmic) |
 | `emails/` | The shared email look; each feature's emails and WhatsApp messages are in its `messages/` folder, listed in `constants/messages.ts` |
 | `config/` | Environment getters (`env.ts`) and the 301 list (`redirects.ts`) |
 | `constants/` | Brand, routes, WhatsApp links, and the page copy JSON that seeded Cosmic and is its fallback |

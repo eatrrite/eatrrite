@@ -6,7 +6,7 @@ import type { Lead } from "@/types/lead";
 // The Leads list: filtering and order.
 
 // A lead with no age (website bookings) only shows under "All ages".
-export function matchesAgeFilter(age: number | undefined, filter: LeadAgeFilter): boolean {
+function matchesAgeFilter(age: number | undefined, filter: LeadAgeFilter): boolean {
   if (filter === "all") return true;
   if (age === undefined) return false;
   if (filter === "under18") return age < 18;

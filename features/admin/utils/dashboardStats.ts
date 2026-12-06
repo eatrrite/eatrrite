@@ -42,7 +42,7 @@ function countPaid(appointments: Appointment[], filters: DashboardFilters, windo
   return paid.filter((item) => isInWindow(item.paidAt ?? item.createdAt, window)).length;
 }
 
-export function percentChange(current: number, previous: number): number | null {
+function percentChange(current: number, previous: number): number | null {
   if (previous !== 0) return Math.round(((current - previous) / previous) * 100);
   if (current === 0) return 0;
   return null;

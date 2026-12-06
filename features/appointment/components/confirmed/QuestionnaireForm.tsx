@@ -7,7 +7,7 @@ import { ChoiceChips } from "@/components/admin/forms/ChoiceChips";
 import { QuestionLabel } from "@/components/admin/forms/QuestionLabel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import copy from "@/features/appointment/constants/questionnaire.json";
+import { QUESTIONNAIRE_INTRO } from "@/features/appointment/constants/questionnaireIntro";
 import { submitQuestionnaireAction } from "@/features/appointment/services/bookingActions";
 import type { ConfirmedBooking } from "@/features/appointment/services/questionnaireDb";
 import type { QuestionnaireAnswers, QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
@@ -75,10 +75,10 @@ export function QuestionnaireForm({ booking, questions }: { booking: ConfirmedBo
   return (
     <form noValidate onSubmit={submit} className="space-y-6">
       <header>
-        <p className="m-0 type-eyebrow text-accent-deep">{copy.kicker}</p>
-        <h2 className="mt-2 mb-2 font-heading text-2xl font-bold text-ink">{copy.title}</h2>
-        <p className="m-0 text-text">{copy.lead}</p>
-        <p className="mt-2 mb-0 text-sm text-muted-foreground">{copy.note}</p>
+        <p className="m-0 type-eyebrow text-accent-deep">{QUESTIONNAIRE_INTRO.kicker}</p>
+        <h2 className="mt-2 mb-2 font-heading text-2xl font-bold text-ink">{QUESTIONNAIRE_INTRO.title}</h2>
+        <p className="m-0 text-text">{QUESTIONNAIRE_INTRO.lead}</p>
+        <p className="mt-2 mb-0 text-sm text-muted-foreground">{QUESTIONNAIRE_INTRO.note}</p>
       </header>
 
       <div className="space-y-2">

@@ -12,7 +12,6 @@ import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { ProgramGridSection } from "@/components/home/ProgramGridSection";
-import { ProgramsSection } from "@/components/home/ProgramsSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 

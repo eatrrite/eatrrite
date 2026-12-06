@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { cn } from "cn";
 
-export type FormStep = { label: string; done: boolean };
+type FormStep = { label: string; done: boolean };
 
 type FormStepperProps = {
   steps: FormStep[];

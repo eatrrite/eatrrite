@@ -3,7 +3,7 @@ import { STATUS_BADGE_BASE, STATUS_TONES, type StatusTone } from "@/features/adm
 import type { AppointmentStatus } from "@/types/appointment";
 import { cn } from "cn";
 
-export const APPOINTMENT_STATUS_TONES: Record<AppointmentStatus, StatusTone> = {
+const APPOINTMENT_STATUS_TONES: Record<AppointmentStatus, StatusTone> = {
   upcoming: "pending",
   completed: "success",
   "not-attended": "muted",

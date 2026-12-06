@@ -1,4 +1,4 @@
-import { isImagePath, isRecord, ITEM_KEY, mergeShapes } from "./shapes";
+import { isImagePath, isRecord, ITEM_KEY, mergeShapes } from "@/features/cms/utils/shapes";
 
 // Turns JSON content into Cosmic metadata values. Image paths become the Cosmic media name
 // that the import uploaded for them (`mediaNames`: local path → media name).

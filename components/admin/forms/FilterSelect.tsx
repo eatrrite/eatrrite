@@ -11,7 +11,7 @@ import {
 import { cn } from "cn";
 
 /** `short` is what the closed button shows when the full label is too long for it. */
-export type FilterOption<T extends string> = { value: T; label: string; short?: string };
+type FilterOption<T extends string> = { value: T; label: string; short?: string };
 
 // A small dropdown for list filters (dashboard, to-dos). Shows the chosen option's label.
 export function FilterSelect<T extends string>({

@@ -30,7 +30,7 @@ export async function getBookingSettings(): Promise<BookingSettings> {
   };
 }
 
-export async function getScheduleRows(): Promise<ScheduleRow[]> {
+async function getScheduleRows(): Promise<ScheduleRow[]> {
   "use cache";
   cacheTag(BOOKING_CONFIG_TAG);
   cacheLife("hours");

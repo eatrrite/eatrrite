@@ -5,10 +5,10 @@ import { useHeroSlide } from "@/components/home/hero/HeroSlideContext";
 import { BrushMark } from "./BrushMark";
 import { cn } from "cn";
 
-export type HeroSlideCopy = { title: string; highlight: string };
+type HeroSlideCopy = { title: string; highlight: string };
 
 /** Gap between one letter's reveal and the next; a full headline writes in about 2 seconds. */
-export const LETTER_STEP_MS = 15;
+const LETTER_STEP_MS = 15;
 
 // One size for every slide, so the headlines look alike and nothing below moves. The width is in
 // ch (it grows with the font), set so each headline wraps to three lines on tablets and up. Slide 1

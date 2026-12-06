@@ -25,7 +25,7 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `components/shared/` | Parts used by several pages |
 | `components/ui/` | shadcn components |
 | `components/admin/` | Admin panel, by page (`components/admin/calendar/`) |
-| `features/<feature>/` | Everything one feature needs, in one place: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `stores/`, `messages/` (its emails and WhatsApp messages, written and sent in one function each). Today: `features/appointment/`, `features/contact/` (contact form messages), `features/auth/` (Neon Auth: sign-in, sign-up, session, profile), `features/admin/` (all admin logic: `services/` load and save actions, `stores/` the zustand `useAdminStore` with `saveOrRevert`, `hooks/`, `utils/` and `constants/` named by screen), `features/cms/` |
+| `features/<feature>/` | Everything one feature needs, in one place: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `stores/`, `messages/` (its emails and WhatsApp messages, written and sent in one function each). Today: `features/appointment/`, `features/contact/` (contact form messages), `features/auth/` (Neon Auth: sign-in, sign-up, session, profile), `features/admin/` (all admin logic: `services/` load and save actions, `stores/` the zustand `useAdminStore` with `saveOrRevert`, `hooks/`, `utils/` and `constants/` named by screen), `features/blog/` (blog listing and article pages; `content/` holds the Set 1 articles, the fallback for Cosmic), `features/cms/` (Cosmic: page copy and blog posts) |
 | `emails/` | The shared email look (`layout.ts`, `parts.ts`, `theme.ts`, `logo.ts`). Each feature's messages live in its own `messages/` folder; the list of every message is `constants/messages.ts` (`MESSAGES`) |
 | `constants/<page>/` | Copy for one page, such as `constants/about/`. Imported into Cosmic once; now the shape and the fallback |
 | `constants/` | Brand manifest, motion values, and the address maps: `routes.ts` (every page: `ROUTES`, `ADMIN_ROUTES`, `adminAppointmentPath(id)`), `api.ts` (every API route: `API_URL.slots.url`, `API_URL.slots.method`), `admin/nav.ts` (the admin sidebar) |
@@ -35,6 +35,7 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `config/` | Server environment variables |
 | `types/` | Shared types, including the records the booking and admin features both use: `appointment.ts`, `lead.ts`, `schedule.ts` |
 | `db/migrations/` | SQL to run in Neon, numbered in order |
+| `scripts/` | Run with `bun run`: the checks (`check:rules`, `check:booking`, `check:cms`), `db:migrate`, the one-time Cosmic imports (`cms:import`, `cms:import-posts`; their helpers in `scripts/cms/`) and `whatsapp:templates` |
 
 New feature code goes in `features/<feature>/`. Import it with `@/features/<feature>/...`. A feature never imports another feature's internals, with one exception: the admin uses the booking rules and questionnaire helpers from `features/appointment/` (never the other way round). Shared code (`components/ui`, `utils/apiResponse`, `services/database`) never imports from a feature.
 

@@ -6,8 +6,10 @@ import { BlogGrid } from "@/features/blog/components/BlogGrid";
 import { relatedArticles } from "@/features/blog/utils/articles";
 
 // Two or three other articles at the end, and a way back to the listing (brief §11.1).
-export function ArticleRelated({ article }: { article: Article }) {
-  const related = relatedArticles(article);
+type ArticleRelatedProps = { article: Article; articles: readonly Article[] };
+
+export function ArticleRelated({ article, articles }: ArticleRelatedProps) {
+  const related = relatedArticles(article, articles);
   if (related.length === 0) return null;
   return (
     <>

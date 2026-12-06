@@ -9,6 +9,7 @@ import programsPage from "@/constants/programs/content.json";
 import packages from "@/constants/programs/packages.json";
 import programs from "@/constants/programs/programs.json";
 import booking from "@/features/appointment/constants/content.json";
+import { ARTICLES } from "@/features/blog/content";
 
 // Every piece of site copy that Cosmic manages. The JSON files are three things at once:
 // the first import into Cosmic, the shape Cosmic data is read back into, and the fallback the
@@ -37,3 +38,8 @@ export type CmsPageKey = keyof typeof CMS_PAGES;
 export type CmsCollectionKey = keyof typeof CMS_COLLECTIONS;
 export type CmsPage<K extends CmsPageKey> = (typeof CMS_PAGES)[K]["content"];
 export type CmsItem<K extends CmsCollectionKey> = (typeof CMS_COLLECTIONS)[K]["items"][number];
+
+// Blog posts: one Cosmic object per article. Unlike the pages, their fields are written out by
+// hand (scripts/cms/postFields.ts), and the article files in features/blog/content are the
+// fallback.
+export const CMS_POSTS = { type: "posts", title: "Blog Posts", singular: "Blog Post", emoji: "📝", fallback: ARTICLES } as const;
