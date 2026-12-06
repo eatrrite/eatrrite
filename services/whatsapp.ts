@@ -1,6 +1,6 @@
 import "server-only";
 import { env } from "@/config/env";
-import { WHATSAPP_GRAPH_VERSION, WHATSAPP_LANGUAGE } from "@/constants/whatsappTemplates";
+import { WHATSAPP_GRAPH_VERSION, WHATSAPP_LANGUAGE } from "@/constants/messages";
 import { whatsAppNumber } from "@/utils/phone";
 
 const TIMEOUT_MS = 10_000;

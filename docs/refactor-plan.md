@@ -157,8 +157,8 @@ Goal: Mukta writes, edits and publishes blog posts in Cosmic, from her iPhone to
 ## Progress
 
 - [x] Phase 1: root maps (6 Dec 2026). Written out on purpose: Next's `proxy` matcher and the Vercel-host pattern in `redirects.ts` (Next needs literal patterns), the old addresses in `redirects.ts`, and `/thank-you` in `robots.ts` (a planned page, task 2.3)
-- [ ] Phase 2: auth
-- [ ] Phase 3: email and WhatsApp messages
+- [x] Phase 2: auth (6 Dec 2026). `proxy.ts` now remembers the requested page itself (`rememberRequestedPage.ts` gone); `AuthForm` (one form switching on `mode`) split into `LoginForm` and `SignupForm` on the shared `AuthCard`, with `NextPageField` folded into `LoginForm`; unused `getProfile` removed. 15 auth files down to 13
+- [x] Phase 3: email and WhatsApp messages (6 Dec 2026). `MESSAGES` in `constants/messages.ts` replaces `constants/whatsappTemplates.ts` and also holds the reminder hours; each send function now writes its own wording (`features/appointment/messages/`, `features/contact/messages/`), so 8 template and send files became 4; the reminder job moved beside them. Every payload checked byte-identical against the old code (24 outcomes, 17 messages)
 - [ ] Phase 4: booking and slots
 - [ ] Phase 5: admin
 - [ ] Phase 6: public site and CMS

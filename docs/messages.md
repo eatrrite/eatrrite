@@ -206,17 +206,17 @@ Team emails go to every `ADMIN_NOTIFY_EMAIL` address with Reply-To set to the cu
 | `services/mailer.ts` | `sendMail`: the only function that talks to SMTP |
 | `services/whatsapp.ts` | `sendWhatsAppMessage`, `sendWhatsAppToTeam`, `cleanParam`: the only code that calls Meta |
 | `utils/phone.ts`, `utils/name.ts` | `whatsAppNumber`, `indianMobile`, `firstName` |
-| `constants/whatsappTemplates.ts` | Template names, language, Graph API version, WhatsApp reminder hours |
+| `constants/messages.ts` | `MESSAGES`: every message, when it is sent, to whom, its email function and WhatsApp template name; `REMINDER_HOURS`, `WHATSAPP_REMINDER_HOURS`, the template language and Graph API version |
 | `constants/routes.ts` | `adminAppointmentPath` (`/admin/appointments?id=…`) |
 | `emails/` | Shared email look: `layout.ts`, `parts.ts`, `theme.ts`, `logo.ts` |
-| `features/appointment/emails/templates.ts`, `features/appointment/whatsapp/templates.ts` | Booking messages 1–4 |
-| `features/appointment/services/bookingMessageData.ts` | One query for everything a booking message needs |
-| `features/appointment/services/bookingEmails.ts`, `features/appointment/services/bookingWhatsApp.ts` | Booking send functions |
-| `features/appointment/services/questionnaireReminders.ts` | Reminder hours, the 48-hour stop and which hours also go on WhatsApp |
-| `features/contact/emails/templates.ts`, `features/contact/whatsapp/templates.ts` | Contact messages 5–6 |
-| `features/contact/services/enquiryEmails.ts`, `features/contact/services/enquiryWhatsApp.ts`, `features/contact/services/enquiryActions.ts` | Contact send functions and the form's server action |
+| `features/appointment/messages/bookingEmails.ts` | Booking emails 1–4: each function loads the appointment, writes the email and sends it |
+| `features/appointment/messages/bookingWhatsApp.ts` | Booking WhatsApp 1–4: each function loads the appointment and sends its template |
+| `features/appointment/messages/bookingMessageData.ts` | One query for everything a booking message needs |
+| `features/appointment/messages/questionnaireReminders.ts` | The reminder job: the 48-hour stop, one reminder per run, which hours also go on WhatsApp |
+| `features/contact/messages/enquiryEmails.ts`, `features/contact/messages/enquiryWhatsApp.ts` | Contact messages 5–6, written and sent in one function each |
+| `features/contact/services/enquiryActions.ts` | The contact form's server action |
 
-To add a message: write the template here, create it in Meta, add its name to `constants/whatsappTemplates.ts`, add a builder in the feature's `whatsapp/templates.ts` and email in `emails/templates.ts`, add one send function per channel, and call each on its own line with `after()`.
+To add a message: write the template here, create it in Meta, add an entry to `MESSAGES` in `constants/messages.ts`, add one send function per channel in the feature's `messages/` folder (wording and sending together), and call each on its own line with `after()`.
 
 ## Edge cases
 

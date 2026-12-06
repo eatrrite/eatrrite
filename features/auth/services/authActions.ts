@@ -38,7 +38,7 @@ export async function signUpAction(_state: AuthFormState, form: FormData): Promi
   redirect(ADMIN_ROUTES.dashboard);
 }
 
-export async function signOutAction() {
+export async function signOutAction(): Promise<void> {
   await neonAuth().signOut();
   redirect(ADMIN_ROUTES.login);
 }

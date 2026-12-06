@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { env } from "@/config/env";
-import { sendQuestionnaireEmail } from "@/features/appointment/services/bookingEmails";
-import { sendBookingConfirmedWhatsApp } from "@/features/appointment/services/bookingWhatsApp";
+import { sendQuestionnaireEmail } from "@/features/appointment/messages/bookingEmails";
+import { sendBookingConfirmedWhatsApp } from "@/features/appointment/messages/bookingWhatsApp";
 import { confirmBooking, holdForOrder } from "@/features/appointment/services/bookingDb";
 import { isValidWebhookSignature } from "@/features/appointment/utils/razorpaySignature";
 import { fail, ok } from "@/utils/apiResponse";

@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { env } from "@/config/env";
-import { runQuestionnaireReminders } from "@/features/appointment/services/questionnaireReminders";
+import { runQuestionnaireReminders } from "@/features/appointment/messages/questionnaireReminders";
 import { fail, ok } from "@/utils/apiResponse";
 
 const matches = (given: string, expected: string) =>

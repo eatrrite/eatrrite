@@ -25,8 +25,8 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `components/shared/` | Parts used by several pages |
 | `components/ui/` | shadcn components |
 | `components/admin/` | Admin panel, by page (`components/admin/calendar/`) |
-| `features/<feature>/` | Everything one feature needs, in one place: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `stores/`, `emails/`, `whatsapp/`. Today: `features/appointment/`, `features/contact/` (contact form messages), `features/auth/` (Neon Auth: sign-in, sign-up, session, profile), `features/admin/` (admin data load and save actions), `features/cms/` |
-| `emails/` | The shared email look (`layout.ts`, `parts.ts`, `theme.ts`, `logo.ts`). Each feature's email wording lives in its own `emails/templates.ts` |
+| `features/<feature>/` | Everything one feature needs, in one place: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `stores/`, `messages/` (its emails and WhatsApp messages, written and sent in one function each). Today: `features/appointment/`, `features/contact/` (contact form messages), `features/auth/` (Neon Auth: sign-in, sign-up, session, profile), `features/admin/` (admin data load and save actions), `features/cms/` |
+| `emails/` | The shared email look (`layout.ts`, `parts.ts`, `theme.ts`, `logo.ts`). Each feature's messages live in its own `messages/` folder; the list of every message is `constants/messages.ts` (`MESSAGES`) |
 | `stores/` | Client state for the admin (zustand), until Neon is wired |
 | `constants/<page>/` | Copy for one page, such as `constants/about/`. Imported into Cosmic once; now the shape and the fallback |
 | `constants/` | Brand manifest, motion values, and the address maps: `routes.ts` (every page: `ROUTES`, `ADMIN_ROUTES`, `adminAppointmentPath(id)`), `api.ts` (every API route: `API_URL.slots.url`, `API_URL.slots.method`), `admin/nav.ts` (the admin sidebar) |

@@ -2,12 +2,12 @@
 // approved. Used at go-live, because templates do not move between accounts (docs/meta_whatsapp_flow.md).
 // Usage: bun run whatsapp:templates <from account id>                    (lists them, changes nothing)
 //        bun run whatsapp:templates <from account id> <to account id>    (creates them on the second)
-import { WHATSAPP_GRAPH_VERSION, WHATSAPP_LANGUAGE, WHATSAPP_TEMPLATES } from "../constants/whatsappTemplates";
+import { MESSAGES, WHATSAPP_GRAPH_VERSION, WHATSAPP_LANGUAGE } from "../constants/messages";
 
 type Template = { name: string; status: string; language: string; category: string; components: unknown[] };
 
 const TIMEOUT_MS = 20_000;
-const SITE_NAMES: string[] = Object.values(WHATSAPP_TEMPLATES);
+const SITE_NAMES: string[] = Object.values(MESSAGES).map((message) => message.whatsappTemplate);
 const token = process.env.WHATSAPP_TOKEN;
 
 // One call to Meta: GET without a body, POST with one. Throws Meta's own error text.

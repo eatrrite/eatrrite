@@ -1,8 +1,8 @@
 "use server";
 
 import { after } from "next/server";
-import { sendAdminBookingEmail, sendMeetLinkEmail } from "@/features/appointment/services/bookingEmails";
-import { sendAdminBookingWhatsApp, sendMeetLinkWhatsApp } from "@/features/appointment/services/bookingWhatsApp";
+import { sendAdminBookingEmail, sendMeetLinkEmail } from "@/features/appointment/messages/bookingEmails";
+import { sendAdminBookingWhatsApp, sendMeetLinkWhatsApp } from "@/features/appointment/messages/bookingWhatsApp";
 import { saveQuestionnaire, type QuestionnaireInput } from "@/features/appointment/services/questionnaireDb";
 import { attempt, type ActionResult } from "@/utils/actionResult";
 

@@ -29,8 +29,3 @@ export async function ensureProfile(user: AdminUser): Promise<Profile> {
     where id = ${user.id} and not exists (select 1 from made)`;
   return toProfile(rows[0] as ProfileRow);
 }
-
-export async function getProfile(id: string): Promise<Profile | null> {
-  const rows = await db()`select id, name, email, mobile, address from er_profiles where id = ${id}`;
-  return rows[0] ? toProfile(rows[0] as ProfileRow) : null;
-}

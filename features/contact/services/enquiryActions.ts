@@ -2,8 +2,8 @@
 
 import { after } from "next/server";
 import { BRAND } from "@/constants/brand";
-import { sendAdminEnquiryEmail, sendEnquiryReceivedEmail } from "@/features/contact/services/enquiryEmails";
-import { sendAdminEnquiryWhatsApp, sendEnquiryReceivedWhatsApp } from "@/features/contact/services/enquiryWhatsApp";
+import { sendAdminEnquiryEmail, sendEnquiryReceivedEmail } from "@/features/contact/messages/enquiryEmails";
+import { sendAdminEnquiryWhatsApp, sendEnquiryReceivedWhatsApp } from "@/features/contact/messages/enquiryWhatsApp";
 import { validateEnquiry } from "@/features/contact/utils/validateEnquiry";
 import type { ActionResult } from "@/utils/actionResult";
 

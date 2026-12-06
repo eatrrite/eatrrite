@@ -1,17 +1,15 @@
 import "server-only";
-import { WHATSAPP_REMINDER_HOURS } from "@/constants/whatsappTemplates";
-import { sendReminderEmail } from "@/features/appointment/services/bookingEmails";
-import { sendReminderWhatsApp } from "@/features/appointment/services/bookingWhatsApp";
+import { REMINDER_HOURS, WHATSAPP_REMINDER_HOURS } from "@/constants/messages";
+import { sendReminderEmail } from "@/features/appointment/messages/bookingEmails";
+import { sendReminderWhatsApp } from "@/features/appointment/messages/bookingWhatsApp";
 import { db } from "@/services/database";
 
-// Same timings as the PHP site (constants/questionnaire-reminders.php): hours after payment.
-export const REMINDER_HOURS = [1, 3, 6, 12, 24, 30, 36];
 const STOP_AFTER_HOURS = 48;
 
 type Pending = { id: string; hours_since: number; reminders_sent: number[] };
 
 // The first reminder hour that has passed and was not sent yet, or null.
-export const nextReminder = (hoursSince: number, sent: number[]) =>
+const nextReminder = (hoursSince: number, sent: number[]) =>
   REMINDER_HOURS.find((hour) => hoursSince >= hour && !sent.includes(hour)) ?? null;
 
 // Paid, upcoming appointments whose questionnaire is still empty, paid in the last 48 hours.

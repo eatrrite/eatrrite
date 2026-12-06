@@ -8,7 +8,7 @@ import { neonAuth } from "@/features/auth/services/neonAuth";
 
 // The signed-in admin, or null when nobody is signed in or the email is not an admin email.
 // Sessions are per request, so this never runs while pages are prerendered at build time.
-export async function currentAdmin(): Promise<AdminUser | null> {
+async function currentAdmin(): Promise<AdminUser | null> {
   await connection();
   const { data } = await neonAuth().getSession();
   const user = data?.user;

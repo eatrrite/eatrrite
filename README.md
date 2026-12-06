@@ -26,10 +26,10 @@ Test payments move no money.
 | `app/admin/` | Admin login, signup and panel |
 | `app/api/` | Slots, booking, payment verify, Razorpay webhook, reminder cron, Cosmic webhook |
 | `features/` | `appointment/`, `contact/`, `auth/`, `admin/`, `blog/`, `cms/` (Cosmic): everything one feature needs |
-| `emails/` | Shared email look |
+| `emails/` | Shared email look; each feature's emails and WhatsApp messages are in its `messages/` folder, listed in `constants/messages.ts` |
 | `services/` | Database, email (SMTP) and WhatsApp (Meta) senders |
 | `components/` | Page parts, layout, shared parts, shadcn `ui/` |
-| `constants/` | Brand, page addresses (`routes.ts`), API routes (`api.ts`), admin sidebar (`admin/nav.ts`), WhatsApp links and template names; page copy JSON (imported into Cosmic, now the fallback) |
+| `constants/` | Brand, page addresses (`routes.ts`), API routes (`api.ts`), admin sidebar (`admin/nav.ts`), every email and WhatsApp message (`messages.ts`), WhatsApp chat links; page copy JSON (imported into Cosmic, now the fallback) |
 | `config/` | Server environment, redirects |
 | `db/migrations/` | SQL for Neon, numbered |
 | `docs/` | Requirements, tasks, rules and flows; `docs/blogs/` holds the brief, the blog PDF and the image credits |
