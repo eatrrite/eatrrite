@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { BRAND } from "@/constants/brand";
 import { NextPageField } from "@/features/auth/components/NextPageField";
 import { signInAction, signUpAction } from "@/features/auth/services/authActions";
-import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
+import { ADMIN_ROUTES } from "@/constants/routes";
 
 const COPY = {
   login: {

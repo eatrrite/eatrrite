@@ -20,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAdminProfile } from "@/hooks/admin/useAdminProfile";
+import { ADMIN_ROUTES } from "@/constants/routes";
 
 type AdminUserMenuProps = {
   onLogout: () => Promise<void>;
@@ -72,11 +73,11 @@ export function AdminUserMenu({ onLogout }: AdminUserMenuProps) {
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuItem onClick={() => go("/admin/account")}>
+            <DropdownMenuItem onClick={() => go(ADMIN_ROUTES.account)}>
               <UserRound />
               Profile
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => go("/admin/settings")}>
+            <DropdownMenuItem onClick={() => go(ADMIN_ROUTES.settings)}>
               <Settings />
               Preferences
             </DropdownMenuItem>

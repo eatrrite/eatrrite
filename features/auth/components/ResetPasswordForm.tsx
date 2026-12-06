@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthCard, AuthError } from "@/features/auth/components/AuthCard";
 import { resetPasswordAction } from "@/features/auth/services/passwordActions";
-import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
+import { ADMIN_ROUTES } from "@/constants/routes";
 
 // The page the reset email opens (?token=…). Neon Auth adds ?error=… when the link is no good.
 export function ResetPasswordForm() {

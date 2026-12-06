@@ -29,7 +29,7 @@ Test payments move no money.
 | `emails/` | Shared email look |
 | `services/` | Database, email (SMTP) and WhatsApp (Meta) senders |
 | `components/` | Page parts, layout, shared parts, shadcn `ui/` |
-| `constants/` | Brand, routes, WhatsApp links and template names; page copy JSON (imported into Cosmic, now the fallback) |
+| `constants/` | Brand, page addresses (`routes.ts`), API routes (`api.ts`), admin sidebar (`admin/nav.ts`), WhatsApp links and template names; page copy JSON (imported into Cosmic, now the fallback) |
 | `config/` | Server environment, redirects |
 | `db/migrations/` | SQL for Neon, numbered |
 | `docs/` | Requirements, tasks, rules and flows; `docs/blogs/` holds the brief, the blog PDF and the image credits |

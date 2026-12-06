@@ -1,17 +1,18 @@
-import { API } from "@/features/appointment/constants/api";
+import { API_URL } from "@/constants/api";
 import type { CheckoutOrder } from "@/features/appointment/hooks/useRazorpayCheckout";
 import type { BookingInput } from "@/features/appointment/types/booking";
 import type { RazorpaySuccess } from "@/features/appointment/types/razorpay";
 
 type ApiResult<T> = ({ ok: true } & T) | { ok: false; error: string };
+type ApiRoute = { url: string; method: string };
 
 const NETWORK_ERROR = "Network error. Please check your connection and try again.";
 
-// One POST helper for the browser. Network errors become a readable message.
-async function post<T>(url: string, body: unknown): Promise<ApiResult<T>> {
+// One JSON request helper for the browser. Network errors become a readable message.
+async function send<T>(route: ApiRoute, body: unknown): Promise<ApiResult<T>> {
   try {
-    const response = await fetch(url, {
-      method: "POST",
+    const response = await fetch(route.url, {
+      method: route.method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
@@ -22,19 +23,20 @@ async function post<T>(url: string, body: unknown): Promise<ApiResult<T>> {
 }
 
 // Checks the slot, holds it and creates the Razorpay order.
-export const startBooking = (input: BookingInput) => post<CheckoutOrder>(API.appointments, input);
+export const startBooking = (input: BookingInput) => send<CheckoutOrder>(API_URL.startBooking, input);
 
 // Frees a held slot after the payment was closed or failed. Best effort: the hold runs out anyway.
-export const releaseHold = (holdId: string) => post<{ released: true }>(API.releaseHold, { holdId });
+export const releaseHold = (holdId: string) => send<{ released: true }>(API_URL.releaseHold, { holdId });
 
 // Checks the payment signature and saves the booking. Returns the new appointment's id.
 export const verifyPayment = (payment: RazorpaySuccess, holdId: string, booking: BookingInput) =>
-  post<{ appointmentId: string }>(API.verifyPayment, { ...payment, holdId, booking });
+  send<{ appointmentId: string }>(API_URL.verifyPayment, { ...payment, holdId, booking });
 
 // Open start times for every bookable day, keyed by date.
 export async function fetchAvailability(): Promise<ApiResult<{ days: Record<string, string[]> }>> {
   try {
-    return await (await fetch(API.slots, { cache: "no-store" })).json();
+    const response = await fetch(API_URL.slots.url, { method: API_URL.slots.method, cache: "no-store" });
+    return await response.json();
   } catch {
     return { ok: false, error: NETWORK_ERROR };
   }

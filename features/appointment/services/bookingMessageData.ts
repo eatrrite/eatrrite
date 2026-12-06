@@ -1,6 +1,6 @@
 import "server-only";
 import { env } from "@/config/env";
-import { ADMIN_TODAY_PATH, confirmedPath } from "@/constants/routes";
+import { adminAppointmentPath, confirmedPath } from "@/constants/routes";
 import type { BookingMessageData } from "@/features/appointment/types/bookingMessage";
 import { db } from "@/services/database";
 import { formatTimeLabel } from "@/utils/admin/time";
@@ -39,6 +39,6 @@ export async function bookingMessageData(appointmentId: string): Promise<Booking
     meetLink: row.meet_link ?? "",
     paymentId: row.payment_id ?? "",
     questionnaireUrl: `${env.siteUrl()}${confirmedPath(appointmentId)}`,
-    adminTodayUrl: `${env.siteUrl()}${ADMIN_TODAY_PATH}`,
+    adminAppointmentUrl: `${env.siteUrl()}${adminAppointmentPath(appointmentId)}`,
   };
 }

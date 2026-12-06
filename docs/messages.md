@@ -17,7 +17,7 @@ The source of truth for every message the site sends: when, to whom, the exact W
 | 1 | Payment confirmed (new booking only) | Customer | `questionnaireEmail` (`sendQuestionnaireEmail`) | `booking_confirmed` (`sendBookingConfirmedWhatsApp`) |
 | 2 | Reminder while the questionnaire is empty | Customer | `reminderEmail` (`sendReminderEmail`) at 1, 3, 6, 12, 24, 30, 36 h | `questionnaire_reminder` (`sendReminderWhatsApp`) at 3 and 24 h only |
 | 3 | Questionnaire submitted (first time only) | Customer | `meetLinkEmail` (`sendMeetLinkEmail`) | `consultation_meet_link` (`sendMeetLinkWhatsApp`) |
-| 4 | Questionnaire submitted (first time only) | Team | `adminBookingEmail` (`sendAdminBookingEmail`) | `admin_booking_alert` (`sendAdminBookingWhatsApp`) |
+| 4 | Questionnaire submitted (first time only) | Team | `adminBookingEmail` (`sendAdminBookingEmail`) | `admin_booking_alert_v2` (`sendAdminBookingWhatsApp`) |
 | 5 | Contact form sent | Team | `adminNewEnquiryEmail` (`sendAdminEnquiryEmail`) | `admin_new_enquiry` (`sendAdminEnquiryWhatsApp`) |
 | 6 | Contact form reached the team | Customer | `enquiryReceivedEmail` (`sendEnquiryReceivedEmail`), only if they gave an email | `enquiry_received` (`sendEnquiryReceivedWhatsApp`) |
 
@@ -37,7 +37,7 @@ So: **6 WhatsApp templates**, **6 email templates**, **12 send functions** (one 
 
 ## WhatsApp templates to create in Meta
 
-Templates belong to a **Messaging account** (Meta's WhatsApp Business account that holds templates), so each one is created once per account: on the test Messaging account now (done by API, `meta_whatsapp_flow.md` §3), again on Mukta's at go-live. The six names below are final on every account; never reuse the retired `meet_link_ready` or `admin_new_booking`. Copy every value exactly; the name, language, number of variables and button order must match the code.
+Templates belong to a **Messaging account** (Meta's WhatsApp Business account that holds templates), so each one is created once per account: on the test Messaging account now (done by API, `meta_whatsapp_flow.md`), again on Mukta's at go-live. The six names below are final on every account; never reuse the retired `meet_link_ready`, `admin_new_booking` or `admin_booking_alert` (replaced by `_v2` to link one appointment). Copy every value exactly; the name, language, number of variables and button order must match the code.
 
 ### How to create one
 
@@ -118,17 +118,18 @@ Hi {{1}}, thank you for completing the questionnaire. Your Eat Rrite consultatio
 Tap the button below to join on Google Meet at your booked time. Please join a couple of minutes early, from a quiet place.
 ```
 
-### 4. `admin_booking_alert` (team, after the questionnaire)
+### 4. `admin_booking_alert_v2` (team, after the questionnaire)
 
 | Field | Value |
 | --- | --- |
 | Category / type | Utility / Default |
-| Name | `admin_booking_alert` |
+| Name | `admin_booking_alert_v2` |
 | Language | English |
 | Footer | none |
 | Button 1 (must be first) | Visit website · text `Join Google Meet` · **Dynamic** · URL `https://meet.google.com/{{1}}` |
 | Button 1 sample URL | `https://meet.google.com/abc-defg-hij` |
-| Button 2 | Visit website · text `Today's appointments` · **Static** · URL `https://www.eatrrite.com/admin/calendar?view=day` |
+| Button 2 | Visit website · text `View appointment` · **Dynamic** · URL `https://www.eatrrite.com/admin/appointments?id={{1}}` (the appointment id) |
+| Button 2 sample URL | `https://www.eatrrite.com/admin/appointments?id=3f2b8c1e-5a6d-4e7f-9a0b-1c2d3e4f5a6b` |
 | Body samples | {{1}} `Asha Rao` · {{2}} `Weight Loss` · {{3}} `Tuesday, 10 November 2026` · {{4}} `11:30 AM` · {{5}} `9876543210` |
 
 Body:
@@ -192,7 +193,7 @@ All share one look (`emails/layout.ts`: logo, teal band, white card, beige foote
 | `questionnaireEmail` | Booking confirmed for {date, time}: one step left | Fill in the questionnaire |
 | `reminderEmail` | Reminder: your questionnaire for {date, time} | Fill in the questionnaire |
 | `meetLinkEmail` | Your Google Meet link for {date, time} | Join Google Meet |
-| `adminBookingEmail` | New consultation: {name}, {date, time} | Join Google Meet; Today's appointments |
+| `adminBookingEmail` | New consultation: {name}, {date, time} | Join Google Meet; View appointment |
 | `adminNewEnquiryEmail` | New enquiry: {name}, {program} | Reply on WhatsApp; Call |
 | `enquiryReceivedEmail` | We have received your enquiry, {first name} | Book a consultation |
 
@@ -206,7 +207,7 @@ Team emails go to every `ADMIN_NOTIFY_EMAIL` address with Reply-To set to the cu
 | `services/whatsapp.ts` | `sendWhatsAppMessage`, `sendWhatsAppToTeam`, `cleanParam`: the only code that calls Meta |
 | `utils/phone.ts`, `utils/name.ts` | `whatsAppNumber`, `indianMobile`, `firstName` |
 | `constants/whatsappTemplates.ts` | Template names, language, Graph API version, WhatsApp reminder hours |
-| `constants/routes.ts` | `ADMIN_TODAY_PATH` (`/admin/calendar?view=day`) |
+| `constants/routes.ts` | `adminAppointmentPath` (`/admin/appointments?id=…`) |
 | `emails/` | Shared email look: `layout.ts`, `parts.ts`, `theme.ts`, `logo.ts` |
 | `features/appointment/emails/templates.ts`, `features/appointment/whatsapp/templates.ts` | Booking messages 1–4 |
 | `features/appointment/services/bookingMessageData.ts` | One query for everything a booking message needs |
@@ -231,7 +232,7 @@ To add a message: write the template here, create it in Meta, add its name to `c
 | Reminder email permanently failing | Reminders stay on the first unsent hour, so the WhatsApp reminders (3 and 24 h) wait too; fix SMTP |
 | Contact form filled by a bot (hidden `website` field) | Told it worked, nothing sent, log line |
 | Contact form: team email and WhatsApp both fail | Error toast with the phone number; no acknowledgement to the visitor |
-| Admin opens "Today's appointments" signed out | Sign-in page, then the calendar's day view they asked for (`?next=`) |
+| Admin opens "View appointment" signed out | Sign-in page, then that appointment's details (`?next=`) |
 | Meet button in testing | Templates hold `www.eatrrite.com`, so test buttons open the live site; the questionnaire link only works there if that deployment uses the same database |
 | Meta slow or down | Gives up after 10 seconds, logs, returns false |
 

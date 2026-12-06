@@ -1,7 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
+import { ADMIN_ROUTES } from "@/constants/routes";
 import type { AdminUser } from "@/features/auth/types";
 import { isAdminEmail } from "@/features/auth/utils/adminEmails";
 import { neonAuth } from "@/features/auth/services/neonAuth";

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthCard, AuthError } from "@/features/auth/components/AuthCard";
 import { requestPasswordResetAction } from "@/features/auth/services/passwordActions";
-import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
+import { ADMIN_ROUTES } from "@/constants/routes";
 
 // "Forgot password?": asks for the email and sends a one-time reset link to it.
 export function ForgotPasswordForm() {

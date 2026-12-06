@@ -17,6 +17,6 @@ export type BookingMessageData = {
   paymentId: string;
   /** The confirmation page, where the questionnaire is filled in. */
   questionnaireUrl: string;
-  /** The admin calendar on today's day view. */
-  adminTodayUrl: string;
+  /** This appointment's details in the admin. */
+  adminAppointmentUrl: string;
 };

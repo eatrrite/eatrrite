@@ -3,6 +3,7 @@
 import { EmptyState } from "@/components/shared/EmptyState";
 import { useMemo } from "react";
 import Link from "next/link";
+import { ADMIN_ROUTES, adminLeadPath } from "@/constants/routes";
 import { Users } from "lucide-react";
 import { DashboardAvatar } from "@/components/admin/dashboard/DashboardAvatar";
 import {
@@ -30,7 +31,7 @@ export function RecentLeads() {
         title="Recent leads"
         action={
           <Link
-            href="/admin/leads"
+            href={ADMIN_ROUTES.leads}
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
               "rounded-full",
@@ -47,7 +48,7 @@ export function RecentLeads() {
         {rows.map((lead) => (
           <li key={lead.id}>
             <Link
-              href={`/admin/leads?id=${lead.id}`}
+              href={adminLeadPath(lead.id)}
               className="flex items-center gap-3 py-3.5 -mx-2 rounded-xl px-2 transition-[background-color,translate] duration-300 hover:translate-x-0.5 hover:bg-background"
             >
               <DashboardAvatar name={lead.name} />

@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // Copies program.php in the reference section style. An unknown slug goes to /programs, as in PHP.
 export default async function ProgramPage({ params }: Props) {
   const program = await findProgram((await params).slug);
-  if (!program) redirect("/programs");
+  if (!program) redirect(ROUTES.programs);
   const copy = (await getPage("programs-page")).detail;
   return (
     <>

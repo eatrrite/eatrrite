@@ -29,7 +29,7 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `emails/` | The shared email look (`layout.ts`, `parts.ts`, `theme.ts`, `logo.ts`). Each feature's email wording lives in its own `emails/templates.ts` |
 | `stores/` | Client state for the admin (zustand), until Neon is wired |
 | `constants/<page>/` | Copy for one page, such as `constants/about/`. Imported into Cosmic once; now the shape and the fallback |
-| `constants/` | Brand manifest, routes, API paths, motion values |
+| `constants/` | Brand manifest, motion values, and the address maps: `routes.ts` (every page: `ROUTES`, `ADMIN_ROUTES`, `adminAppointmentPath(id)`), `api.ts` (every API route: `API_URL.slots.url`, `API_URL.slots.method`), `admin/nav.ts` (the admin sidebar) |
 | `hooks/` | Shared React hooks; admin hooks in `hooks/admin/`. Feature hooks live in their feature |
 | `services/` | Shared services: the database client, `mailer.ts` (SMTP) and `whatsapp.ts` (Meta). Feature services live in their feature |
 | `utils/` | Small pure helpers used everywhere, such as API responses. Feature helpers live in their feature |
@@ -66,7 +66,7 @@ No clinic, dental or other-brand wording in names, files, comments or text. The 
 - Site copy is read with `getPage()` / `getCollection()` from `features/cms/services/cmsContent.ts`, never by importing a page's JSON in a component. Client components get it as props. Copy changes are made in Cosmic (`docs/cosmic.md`).
 - Brand name, contact details and links come from `constants/brand.ts`. WhatsApp links come from `constants/whatsapp.ts` (pre-filled per page, never health details).
 - Every public page sets its metadata with `pageMetadata()` (`utils/seo.ts`): brief title, description, canonical and share preview. Inner pages pass `path` to `PageBanner` for breadcrumb data.
-- Old addresses redirect only through `config/redirects.ts` (301). Link with `ROUTES`, never an old address.
+- Old addresses redirect only through `config/redirects.ts` (301). Link with `ROUTES` or `ADMIN_ROUTES` and call the API with `API_URL`; never type an address by hand or link an old one. Only the `proxy.ts` matcher and the old addresses in `config/redirects.ts` are written out.
 
 ## Database
 

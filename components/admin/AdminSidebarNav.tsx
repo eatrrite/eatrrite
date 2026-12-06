@@ -3,32 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Calendar,
-  CalendarDays,
-  Clock3,
-  LayoutDashboard,
-  Settings,
-  UserRound,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ADMIN_NAV } from "@/constants/admin/admin";
+import { ADMIN_NAV } from "@/constants/admin/nav";
 import { cn } from "cn";
-
-const ICONS: Record<string, LucideIcon> = {
-  "/admin/dashboard": LayoutDashboard,
-  "/admin/schedule": Clock3,
-  "/admin/leads": Users,
-  "/admin/appointments": CalendarDays,
-  "/admin/calendar": Calendar,
-  "/admin/account": UserRound,
-  "/admin/settings": Settings,
-};
 
 type AdminSidebarNavProps = {
   collapsed: boolean;
@@ -50,11 +30,8 @@ export function AdminSidebarNav({
       )}
     >
       {ADMIN_NAV.map((item) => {
-        const Icon = ICONS[item.href] ?? LayoutDashboard;
-        const active =
-          "exact" in item && item.exact
-            ? pathname === item.href
-            : pathname.startsWith(item.href);
+        const Icon = item.icon;
+        const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
 
         const link = (
           <Link

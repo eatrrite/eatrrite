@@ -7,7 +7,7 @@ import { neonAuth } from "@/features/auth/services/neonAuth";
 import { assertAdmin } from "@/features/auth/services/session";
 import type { AuthFormState, ResetRequestState } from "@/features/auth/types";
 import { isAdminEmail } from "@/features/auth/utils/adminEmails";
-import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
+import { ADMIN_ROUTES } from "@/constants/routes";
 import { attempt, type ActionResult } from "@/utils/actionResult";
 
 // Password reset by email link (Neon Auth). The email holds a one-time link; it opens

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { NEXT_PARAM } from "@/features/auth/utils/nextPath";
-import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
+import { ADMIN_ROUTES } from "@/constants/routes";
 
 // When Neon Auth sends a visitor to the login page, adds the page they asked for as ?next=.
 // Every other response is returned as it is. Cookies on the redirect are kept.

@@ -1,4 +1,4 @@
-import { ADMIN_NAV } from "@/constants/admin/admin";
+import { ADMIN_NAV } from "@/constants/admin/nav";
 import type { AdminNavItem } from "@/types/admin/nav";
 
 /** Filter sidebar nav items by a free-text query (label or path). */

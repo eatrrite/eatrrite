@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ADMIN_ROUTES } from "@/constants/routes";
 import { motion } from "framer-motion";
 import { AdminSidebarArt } from "@/components/admin/AdminSidebarArt";
 import { AdminSidebarFooter } from "@/components/admin/AdminSidebarFooter";
@@ -27,7 +28,7 @@ export function AdminSidebar({
     <div className="flex h-full flex-col bg-linear-to-b from-card via-card to-beige text-sidebar-foreground">
       <div className="flex h-16 shrink-0 items-center justify-center border-b border-sidebar-border/80 px-4">
         <Link
-          href="/admin/dashboard"
+          href={ADMIN_ROUTES.dashboard}
           onClick={onNavigate}
           className={cn(
             "inline-flex items-center",

@@ -44,7 +44,7 @@ Site copy in Cosmic (CMS):
 Every email and WhatsApp message: templates, triggers, code and edge cases (source of truth):
 @docs/messages.md
 
-WhatsApp setup in Meta, IDs, the permission fix, current status, testing and go-live (Meta Cloud API, direct):
+WhatsApp in Meta: where it stands, the numbers and their roles, IDs, setup, templates and go-live (Meta Cloud API, direct):
 @docs/meta_whatsapp_flow.md
 
 Blog images and their licences:

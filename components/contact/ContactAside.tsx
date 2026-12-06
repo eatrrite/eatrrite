@@ -39,7 +39,7 @@ export async function ContactAside() {
         </ol>
         <div className="mt-5 flex flex-wrap gap-3">
           <LinkButton href={ROUTES.appointment}>Get Consultation</LinkButton>
-          <Button variant="outline" size="lg" nativeButton={false} render={<a href={whatsappLink(whatsappMessageFor("/contact", programs))} target="_blank" rel="noopener" />}>Message on WhatsApp</Button>
+          <Button variant="outline" size="lg" nativeButton={false} render={<a href={whatsappLink(whatsappMessageFor(ROUTES.contact, programs))} target="_blank" rel="noopener" />}>Message on WhatsApp</Button>
         </div>
       </div>
       <div className="rounded-xl border border-border bg-white p-6 md:p-7">

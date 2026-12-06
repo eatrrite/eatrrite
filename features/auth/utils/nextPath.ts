@@ -1,4 +1,4 @@
-import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
+import { ADMIN_ROUTES } from "@/constants/routes";
 
 /** The login address holds the page the visitor asked for in ?next=. */
 export const NEXT_PARAM = "next";
@@ -17,10 +17,10 @@ const BASE = "http://admin.invalid";
 // Where to go after sign-in. `next` comes from the address bar, so only an admin page of this
 // site is accepted; anything else (empty, another site, a public page) opens the dashboard.
 export function pathAfterLogin(next: string): string {
-  if (!next.startsWith("/")) return ADMIN_ROUTES.home;
+  if (!next.startsWith("/")) return ADMIN_ROUTES.dashboard;
   const url = new URL(next, BASE);
-  if (url.origin !== BASE) return ADMIN_ROUTES.home;
-  if (!url.pathname.startsWith("/admin/")) return ADMIN_ROUTES.home;
-  if (AUTH_PAGES.includes(url.pathname)) return ADMIN_ROUTES.home;
+  if (url.origin !== BASE) return ADMIN_ROUTES.dashboard;
+  if (!url.pathname.startsWith(`${ADMIN_ROUTES.root}/`)) return ADMIN_ROUTES.dashboard;
+  if (AUTH_PAGES.includes(url.pathname)) return ADMIN_ROUTES.dashboard;
   return `${url.pathname}${url.search}`;
 }

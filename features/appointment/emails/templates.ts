@@ -81,7 +81,7 @@ export const adminBookingEmail = (data: BookingMessageData) => {
       footerNote: "Sent to the team from the website booking flow.",
       body:
         button(data.meetLink, "Join Google Meet") +
-        secondaryButton(data.adminTodayUrl, "Today's appointments") +
+        secondaryButton(data.adminAppointmentUrl, "View appointment") +
         sectionTitle("Booking") +
         detailsCard([["Name", data.name], ["Email", data.email || "Not given"], ["Mobile", data.phone], ...slotRows(data), ...paymentRow]),
     }),

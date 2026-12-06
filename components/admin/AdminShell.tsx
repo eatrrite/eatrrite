@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { ADMIN_NAV } from "@/constants/admin/admin";
+import { ADMIN_NAV } from "@/constants/admin/nav";
 import { signOutAction } from "@/features/auth/services/authActions";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
@@ -22,11 +22,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const title = useMemo(() => {
     const match = [...ADMIN_NAV]
       .reverse()
-      .find((item) =>
-        "exact" in item && item.exact
-          ? pathname === item.href
-          : pathname.startsWith(item.href),
-      );
+      .find((item) => (item.exact ? pathname === item.href : pathname.startsWith(item.href)));
     return match?.label ?? "Admin";
   }, [pathname]);
 

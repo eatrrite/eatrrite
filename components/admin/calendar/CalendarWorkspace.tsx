@@ -20,8 +20,7 @@ import { toDateValue } from "@/utils/admin/date";
 import { formatMonthTitle } from "@/utils/admin/calendarMonth";
 import { formatWeekTitle } from "@/utils/admin/calendarWeek";
 
-// `?view=day` (the "Today's appointments" link in team emails and WhatsApp) opens that view;
-// a missing or unknown value opens the month.
+// `?view=day` (or week) in the address opens that view; a missing or unknown value opens the month.
 function viewFromAddress(value: string | null): CalendarView {
   const match = CALENDAR_VIEWS.find((option) => option.value === value);
   if (!match) return "month";

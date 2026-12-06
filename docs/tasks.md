@@ -48,12 +48,12 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [ ] Calendar event with the Meet link on the marketing account (built; moves there at handover); hidden UTM source, medium and campaign saved with each booking
 - [ ] Contact form connected (name, phone, city, optional email, program) with a consent tick: built, sends team and customer email and WhatsApp (`messages.md`); test it; "Not ready yet?" guides for name + WhatsApp, with consent: /guides/diwali, /guides/sugar-sense, /guides/midlife
 ### 2.4 WhatsApp and email automation (`messages.md`, `meta_whatsapp_flow.md`)
-- [x] Build the sender beside the emails: 6 templates (booking, reminder, Meet link, team booking with "Today's appointments", enquiry received, team enquiry)
-- [x] Template names and buttons are final (`messages.md`): the Meet button URL is `https://meet.google.com/{{1}}` (type the address without `{{1}}` in Meta's form); `admin_new_enquiry` has no button (Meta rejects `wa.me` links); never reuse the retired `meet_link_ready` and `admin_new_booking`
-- [x] Test setup in Mukta's portfolio (2 Dec 2026, `meta_whatsapp_flow.md`): Farhan is a Business admin; app `Eat Rrite`; test number with team and customer mobiles on its allowed list; system user `eatrrite-api` (Employee) with the app, Test WhatsApp Account and Test Messaging Account; never-expiring token in `.env.local`; the 6 templates created by API on the Test Messaging Account and submitted for review
-- [x] All 6 templates Approved; test number registered (`CONNECTED`) and test messages received on the customer and team mobiles (5 Dec 2026)
-- [ ] Local test on the test number (booking passed on 5 Dec 2026: `booking_confirmed`, `consultation_meet_link` and `admin_booking_alert` arrived; enquiry and reminder still open): one booking (questionnaire → `admin_booking_alert` to the team; customer messages arrive only on mobiles on the test number's allowed list), one contact enquiry (`admin_new_enquiry`), one reminder after 3 hours; then commit and push
-- [ ] Live publish test on Mukta's account (`meta_whatsapp_flow.md`, Go-live): her number connected, the 6 templates recreated and Active, system-user token; `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS` (her number) in Vercel; redeploy; one booking and one enquiry on the live site, all six messages arrive from "Eat Rrite"
+- [x] Sender built beside the emails: 6 templates (booking, reminder, Meet link, team booking with "View appointment", enquiry received, team enquiry); wording and buttons in `messages.md`
+- [x] Test setup in Mukta's portfolio, test number registered, test booking passed on localhost (5 Dec 2026, `meta_whatsapp_flow.md`)
+- [ ] `admin_booking_alert_v2` approved by Meta (in review since 5 Dec 2026), then one test booking: "View appointment" opens that appointment
+- [ ] Local test of the contact form (`enquiry_received`, `admin_new_enquiry`) and one reminder (`questionnaire_reminder`); then commit and push
+- [ ] Choose with Mukta how her number becomes the sender: coexistence through a partner, moving it off the app, or a new SIM (`meta_whatsapp_flow.md`, Go-live)
+- [ ] Go-live (`meta_whatsapp_flow.md`): sender `CONNECTED`, templates copied and Approved, Mukta's card added, `WHATSAPP_*` in Vercel, deploy; one live booking and one enquiry
 - [ ] Privacy Policy line in Cosmic: "Meta, for WhatsApp messages about your consultation or enquiry" (lawyer checks)
 - [ ] WhatsApp reminders 24 hours and 1 hour before the consultation; Google review request when a program ends
 ### 2.5 Legal, privacy and consent (Mukta's lawyer checks the wording)
@@ -91,13 +91,13 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [ ] Links: Google reviews profile, YouTube testimonial videos, YouTube and Facebook profiles
 - [ ] Written testimonial consent (Anju and others); certificate images and the Global Sustainability Award; event photo captions (event, place, year)
 - [ ] OK to reprint the 2019 columns in full, and the dates of the 4 undated ones
-- [ ] WhatsApp (Meta Cloud API, direct, decided): the sending number (coexistence check) and the team numbers (`meta_whatsapp_flow.md`)
+- [ ] WhatsApp (Meta Cloud API, direct, decided): her choice of how the sending number joins, her phone for the code, and a card for Meta (`meta_whatsapp_flow.md` §6)
 ## Handover and go-live (in this order)
 - [ ] Choose the host and confirm it runs Next.js; deploy to staging and show Mukta; back up the live PHP site and database
 - [ ] Every variable from `.env.example` on the host, secrets never in the repo; Cosmic: show Mukta how to edit and publish, confirm the plan limits once the setup period ends
 - [ ] Apps Script on marketing.eatrrite@gmail.com (today on Farhan's account): new project, Calendar advanced service, Script Property `SECRET`, web app (execute as me, anyone can access); new `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` on the host; a Meet link from the admin and one from a booking land in the marketing calendar; old deployment removed
 - [ ] `SMTP_*`, `MAIL_FROM` and `ADMIN_NOTIFY_EMAIL` are the client's; `GET /api/cron/questionnaire-reminders` every 15 minutes with `Authorization: Bearer <CRON_SECRET>`; questionnaire email, one reminder (left empty past the first hour), Meet email and admin email checked on a phone and desktop
-- [ ] WhatsApp: Mukta's number connected, display name approved, payment method in Billing Hub, the 6 templates in `messages.md` Active, system-user token; `WHATSAPP_*` in Vercel (see 2.4, live publish test)
+- [ ] WhatsApp: sender number `CONNECTED`, display name approved, payment method added, the 6 templates in `messages.md` Approved; `WHATSAPP_*` in Vercel (see 2.4, live publish test)
 - [ ] Razorpay live: `rzp_live_…` keys on the host and no test keys anywhere; webhook `https://www.eatrrite.com/api/payments/webhook` (`payment.captured`, `order.paid`) with `RAZORPAY_WEBHOOK_SECRET`; test mode off
 - [ ] With Mukta's agreement, one real ₹800 booking: payment, slot, questionnaire email and WhatsApp, questionnaire, Meet link, Meet email and WhatsApp, admin email and WhatsApp, booking in the admin and calendar; refund if she wants
 - [ ] Switch the domain; old `.php` addresses redirect and HTTPS works everywhere; keep the PHP site for rollback until stable

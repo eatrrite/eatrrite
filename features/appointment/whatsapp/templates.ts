@@ -46,12 +46,15 @@ export function consultationMeetLinkMessage(data: BookingMessageData, code: stri
   };
 }
 
-// admin_booking_alert: {{1}} name, {{2}} program, {{3}} date, {{4}} time, {{5}} mobile.
-// Button 0 ends in the Meet code; button 1 (Today's appointments) is fixed in the template.
+// admin_booking_alert_v2: {{1}} name, {{2}} program, {{3}} date, {{4}} time, {{5}} mobile.
+// Button 0 ends in the Meet code; button 1 (View appointment) ends in the appointment id.
 export function adminBookingAlertMessage(data: BookingMessageData, code: string): WhatsAppMessage {
   return {
     template: WHATSAPP_TEMPLATES.adminBookingAlert,
     bodyParams: [data.name, data.service, data.displayDate, data.displayTime, data.phone],
-    buttons: [{ index: 0, text: code }],
+    buttons: [
+      { index: 0, text: code },
+      { index: 1, text: data.appointmentId },
+    ],
   };
 }

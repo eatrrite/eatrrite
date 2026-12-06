@@ -1,4 +1,5 @@
 import { BRAND } from "@/constants/brand";
+import { ROUTES } from "@/constants/routes";
 
 // JSON-LD builders (brief §6.4, §5.2). Review / AggregateRating is left out until real Google
 // reviews are on the site: never fake or self-written.
@@ -58,7 +59,7 @@ export const personData = (articles: readonly { title: string; href: string }[])
   name: "Mukta Patil",
   jobTitle: "Nutritionist, Yoga Teacher & Life Coach",
   image: absolute("/images/about/mukta-patil-nutritionist.jpg"),
-  url: absolute("/about"),
+  url: absolute(ROUTES.about),
   worksFor: { "@id": ORG_ID },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Indira Gandhi National Open University (IGNOU)" },
   hasCredential: [

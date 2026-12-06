@@ -11,6 +11,7 @@
     "check:booking": "bun scripts/check-booking-flow.ts",
     "check:cms": "bun scripts/check-cms-content.ts",
     "db:migrate": "bun --env-file=.env.local scripts/migrate.ts",
+    "whatsapp:templates": "bun --env-file=.env.local scripts/whatsapp-copy-templates.ts",
     "cms:import": "bun --env-file=.env.local scripts/cms-import.ts"
   },
   "dependencies": {

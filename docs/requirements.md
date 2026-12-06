@@ -66,7 +66,7 @@ The order never changes. Rules and settings: `appointment-rules.md`.
 2. Razorpay takes ₹800; the server checks the signature, and the webhook confirms the booking if the tab closed.
 3. The customer gets the questionnaire email, with reminders at 1, 3, 6, 12, 24, 30 and 36 hours until it is filled in.
 4. After the questionnaire, the Apps Script creates one calendar event with a Meet link, saved on the appointment.
-5. The customer gets the Meet link; the team gets the booking with a "Today's appointments" link (no health answers). Steps 3 and 5 go out by email and WhatsApp (`messages.md`).
+5. The customer gets the Meet link; the team gets the booking with a "View appointment" link to its details in the admin (no health answers). Steps 3 and 5 go out by email and WhatsApp (`messages.md`).
 
 ## Environment
 
@@ -82,7 +82,7 @@ The order never changes. Rules and settings: `appointment-rules.md`.
 | `SMTP_*`, `MAIL_FROM`, `MAIL_FROM_NAME`, `ADMIN_NOTIFY_EMAIL` | Sending account; team addresses, comma-separated |
 | `CRON_SECRET` | Protects the reminder route |
 | `COSMIC_BUCKET_SLUG`, `COSMIC_READ_KEY`, `COSMIC_WEBHOOK_SECRET` | Cosmic (also on the host); `COSMIC_WRITE_KEY` only in `.env.local` |
-| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS` | WhatsApp (optional; testing: the test number of Mukta's Meta app, team number is the developer's; live: Mukta's number as sender and team; numbers are only in `.env.local` and on the host, `meta_whatsapp_flow.md`) |
+| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS` | WhatsApp (optional; testing: the test number of Mukta's Meta app; live: Mukta's number as sender, once it can join (`meta_whatsapp_flow.md` §6); team messages go to the developer's number in both; numbers are only in `.env.local` and on the host, `meta_whatsapp_flow.md`) |
 | `SITE_URL` | `https://www.eatrrite.com` in Vercel Production, for email and sign-in links |
 
 ## Admin account

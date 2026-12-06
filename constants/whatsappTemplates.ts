@@ -7,8 +7,8 @@ export const WHATSAPP_TEMPLATES = {
   questionnaireReminder: "questionnaire_reminder",
   /** Customer, after the questionnaire: the Google Meet link. */
   consultationMeetLink: "consultation_meet_link",
-  /** Team, after the questionnaire: a new consultation. */
-  adminBookingAlert: "admin_booking_alert",
+  /** Team, after the questionnaire: a new consultation, with a button to its details in the admin. */
+  adminBookingAlert: "admin_booking_alert_v2",
   /** Customer, after the contact form. */
   enquiryReceived: "enquiry_received",
   /** Team, after the contact form. */

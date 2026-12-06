@@ -6,7 +6,7 @@ import { neonAuth } from "@/features/auth/services/neonAuth";
 import { ensureProfile } from "@/features/auth/services/profiles";
 import { isAdminEmail } from "@/features/auth/utils/adminEmails";
 import { NEXT_PARAM, pathAfterLogin } from "@/features/auth/utils/nextPath";
-import { ADMIN_ROUTES } from "@/features/auth/utils/routes";
+import { ADMIN_ROUTES } from "@/constants/routes";
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 
@@ -35,7 +35,7 @@ export async function signUpAction(_state: AuthFormState, form: FormData): Promi
   const { data, error } = await neonAuth().signUp.email({ name, email, password });
   if (error || !data?.user) return { error: error?.message || "Could not create the account. Try again." };
   await ensureProfile({ id: data.user.id, email, name });
-  redirect(ADMIN_ROUTES.home);
+  redirect(ADMIN_ROUTES.dashboard);
 }
 
 export async function signOutAction() {

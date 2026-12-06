@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ADMIN_ROUTES } from "@/constants/routes";
 import { ArrowRight, CalendarDays, Clock3, Settings, Users } from "lucide-react";
 import {
   DashboardCard,
@@ -11,10 +12,10 @@ import { ICON_TONES } from "@/constants/admin/tones";
 import { cn } from "cn";
 
 const LINKS = [
-  { href: "/admin/leads", label: "Leads", icon: Users, tone: "coral" },
-  { href: "/admin/appointments", label: "Appointments", icon: CalendarDays, tone: "gold" },
-  { href: "/admin/schedule", label: "Schedule", icon: Clock3, tone: "teal" },
-  { href: "/admin/settings", label: "Settings", icon: Settings, tone: "leaf" },
+  { href: ADMIN_ROUTES.leads, label: "Leads", icon: Users, tone: "coral" },
+  { href: ADMIN_ROUTES.appointments, label: "Appointments", icon: CalendarDays, tone: "gold" },
+  { href: ADMIN_ROUTES.schedule, label: "Schedule", icon: Clock3, tone: "teal" },
+  { href: ADMIN_ROUTES.settings, label: "Settings", icon: Settings, tone: "leaf" },
 ] as const;
 
 export function ProfileQuickLinks() {
