@@ -6,7 +6,7 @@ import { DashboardCard } from "@/components/admin/dashboard/DashboardCard";
 import { ProfileFormDialog } from "@/components/admin/account/ProfileFormDialog";
 import { Button } from "@/components/ui/button";
 import { sendMyResetLinkAction } from "@/features/auth/services/passwordActions";
-import { useAdminProfile } from "@/hooks/admin/useAdminProfile";
+import { useAdminProfile } from "@/features/admin/hooks/useAdminProfile";
 import { useShowToast } from "@/hooks/useShowToast";
 
 // The admin's own card: details, Edit profile, and a password reset link sent to their email.

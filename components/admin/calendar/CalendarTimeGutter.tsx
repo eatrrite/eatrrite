@@ -1,11 +1,8 @@
 "use client";
 
-import {
-  CALENDAR_HOUR_HEIGHT_PX,
-  CALENDAR_TIMELINE_EDGE_PAD_PX,
-} from "@/constants/admin/calendar/layout";
-import { calendarHourMarks } from "@/utils/admin/calendarTime";
-import { formatTimeLabel } from "@/utils/admin/time";
+import { CALENDAR_HOUR_HEIGHT_PX, CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/features/admin/constants/calendar";
+import { calendarHourMarks } from "@/features/admin/utils/calendarTimeline";
+import { formatTimeLabel } from "@/features/admin/utils/dates";
 
 export function CalendarTimeGutter() {
   const hours = calendarHourMarks();

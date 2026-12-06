@@ -1,10 +1,6 @@
-import { APPOINTMENT_STATUS_LABELS } from "@/constants/admin/appointments/statuses";
-import {
-  STATUS_BADGE_BASE,
-  STATUS_TONES,
-  type StatusTone,
-} from "@/constants/admin/statusTones";
-import type { AppointmentStatus } from "@/types/admin/appointment";
+import { APPOINTMENT_STATUS_LABELS } from "@/features/admin/constants/appointments";
+import { STATUS_BADGE_BASE, STATUS_TONES, type StatusTone } from "@/features/admin/constants/styles";
+import type { AppointmentStatus } from "@/types/appointment";
 import { cn } from "cn";
 
 export const APPOINTMENT_STATUS_TONES: Record<AppointmentStatus, StatusTone> = {

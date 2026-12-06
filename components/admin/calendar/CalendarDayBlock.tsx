@@ -1,11 +1,12 @@
 "use client";
 
-import { useAdminStore } from "@/stores/useAdminStore";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 import { AppointmentStatusBadge } from "@/components/admin/appointments/AppointmentStatusBadge";
-import { APPOINTMENT_BLOCK_CLASS } from "@/constants/admin/calendar/blocks";
-import type { Appointment } from "@/types/admin/appointment";
-import { columnStyle, type OverlapSlot } from "@/utils/admin/calendarOverlap";
-import { formatTimeRange } from "@/utils/admin/calendarTime";
+import { APPOINTMENT_BLOCK_CLASS } from "@/features/admin/constants/calendar";
+import type { Appointment } from "@/types/appointment";
+import { columnStyle } from "@/features/admin/utils/calendarOverlap";
+import type { OverlapSlot } from "@/features/admin/types/calendar";
+import { formatTimeRange } from "@/features/admin/utils/calendarTimeline";
 import { cn } from "cn";
 
 type CalendarDayBlockProps = {

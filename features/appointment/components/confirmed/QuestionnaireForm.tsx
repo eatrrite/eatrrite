@@ -13,8 +13,8 @@ import type { ConfirmedBooking } from "@/features/appointment/services/questionn
 import type { QuestionnaireAnswers, QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
 import { useProgressToast } from "@/hooks/useProgressToast";
 import { useShowToast } from "@/hooks/useShowToast";
-import type { Lead, LeadGender } from "@/types/admin/lead";
-import { unansweredRequiredCount } from "@/utils/admin/leadQuestionnaire";
+import type { Lead, LeadGender } from "@/types/lead";
+import { unansweredRequiredCount } from "@/features/appointment/utils/questionnaire";
 
 const GENDERS: LeadGender[] = ["Female", "Male"];
 // Name, age and gender come first, then the questions the admin form shows in step 2.

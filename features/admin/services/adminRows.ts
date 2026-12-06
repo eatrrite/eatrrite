@@ -1,8 +1,8 @@
 import "server-only";
 import type { QuestionnaireAnswers } from "@/features/appointment/types/questionnaire";
-import type { Appointment, AppointmentStatus, PaymentStatus } from "@/types/admin/appointment";
-import type { Lead, LeadGender } from "@/types/admin/lead";
-import type { Todo } from "@/types/admin/todo";
+import type { Appointment, AppointmentStatus, PaymentStatus } from "@/types/appointment";
+import type { Lead, LeadGender } from "@/types/lead";
+import type { Todo } from "@/features/admin/types/todos";
 
 // Database rows to the shapes the admin pages use. Empty columns become missing fields.
 

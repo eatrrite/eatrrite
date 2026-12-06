@@ -1,7 +1,7 @@
 "use client";
 
 import { AdminStatCard } from "@/components/admin/AdminStatCard";
-import { useAdminStore } from "@/stores/useAdminStore";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 
 export function ProfileStats() {
   const leads = useAdminStore((s) => s.leads);

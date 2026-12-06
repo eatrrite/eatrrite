@@ -3,7 +3,7 @@
 import { Trash2 } from "lucide-react";
 import { TimeSelect } from "@/components/admin/forms/TimeSelect";
 import { Button } from "@/components/ui/button";
-import type { ScheduleTimeSlot, Weekday } from "@/types/admin/schedule";
+import type { ScheduleTimeSlot, Weekday } from "@/types/schedule";
 
 type ScheduleTimeSlotRowProps = {
   day: Weekday;

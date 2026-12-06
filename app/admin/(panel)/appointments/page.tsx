@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AdminMotion, AdminPage } from "@/components/admin/AdminPage";
 import { AddRecordButton } from "@/components/admin/AddRecordButton";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import { useAdminStore } from "@/stores/useAdminStore";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 import { AppointmentsTable } from "@/components/admin/appointments/AppointmentsTable";
 
 export default function AdminAppointmentsPage() {

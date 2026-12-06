@@ -1,4 +1,4 @@
-import type { Weekday } from "@/types/admin/schedule";
+import type { Weekday } from "@/types/schedule";
 
 /** A working window as "HH:mm" strings. */
 export type TimeWindow = { start: string; end: string };
@@ -53,3 +53,6 @@ export type SlotContext = {
 
 export type BookingErrorCode = "invalid-date" | "not-offered" | "out-of-window" | "past" | "taken";
 export type BookingError = { code: BookingErrorCode; message: string };
+
+/** What the customer-side rules read: the database's hours, rules, taken slots and hidden slots. */
+export type SlotSource = { weekly: WeeklyHours; settings: BookingSettings; occupied: OccupiedSlot[]; hidden?: OccupiedSlot[] };

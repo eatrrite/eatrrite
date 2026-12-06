@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { todayIst } from "@/features/appointment/utils/istTime";
+import { todayIst } from "@/features/appointment/utils/time";
 import type { BookingSlot } from "@/features/appointment/types/booking";
 import { useAvailability } from "@/features/appointment/hooks/useAvailability";
 import { CalendarGrid } from "./CalendarGrid";

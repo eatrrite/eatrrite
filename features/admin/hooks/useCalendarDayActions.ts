@@ -1,21 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useConfirmDialog } from "@/hooks/admin/useConfirmDialog";
-import { useShowToast } from "@/hooks/useShowToast";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type {
-  Appointment,
-  AppointmentInput,
-} from "@/types/admin/appointment";
-import { appointmentSaveToast } from "@/utils/admin/describeRecordChanges";
+import { useAppointmentSave } from "@/features/admin/hooks/useAppointmentSave";
+import { useConfirmDialog } from "@/features/admin/hooks/useConfirmDialog";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Appointment, AppointmentInput } from "@/types/appointment";
 
 export function useCalendarDayActions(selectedKey: string) {
   const leads = useAdminStore((s) => s.leads);
   const getLead = useAdminStore((s) => s.getLead);
-  const saveAppointment = useAdminStore((s) => s.saveAppointment);
   const deleteAppointment = useAdminStore((s) => s.deleteAppointment);
-  const showToast = useShowToast();
+  const saveWithToast = useAppointmentSave();
   const { ask, props: confirmProps } = useConfirmDialog();
 
   const [formOpen, setFormOpen] = useState(false);
@@ -30,20 +25,7 @@ export function useCalendarDayActions(selectedKey: string) {
   const leadName = (id: string) => getLead(id)?.name ?? "Unknown";
 
   // Resolves true when saved, so the form closes only then and keeps the entries otherwise.
-  const save = async (input: AppointmentInput): Promise<boolean> => {
-    const nextName = getLead(input.leadId)?.name ?? "Lead";
-    const previousName = editing
-      ? (getLead(editing.leadId)?.name ?? "Lead")
-      : nextName;
-    const id = showToast({ title: "Saving appointment…", type: "pending" });
-    const result = await saveAppointment(input, editing?.id);
-    if (!result.ok) {
-      showToast({ title: "Appointment not saved", description: result.error, type: "error", id });
-      return false;
-    }
-    showToast({ ...appointmentSaveToast(editing, input, previousName, nextName), id });
-    return true;
-  };
+  const save = (input: AppointmentInput) => saveWithToast(input, editing);
 
   const remove = (item: Appointment) => {
     const name = leadName(item.leadId);

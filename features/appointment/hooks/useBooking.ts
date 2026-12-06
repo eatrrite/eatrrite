@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { confirmedPath } from "@/constants/routes";
-import { useRazorpayCheckout } from "@/features/appointment/hooks/useRazorpayCheckout";
+import { openCheckout } from "@/features/appointment/services/razorpayCheckout";
 import { releaseHold, startBooking, verifyPayment } from "@/features/appointment/services/bookingApi";
 import type { BookingInput } from "@/features/appointment/types/booking";
 import { toast } from "sonner";
@@ -15,7 +15,6 @@ import { useShowToast } from "@/hooks/useShowToast";
 // booking could not be completed: that message must stay on screen.
 export function useBooking() {
   const router = useRouter();
-  const { openCheckout } = useRazorpayCheckout();
   const showToast = useShowToast();
   const locked = useRef(false);
   const [busy, setBusy] = useState(false);

@@ -2,10 +2,10 @@
 
 import { parseISO } from "date-fns";
 import { StatsCard } from "@/components/admin/dashboard/StatsCard";
-import { adminNow } from "@/constants/admin/dashboard/reference";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { DashboardFilters } from "@/types/admin/dashboard";
-import { buildDashboardStats } from "@/utils/admin/dashboardStats";
+import { adminNow } from "@/features/admin/utils/dates";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { DashboardFilters } from "@/features/admin/types/dashboard";
+import { buildDashboardStats } from "@/features/admin/utils/dashboardStats";
 
 type DashboardStatsProps = {
   filters: DashboardFilters;

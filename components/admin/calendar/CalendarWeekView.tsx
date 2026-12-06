@@ -1,20 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import type { Appointment } from "@/types/admin/appointment";
+import type { Appointment } from "@/types/appointment";
 import { CalendarHourLines } from "@/components/admin/calendar/CalendarHourLines";
 import { CalendarTimeGutter } from "@/components/admin/calendar/CalendarTimeGutter";
 import { CalendarWeekDayColumn } from "@/components/admin/calendar/CalendarWeekDayColumn";
-import { CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/constants/admin/calendar/layout";
-import {
-  appointmentsOnDate,
-  groupAppointmentsByDate,
-} from "@/utils/admin/calendarAppointments";
-import {
-  calendarGridHeightPx,
-  calendarTimelineOuterHeightPx,
-} from "@/utils/admin/calendarTime";
-import { buildWeekDays } from "@/utils/admin/calendarWeek";
+import { CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/features/admin/constants/calendar";
+import { appointmentsOnDate, groupAppointmentsByDate, buildWeekDays } from "@/features/admin/utils/calendar";
+import { calendarGridHeightPx, calendarTimelineOuterHeightPx } from "@/features/admin/utils/calendarTimeline";
 import { cn } from "cn";
 
 type CalendarWeekViewProps = {

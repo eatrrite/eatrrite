@@ -1,8 +1,7 @@
 import { addTodoAction, deleteTodoAction, setTodoDoneAction, updateTodoAction } from "@/features/admin/services/todoActions";
-import { todayIst } from "@/features/appointment/utils/istTime";
-import { saveOrRevert } from "@/stores/saveOrRevert";
-import type { Todo, TodoInput } from "@/types/admin/todo";
-import { createId } from "@/utils/admin/id";
+import { todayIst } from "@/features/appointment/utils/time";
+import { saveOrRevert } from "@/features/admin/stores/saveOrRevert";
+import type { Todo, TodoInput } from "@/features/admin/types/todos";
 
 type TodoSlice = { todos: Todo[] };
 type SetState = (partial: Partial<TodoSlice> | ((state: TodoSlice) => Partial<TodoSlice>)) => void;
@@ -13,7 +12,7 @@ export function createTodoActions(set: SetState, get: GetState) {
   return {
     // A new to-do belongs to the day it is added on (India time).
     addTodo: (input: TodoInput) => {
-      const todo: Todo = { id: createId(), label: input.label.trim(), done: false, date: todayIst() };
+      const todo: Todo = { id: crypto.randomUUID(), label: input.label.trim(), done: false, date: todayIst() };
       set((s) => ({ todos: [todo, ...s.todos] }));
       saveOrRevert(addTodoAction(todo), () => set((s) => ({ todos: s.todos.filter((item) => item.id !== todo.id) })), { title: "To-do added", description: todo.label });
       return todo;

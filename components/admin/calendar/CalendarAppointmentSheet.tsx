@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import type { Appointment } from "@/types/admin/appointment";
+import type { Appointment } from "@/types/appointment";
 
 type CalendarAppointmentSheetProps = {
   appointment: Appointment | null;

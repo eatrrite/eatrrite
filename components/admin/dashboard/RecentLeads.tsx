@@ -11,8 +11,8 @@ import {
   DashboardCardHeader,
 } from "@/components/admin/dashboard/DashboardCard";
 import { buttonVariants } from "@/components/ui/button";
-import { useAdminStore } from "@/stores/useAdminStore";
-import { buildRecentLeadRows } from "@/utils/admin/dashboardRecentLeads";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { buildRecentLeadRows } from "@/features/admin/utils/dashboard";
 import { cn } from "cn";
 
 export function RecentLeads() {

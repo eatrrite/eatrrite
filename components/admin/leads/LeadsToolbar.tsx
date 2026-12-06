@@ -2,9 +2,8 @@
 
 import { Search } from "lucide-react";
 import { FilterSelect } from "@/components/admin/forms/FilterSelect";
-import { APPOINTMENT_DATE_FILTER_OPTIONS } from "@/constants/admin/appointments/dateFilters";
-import { LEAD_AGE_FILTER_OPTIONS } from "@/constants/admin/leads/ageFilters";
-import { LEAD_SORT_OPTIONS } from "@/constants/admin/leads/sortOptions";
+import { APPOINTMENT_DATE_FILTER_OPTIONS } from "@/features/admin/constants/appointments";
+import { LEAD_AGE_FILTER_OPTIONS, LEAD_SORT_OPTIONS } from "@/features/admin/constants/leads";
 import { DateFilter } from "@/components/shared/DateFilter";
 import {
   Select,
@@ -14,8 +13,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useShowToast } from "@/hooks/useShowToast";
-import type { LeadAgeFilter, LeadListFilters } from "@/types/admin/lead";
-import { notifyFilterApplied } from "@/utils/admin/filterToast";
+import type { LeadAgeFilter, LeadListFilters } from "@/features/admin/types/leads";
+import { filterAppliedToast } from "@/features/admin/utils/toasts";
 
 type LeadsToolbarProps = {
   filters: LeadListFilters;
@@ -43,7 +42,7 @@ export function LeadsToolbar({ filters, onChange }: LeadsToolbarProps) {
             }
             onBlur={() => {
               const query = filters.query.trim();
-              if (query) notifyFilterApplied(showToast, "Search applied", query);
+              if (query) showToast(filterAppliedToast("Search applied", query));
             }}
             placeholder="Search leads..."
             className="h-9 w-full rounded-full sm:h-8 border border-border bg-card py-1.5 pr-4 pl-9 text-sm shadow-xs outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -56,11 +55,9 @@ export function LeadsToolbar({ filters, onChange }: LeadsToolbarProps) {
             if (!value) return;
             const age = value as LeadAgeFilter;
             onChange({ ...filters, age });
-            notifyFilterApplied(
-              showToast,
-              "Age filter applied",
+            showToast(filterAppliedToast("Age filter applied",
               LEAD_AGE_FILTER_OPTIONS.find((o) => o.value === age)?.label ?? age,
-            );
+            ));
           }}
         >
           <SelectTrigger size="sm" className="flex-1 sm:w-auto sm:flex-none min-w-[7.5rem] shrink-0">
@@ -81,7 +78,7 @@ export function LeadsToolbar({ filters, onChange }: LeadsToolbarProps) {
           range={filters.dateRange}
           onPreset={(date) => {
             onChange({ ...filters, date, dateRange: undefined });
-            notifyFilterApplied(showToast, "Date filter applied", APPOINTMENT_DATE_FILTER_OPTIONS.find((o) => o.value === date)?.label ?? date);
+            showToast(filterAppliedToast("Date filter applied", APPOINTMENT_DATE_FILTER_OPTIONS.find((o) => o.value === date)?.label ?? date));
           }}
           onRange={(dateRange) => {
             onChange({ ...filters, date: "all", dateRange });

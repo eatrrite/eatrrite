@@ -5,8 +5,8 @@ import { Mail, MapPin, Pencil, Phone, Trash2 } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { HeroMotion } from "@/components/motion/FadeIn";
-import type { Lead } from "@/types/admin/lead";
-import { getInitials } from "@/utils/admin/initials";
+import type { Lead } from "@/types/lead";
+import { getInitials } from "@/features/admin/utils/display";
 
 type LeadDetailsCardProps = {
   lead: Lead | null;

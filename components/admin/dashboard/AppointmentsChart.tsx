@@ -6,9 +6,9 @@ import { CalendarDays } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { DashboardCard, DashboardCardHeader } from "@/components/admin/dashboard/DashboardCard";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { todayIst } from "@/features/appointment/utils/istTime";
-import { useAdminStore } from "@/stores/useAdminStore";
-import { appointmentTrend } from "@/utils/admin/appointmentTrend";
+import { todayIst } from "@/features/appointment/utils/time";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { appointmentTrend } from "@/features/admin/utils/dashboard";
 
 const RANGES = { "7d": 7, "14d": 14, "30d": 30 } as const;
 type Range = keyof typeof RANGES;

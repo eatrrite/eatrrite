@@ -3,12 +3,12 @@
 import { ChevronRight, FileText } from "lucide-react";
 import { PaymentActionBadge } from "@/components/admin/appointments/AppointmentPaymentRow";
 import { AppointmentStatusBadge } from "@/components/admin/appointments/AppointmentStatusBadge";
-import { paymentAvatarTone } from "@/utils/admin/paymentState";
+import { paymentAvatarTone } from "@/features/admin/utils/appointments";
 import { DashboardAvatar } from "@/components/admin/dashboard/DashboardAvatar";
-import type { Appointment } from "@/types/admin/appointment";
-import { appointmentEndTime } from "@/utils/admin/calendarTime";
-import { useAdminStore } from "@/stores/useAdminStore";
-import { formatTimeLabel } from "@/utils/admin/time";
+import type { Appointment } from "@/types/appointment";
+import { appointmentEndTime } from "@/features/admin/utils/calendarTimeline";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { formatTimeLabel } from "@/features/admin/utils/dates";
 
 type CalendarDayAppointmentCardProps = {
   appointment: Appointment;

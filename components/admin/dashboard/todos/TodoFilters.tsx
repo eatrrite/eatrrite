@@ -5,8 +5,9 @@ import { CalendarDays } from "lucide-react";
 import { FilterSelect } from "@/components/admin/forms/FilterSelect";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { formatDateLabel, parseDateValue, toDateValue } from "@/utils/admin/date";
-import { TODO_DAY_OPTIONS, TODO_STATUS_OPTIONS, type TodoFilters as Filters } from "@/utils/admin/filterTodos";
+import { formatDateLabel, parseDateValue, toDateValue } from "@/features/admin/utils/dates";
+import { TODO_DAY_OPTIONS, TODO_STATUS_OPTIONS } from "@/features/admin/constants/dashboard";
+import type { TodoFilters as Filters } from "@/features/admin/types/todos";
 
 type TodoFiltersProps = { filters: Filters; onChange: (next: Filters) => void };
 

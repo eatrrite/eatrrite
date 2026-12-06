@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { HALF_HOUR_SLOTS, formatTimeLabel } from "@/utils/admin/time";
+import { HALF_HOUR_SLOTS, formatTimeLabel } from "@/features/admin/utils/dates";
 
 type TimeSelectProps = {
   value: string;

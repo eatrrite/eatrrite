@@ -8,7 +8,7 @@ import {
   DashboardCardHeader,
 } from "@/components/admin/dashboard/DashboardCard";
 
-import { ICON_TONES } from "@/constants/admin/tones";
+import { ICON_TONES } from "@/features/admin/constants/styles";
 import { cn } from "cn";
 
 const LINKS = [

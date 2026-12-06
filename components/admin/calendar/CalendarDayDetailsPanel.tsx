@@ -5,10 +5,10 @@ import { Plus } from "lucide-react";
 import { format } from "date-fns";
 import { CalendarDayAppointmentCard } from "@/components/admin/calendar/CalendarDayAppointmentCard";
 import { CalendarDayHiddenSlots } from "@/components/admin/calendar/CalendarDayHiddenSlots";
-import { toDateValue } from "@/utils/admin/date";
+import { toDateValue } from "@/features/admin/utils/dates";
 import { Button } from "@/components/ui/button";
-import type { Appointment } from "@/types/admin/appointment";
-import { parseTimeToMinutes } from "@/utils/admin/calendarTime";
+import type { Appointment } from "@/types/appointment";
+import { parseTimeToMinutes } from "@/features/admin/utils/calendarTimeline";
 
 type CalendarDayDetailsPanelProps = {
   selectedDate: Date;

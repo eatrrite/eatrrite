@@ -2,8 +2,6 @@ import type { BookingSettings } from "@/features/appointment/types/slots";
 
 // Fixed facts about the business. These never change from the admin.
 export const APPOINTMENT_SETTINGS = {
-  timezone: "Asia/Kolkata",
-  utcOffset: "+05:30",
   utcOffsetMinutes: 330,
   currency: "INR",
 } as const;

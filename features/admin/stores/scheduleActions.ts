@@ -1,14 +1,14 @@
 import { saveScheduleAction } from "@/features/admin/services/adminActions";
-import { saveOrRevert } from "@/stores/saveOrRevert";
-import type { DaySchedule, ScheduleTimeSlot, Weekday } from "@/types/admin/schedule";
-import { createId } from "@/utils/admin/id";
-import { patchSlot, weekHasProblems } from "@/utils/admin/scheduleChecks";
+import { NEW_WINDOW } from "@/features/admin/constants/schedule";
+import { saveOrRevert } from "@/features/admin/stores/saveOrRevert";
+import { patchSlot, weekHasProblems } from "@/features/admin/utils/schedule";
+import type { DaySchedule, ScheduleTimeSlot, Weekday } from "@/types/schedule";
 
 type ScheduleSlice = { days: DaySchedule[] };
 type SetState = (partial: Partial<ScheduleSlice>) => void;
 type GetState = () => ScheduleSlice;
 
-const DEFAULT_SLOT = (): ScheduleTimeSlot => ({ id: createId(), openTime: "09:00", closeTime: "13:00" });
+const DEFAULT_SLOT = (): ScheduleTimeSlot => ({ id: crypto.randomUUID(), ...NEW_WINDOW });
 
 const mapDay = (days: DaySchedule[], day: Weekday, update: (item: DaySchedule) => DaySchedule) =>
   days.map((item) => (item.day === day ? update(item) : item));

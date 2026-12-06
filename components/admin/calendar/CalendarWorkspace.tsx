@@ -3,8 +3,8 @@
 import { useMemo } from "react";
 import { format, parseISO } from "date-fns";
 import { useSearchParams } from "next/navigation";
-import { CALENDAR_VIEWS } from "@/constants/admin/calendar/views";
-import type { CalendarView } from "@/types/admin/calendar";
+import { CALENDAR_VIEWS } from "@/features/admin/constants/calendar";
+import type { CalendarView } from "@/features/admin/types/calendar";
 import { CalendarAppointmentDialogs } from "@/components/admin/calendar/CalendarAppointmentDialogs";
 import { CalendarDayDetails } from "@/components/admin/calendar/CalendarDayDetails";
 import { CalendarDayView } from "@/components/admin/calendar/CalendarDayView";
@@ -12,13 +12,12 @@ import { CalendarMonthView } from "@/components/admin/calendar/CalendarMonthView
 import { CalendarPanel } from "@/components/admin/calendar/CalendarPanel";
 import { CalendarToolbar } from "@/components/admin/calendar/CalendarToolbar";
 import { CalendarWeekView } from "@/components/admin/calendar/CalendarWeekView";
-import { useCalendarDayActions } from "@/hooks/admin/useCalendarDayActions";
-import { useCalendarState } from "@/hooks/admin/useCalendarState";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { Appointment } from "@/types/admin/appointment";
-import { toDateValue } from "@/utils/admin/date";
-import { formatMonthTitle } from "@/utils/admin/calendarMonth";
-import { formatWeekTitle } from "@/utils/admin/calendarWeek";
+import { useCalendarDayActions } from "@/features/admin/hooks/useCalendarDayActions";
+import { useCalendarState } from "@/features/admin/hooks/useCalendarState";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Appointment } from "@/types/appointment";
+import { toDateValue } from "@/features/admin/utils/dates";
+import { formatMonthTitle, formatWeekTitle } from "@/features/admin/utils/calendar";
 
 // `?view=day` (or week) in the address opens that view; a missing or unknown value opens the month.
 function viewFromAddress(value: string | null): CalendarView {

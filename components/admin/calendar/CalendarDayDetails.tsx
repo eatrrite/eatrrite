@@ -2,9 +2,9 @@
 
 import { useMemo } from "react";
 import { CalendarDayDetailsPanel } from "@/components/admin/calendar/CalendarDayDetailsPanel";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { Appointment, AppointmentInput } from "@/types/admin/appointment";
-import { toDateValue } from "@/utils/admin/date";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Appointment, AppointmentInput } from "@/types/appointment";
+import { toDateValue } from "@/features/admin/utils/dates";
 
 type CalendarDayDetailsProps = {
   selectedDate: Date;

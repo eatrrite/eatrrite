@@ -1,10 +1,11 @@
 "use client";
 
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { Appointment } from "@/types/admin/appointment";
-import { APPOINTMENT_BLOCK_CLASS } from "@/constants/admin/calendar/blocks";
-import { formatTimeRange } from "@/utils/admin/calendarTime";
-import { columnStyle, type OverlapSlot } from "@/utils/admin/calendarOverlap";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Appointment } from "@/types/appointment";
+import { APPOINTMENT_BLOCK_CLASS } from "@/features/admin/constants/calendar";
+import { formatTimeRange } from "@/features/admin/utils/calendarTimeline";
+import { columnStyle } from "@/features/admin/utils/calendarOverlap";
+import type { OverlapSlot } from "@/features/admin/types/calendar";
 import { cn } from "cn";
 
 type CalendarAppointmentBlockProps = {

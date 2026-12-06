@@ -19,7 +19,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useAdminProfile } from "@/hooks/admin/useAdminProfile";
+import { useAdminProfile } from "@/features/admin/hooks/useAdminProfile";
 import { ADMIN_ROUTES } from "@/constants/routes";
 
 type AdminUserMenuProps = {

@@ -1,7 +1,6 @@
 import { API_URL } from "@/constants/api";
-import type { CheckoutOrder } from "@/features/appointment/hooks/useRazorpayCheckout";
+import type { CheckoutOrder, RazorpaySuccess } from "@/features/appointment/types/razorpay";
 import type { BookingInput } from "@/features/appointment/types/booking";
-import type { RazorpaySuccess } from "@/features/appointment/types/razorpay";
 
 type ApiResult<T> = ({ ok: true } & T) | { ok: false; error: string };
 type ApiRoute = { url: string; method: string };

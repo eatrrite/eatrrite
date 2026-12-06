@@ -1,8 +1,8 @@
 "use client";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import type { PaymentStatus } from "@/types/admin/appointment";
-import { PAYMENT_STATUS_LABELS } from "@/utils/admin/paymentState";
+import type { PaymentStatus } from "@/types/appointment";
+import { PAYMENT_STATUS_LABELS } from "@/features/admin/constants/appointments";
 
 const OPTIONS: PaymentStatus[] = ["paid", "due", "refunded"];
 

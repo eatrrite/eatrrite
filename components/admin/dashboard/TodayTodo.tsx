@@ -10,12 +10,12 @@ import { TodoItem } from "@/components/admin/dashboard/todos/TodoItem";
 import { ListPagination } from "@/components/admin/ListPagination";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { Button } from "@/components/ui/button";
-import { todayIst } from "@/features/appointment/utils/istTime";
-import { useConfirmDialog } from "@/hooks/admin/useConfirmDialog";
-import { usePagination } from "@/hooks/admin/usePagination";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { Todo, TodoInput } from "@/types/admin/todo";
-import { filterTodos, type TodoFilters as Filters } from "@/utils/admin/filterTodos";
+import { todayIst } from "@/features/appointment/utils/time";
+import { useConfirmDialog } from "@/features/admin/hooks/useConfirmDialog";
+import { usePagination } from "@/features/admin/hooks/usePagination";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Todo, TodoInput, TodoFilters as Filters } from "@/features/admin/types/todos";
+import { filterTodos } from "@/features/admin/utils/todos";
 
 const PAGE_SIZE = 5;
 

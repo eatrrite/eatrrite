@@ -1,7 +1,7 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { CountUp } from "@/components/admin/dashboard/CountUp";
-import type { StatsCardModel } from "@/types/admin/dashboard";
-import { ICON_TONES } from "@/constants/admin/tones";
+import type { StatsCardModel } from "@/features/admin/types/dashboard";
+import { ICON_TONES } from "@/features/admin/constants/styles";
 import { cn } from "cn";
 
 type StatsCardProps = {

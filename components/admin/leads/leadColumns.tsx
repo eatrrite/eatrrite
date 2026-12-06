@@ -1,8 +1,8 @@
 "use client";
 
 import { DashboardAvatar } from "@/components/admin/dashboard/DashboardAvatar";
-import type { Lead } from "@/types/admin/lead";
-import type { DataTableColumn } from "@/types/admin/dataTable";
+import type { Lead } from "@/types/lead";
+import type { DataTableColumn } from "@/features/admin/types/dataTable";
 
 export const LEAD_LIST_COLUMNS: DataTableColumn<Lead>[] = [
   {

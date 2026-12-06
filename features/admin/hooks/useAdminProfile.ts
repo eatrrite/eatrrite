@@ -1,7 +1,7 @@
 "use client";
 
-import { useAdminStore } from "@/stores/useAdminStore";
-import { getInitials } from "@/utils/admin/initials";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { getInitials } from "@/features/admin/utils/display";
 
 // The signed-in admin's profile (er_profiles), with initials for the avatar.
 export function useAdminProfile() {

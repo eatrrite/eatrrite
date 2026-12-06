@@ -1,9 +1,5 @@
-import {
-  STATUS_BADGE_BASE,
-  STATUS_TONES,
-  type StatusTone,
-} from "@/constants/admin/statusTones";
-import type { DashboardAppointmentStatus } from "@/types/admin/dashboard";
+import { STATUS_BADGE_BASE, STATUS_TONES, type StatusTone } from "@/features/admin/constants/styles";
+import type { DashboardAppointmentStatus } from "@/features/admin/types/dashboard";
 import { cn } from "cn";
 
 const STATUS_TONE_BY_STATUS: Record<DashboardAppointmentStatus, StatusTone> = {

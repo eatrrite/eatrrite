@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { todayIst } from "@/features/appointment/utils/istTime";
+import { todayIst } from "@/features/appointment/utils/time";
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const pad = (n: number) => String(n).padStart(2, "0");

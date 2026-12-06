@@ -2,7 +2,7 @@
 
 import { assertAdmin } from "@/features/auth/services/session";
 import { db } from "@/services/database";
-import type { PaymentStatus } from "@/types/admin/appointment";
+import type { PaymentStatus } from "@/types/appointment";
 import { attempt, type ActionResult } from "@/utils/actionResult";
 
 // Bulk changes from the Leads and Appointments lists. Each checks the session, accepts only

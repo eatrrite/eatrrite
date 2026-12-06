@@ -3,40 +3,30 @@
 import { EmptyState } from "@/components/shared/EmptyState";
 import { useCallback, useMemo, useState } from "react";
 import { DataTable } from "@/components/admin/DataTable";
+import { LeadBulkBar } from "@/components/admin/leads/LeadBulkBar";
 import { LeadDetailsCard } from "@/components/admin/leads/LeadDetailsCard";
 import { LeadFormDialog } from "@/components/admin/leads/LeadFormDialog";
 import { LEAD_LIST_COLUMNS } from "@/components/admin/leads/leadColumns";
 import { LeadsToolbar } from "@/components/admin/leads/LeadsToolbar";
-import { BulkActionBar } from "@/components/admin/BulkActionBar";
 import { ConfirmationModal } from "@/components/admin/ConfirmationModal";
 import { StickyToolbar } from "@/components/admin/StickyToolbar";
-import { Button } from "@/components/ui/button";
-import { useBulkSelection } from "@/hooks/admin/useBulkSelection";
-import { useLeadBulkActions } from "@/hooks/admin/useLeadBulkActions";
-import { Trash2Icon } from "lucide-react";
-import { useConfirmDialog } from "@/hooks/admin/useConfirmDialog";
-import { useCreateRequest } from "@/hooks/admin/useCreateRequest";
-import { useSelectedRow } from "@/hooks/admin/useSelectedRow";
-import { DETAILS_PANEL_CLASS, useDetailsPanel } from "@/hooks/admin/useDetailsPanel";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { Lead, LeadInput } from "@/types/admin/lead";
-import type { LeadListFilters } from "@/types/admin/lead";
-import { leadSaveToast } from "@/utils/admin/describeRecordChanges";
-import { filterLeads } from "@/utils/admin/filterLeads";
-
-const INITIAL_FILTERS: LeadListFilters = {
-  query: "",
-  age: "all",
-  date: "all",
-  sort: "newest",
-};
+import { useBulkSelection } from "@/features/admin/hooks/useBulkSelection";
+import { useConfirmDialog } from "@/features/admin/hooks/useConfirmDialog";
+import { useCreateRequest } from "@/features/admin/hooks/useCreateRequest";
+import { useSelectedRow } from "@/features/admin/hooks/useSelectedRow";
+import { DETAILS_PANEL_CLASS, useDetailsPanel } from "@/features/admin/hooks/useDetailsPanel";
+import { LEAD_LIST_DEFAULT_FILTERS } from "@/features/admin/constants/leads";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Lead, LeadInput } from "@/types/lead";
+import { leadSaveToast } from "@/features/admin/utils/toasts";
+import { filterLeads } from "@/features/admin/utils/leads";
 
 export function LeadsTable() {
   const leads = useAdminStore((s) => s.leads);
   const addLead = useAdminStore((s) => s.addLead);
   const updateLead = useAdminStore((s) => s.updateLead);
   const deleteLead = useAdminStore((s) => s.deleteLead);
-  const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const [filters, setFilters] = useState(LEAD_LIST_DEFAULT_FILTERS);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Lead | null>(null);
   const { ask, props: confirmProps } = useConfirmDialog();
@@ -46,7 +36,6 @@ export function LeadsTable() {
   const [selectedId, selectRow, selected] = useSelectedRow(rows, getId);
   const { ref: detailsRef, reveal: revealDetails } = useDetailsPanel();
   const bulk = useBulkSelection(rows, getId);
-  const bulkActions = useLeadBulkActions(ask, bulk.clear);
 
   // "Add lead" in the page header opens the form here.
   useCreateRequest("lead", () => {
@@ -123,12 +112,7 @@ export function LeadsTable() {
         onClose={() => setOpen(false)}
         onSave={save}
       />
-      <BulkActionBar count={bulk.selectedRows.length} noun={["lead", "leads"]} onClear={bulk.clear}>
-        <Button type="button" variant="destructive" size="sm" onClick={() => bulkActions.deleteAll(bulk.selectedRows)}>
-          <Trash2Icon data-icon="inline-start" />
-          Delete all
-        </Button>
-      </BulkActionBar>
+      <LeadBulkBar selected={bulk.selectedRows} ask={ask} onDone={bulk.clear} />
       {confirmProps ? <ConfirmationModal {...confirmProps} /> : null}
     </div>
   );

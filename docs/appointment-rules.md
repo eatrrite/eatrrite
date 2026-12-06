@@ -8,7 +8,8 @@ How booking times are worked out. Copied from the PHP site (`appointment-form/sr
 |---|---|
 | Settings, hours, services, questionnaire | Neon `er_settings`, `er_schedule_slots`, `er_services`, `er_questions`, read by `features/appointment/services/bookingConfig.ts` (cached, refreshed when the admin changes them) |
 | Starting values (the PHP site) | `features/appointment/constants/appointment-settings.ts`, `eatrrite-available-times.ts`, `questionnaire-questions.ts`; seeded by `db/migrations/001_initial.sql` |
-| Logic, one job per function | `features/appointment/utils/` (`clock`, `blocks`, `hours`, `slots`, `bookable`, `istTime`, `scheduleWeekly`, `appointmentSlots`) |
+| Logic, one job per function | `features/appointment/utils/`: `time.ts` (India dates and clock times), `hours.ts` (working windows, the hours note, the admin schedule shape), `slots.ts` (open start times and taken blocks), `bookingRules.ts` (what a customer may book, `bookingError`, `validateBooking`), `appointmentSlots.ts` (the admin's rules), `questionnaire.ts` (answers, shared by the customer's and the admin's forms) |
+| Payment | `features/appointment/services/razorpay.ts` (server: order and both signature checks), `razorpayCheckout.ts` (browser: the checkout window) |
 | Server booking | `features/appointment/services/bookingDb.ts`, `questionnaireDb.ts`; `app/api/slots`, `app/api/appointments`, `app/api/payments/verify` |
 | Checks | `bun run check:rules`, `bun run check:booking` |
 

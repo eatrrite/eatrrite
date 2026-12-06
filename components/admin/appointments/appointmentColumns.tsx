@@ -4,11 +4,12 @@ import { format, parseISO } from "date-fns";
 import { CircleCheck, RotateCcw, WalletCards } from "lucide-react";
 import { cn } from "cn";
 import { DashboardAvatar } from "@/components/admin/dashboard/DashboardAvatar";
-import type { Appointment } from "@/types/admin/appointment";
-import type { DataTableColumn } from "@/types/admin/dataTable";
-import { APPOINTMENT_STATUS_LABELS } from "@/constants/admin/appointments/statuses";
-import { PAYMENT_STATE_LABELS, PAYMENT_TONES, paymentAvatarTone, paymentState, type PaymentState } from "@/utils/admin/paymentState";
-import { formatTimeLabel } from "@/utils/admin/time";
+import type { Appointment } from "@/types/appointment";
+import type { DataTableColumn } from "@/features/admin/types/dataTable";
+import { APPOINTMENT_STATUS_LABELS, PAYMENT_STATE_LABELS, PAYMENT_TONES } from "@/features/admin/constants/appointments";
+import { paymentAvatarTone, paymentState } from "@/features/admin/utils/appointments";
+import type { PaymentState } from "@/features/admin/types/appointments";
+import { formatTimeLabel } from "@/features/admin/utils/dates";
 
 const PAYMENT_ICONS: Record<PaymentState, typeof CircleCheck> = {
   due: WalletCards,

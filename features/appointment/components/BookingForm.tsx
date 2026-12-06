@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { validateBooking } from "@/features/appointment/utils/validateBooking";
+import { validateBooking } from "@/features/appointment/utils/bookingRules";
 import { useBooking } from "@/features/appointment/hooks/useBooking";
 import { useShowToast } from "@/hooks/useShowToast";
 import type { BookingSlot } from "@/features/appointment/types/booking";

@@ -1,7 +1,7 @@
 import { setSlotHiddenAction } from "@/features/admin/services/hiddenSlotActions";
 import type { OccupiedSlot } from "@/features/appointment/types/slots";
-import { saveOrRevert } from "@/stores/saveOrRevert";
-import { formatTimeLabel } from "@/utils/admin/time";
+import { saveOrRevert } from "@/features/admin/stores/saveOrRevert";
+import { formatTimeLabel } from "@/features/admin/utils/dates";
 
 type HiddenSlice = { hiddenSlots: OccupiedSlot[] };
 type SetState = (partial: Partial<HiddenSlice>) => void;

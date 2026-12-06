@@ -1,11 +1,11 @@
-import type { Profile } from "@/features/auth/types";
 import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
 import type { BookingSettings, OccupiedSlot } from "@/features/appointment/types/slots";
-import type { Appointment } from "@/types/admin/appointment";
-import type { Lead } from "@/types/admin/lead";
-import type { DaySchedule } from "@/types/admin/schedule";
-import type { AdminSettings } from "@/types/admin/settings";
-import type { Todo } from "@/types/admin/todo";
+import type { Profile } from "@/features/auth/types";
+import type { AdminSettings } from "@/features/admin/types/settings";
+import type { Todo } from "@/features/admin/types/todos";
+import type { Appointment } from "@/types/appointment";
+import type { Lead } from "@/types/lead";
+import type { DaySchedule } from "@/types/schedule";
 
 /** Everything the admin pages show, loaded from Neon once per page load. */
 export type AdminData = {

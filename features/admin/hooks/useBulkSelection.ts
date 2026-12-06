@@ -1,13 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-
-export type TableSelection = {
-  isSelected: (id: string) => boolean;
-  toggle: (id: string) => void;
-  /** Ticks or unticks a set of rows at once (the header box: the rows on the current page). */
-  setMany: (ids: string[], checked: boolean) => void;
-};
+import type { TableSelection } from "@/features/admin/types/dataTable";
 
 /**
  * Ticked rows for bulk actions. Ticks live here, not in the table, so they survive moving

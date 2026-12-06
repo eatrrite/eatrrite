@@ -1,5 +1,5 @@
-import { ICON_TONES, type IconTone } from "@/constants/admin/tones";
-import { getInitials } from "@/utils/admin/initials";
+import { ICON_TONES, type IconTone } from "@/features/admin/constants/styles";
+import { getInitials } from "@/features/admin/utils/display";
 import { cn } from "cn";
 
 const TONE_ORDER: IconTone[] = ["teal", "gold", "leaf", "coral"];

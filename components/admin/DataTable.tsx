@@ -3,14 +3,13 @@
 import { DataTableHead } from "@/components/admin/DataTableHead";
 import { DataTableRow } from "@/components/admin/DataTableRow";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
-import type { DataTableColumn } from "@/types/admin/dataTable";
-import { normalizeColumnWidths } from "@/utils/admin/dataTableWidths";
+import type { DataTableColumn, TableSelection } from "@/features/admin/types/dataTable";
+import { normalizeColumnWidths } from "@/features/admin/utils/display";
 import { ListPagination } from "@/components/admin/ListPagination";
-import { usePagination } from "@/hooks/admin/usePagination";
+import { usePagination } from "@/features/admin/hooks/usePagination";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { SELECT_COLUMN_WIDTH, SelectAllHead } from "@/components/admin/DataTableSelect";
 import { ROW_ACTIONS_WIDTH, RowActionsHead, type RowActions } from "@/components/admin/DataTableRowActions";
-import type { TableSelection } from "@/hooks/admin/useBulkSelection";
 import { cn } from "cn";
 
 type DataTableProps<T> = {

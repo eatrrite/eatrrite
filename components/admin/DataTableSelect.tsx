@@ -2,7 +2,7 @@
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { TableCell, TableHead } from "@/components/ui/table";
-import type { TableSelection } from "@/hooks/admin/useBulkSelection";
+import type { TableSelection } from "@/features/admin/types/dataTable";
 
 /** Width of the tick-box column; the other columns share the rest. */
 export const SELECT_COLUMN_WIDTH = "2.75rem";

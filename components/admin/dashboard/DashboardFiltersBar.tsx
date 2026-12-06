@@ -1,14 +1,11 @@
 "use client";
 
-import {
-  DASHBOARD_RANGE_OPTIONS,
-  DASHBOARD_STATUS_OPTIONS,
-} from "@/constants/admin/dashboard/filters";
+import { DASHBOARD_RANGE_OPTIONS, DASHBOARD_STATUS_OPTIONS } from "@/features/admin/constants/dashboard";
 import { DateRangePicker } from "@/components/shared/DateRangePicker";
 import { FilterSelect } from "@/components/admin/forms/FilterSelect";
 import { useShowToast } from "@/hooks/useShowToast";
-import type { DashboardFilters } from "@/types/admin/dashboard";
-import { notifyFilterApplied } from "@/utils/admin/filterToast";
+import type { DashboardFilters } from "@/features/admin/types/dashboard";
+import { filterAppliedToast } from "@/features/admin/utils/toasts";
 
 type DashboardFiltersBarProps = {
   filters: DashboardFilters;
@@ -29,12 +26,10 @@ export function DashboardFiltersBar({
         className="w-full min-w-0 sm:w-auto sm:min-w-[8.5rem]"
         onChange={(status) => {
           onChange({ ...filters, status });
-          notifyFilterApplied(
-            showToast,
-            "Status filter applied",
+          showToast(filterAppliedToast("Status filter applied",
             DASHBOARD_STATUS_OPTIONS.find((o) => o.value === status)?.label ??
               status,
-          );
+          ));
         }}
       />
       <FilterSelect
@@ -43,12 +38,10 @@ export function DashboardFiltersBar({
         className="w-full min-w-0 sm:w-auto sm:min-w-[8.5rem]"
         onChange={(range) => {
           onChange({ ...filters, range, dateRange: undefined });
-          notifyFilterApplied(
-            showToast,
-            "Time filter applied",
+          showToast(filterAppliedToast("Time filter applied",
             DASHBOARD_RANGE_OPTIONS.find((o) => o.value === range)?.label ??
               range,
-          );
+          ));
         }}
       />
       <DateRangePicker

@@ -1,5 +1,5 @@
 import { BlurIn } from "@/components/motion/BlurIn";
-import { displayDate, displayTime } from "@/features/appointment/utils/istTime";
+import { displayDate, displayTime } from "@/features/appointment/utils/time";
 
 export type ConfirmedDetails = { name: string; service: string; date: string; time: string };
 

@@ -6,12 +6,11 @@ import { motion } from "framer-motion";
 import { CalendarCheck, CalendarDays, Clock3, Leaf, Salad, Sprout } from "lucide-react";
 import { HeroMotion } from "@/components/motion/FadeIn";
 import { DashboardFiltersBar } from "@/components/admin/dashboard/DashboardFiltersBar";
-import { useAdminProfile } from "@/hooks/admin/useAdminProfile";
-import { adminNow } from "@/constants/admin/dashboard/reference";
-import { nowIst } from "@/features/appointment/utils/istTime";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { DashboardFilters } from "@/types/admin/dashboard";
-import { formatTimeLabel } from "@/utils/admin/time";
+import { useAdminProfile } from "@/features/admin/hooks/useAdminProfile";
+import { adminNow, formatTimeLabel } from "@/features/admin/utils/dates";
+import { nowIst } from "@/features/appointment/utils/time";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { DashboardFilters } from "@/features/admin/types/dashboard";
 
 type DashboardPageHeaderProps = {
   filters: DashboardFilters;

@@ -1,16 +1,10 @@
 "use client";
 
 import { useMemo } from "react";
-import type { Appointment } from "@/types/admin/appointment";
+import type { Appointment } from "@/types/appointment";
 import { CalendarMonthCell } from "@/components/admin/calendar/CalendarMonthCell";
-import {
-  dayDotClasses,
-  groupAppointmentsByDate,
-} from "@/utils/admin/calendarAppointments";
-import {
-  WEEKDAY_SHORT,
-  buildMonthCells,
-} from "@/utils/admin/calendarMonth";
+import { dayDotClasses, groupAppointmentsByDate, buildMonthCells } from "@/features/admin/utils/calendar";
+import { WEEKDAY_SHORT } from "@/features/admin/constants/calendar";
 
 type CalendarMonthViewProps = {
   month: Date;

@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "@/services/database";
-import type { AdminSettings } from "@/types/admin/settings";
+import type { AdminSettings } from "@/features/admin/types/settings";
 import { toAppointment, toLead, toTodo, type AppointmentRow, type LeadRow, type TodoRow } from "@/features/admin/services/adminRows";
 
 export async function listLeads() {

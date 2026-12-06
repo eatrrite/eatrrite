@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useShowToast } from "@/hooks/useShowToast";
-import { useAdminStore } from "@/stores/useAdminStore";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 
 type ProfileFormDialogProps = { open: boolean; onClose: () => void };
 

@@ -1,9 +1,8 @@
 "use client";
 
-import { CALENDAR_DAY_END_HOUR, CALENDAR_DAY_START_HOUR } from "@/constants/admin/calendar/views";
-import { CALENDAR_HOUR_HEIGHT_PX } from "@/constants/admin/calendar/layout";
-import { minutesToTimeValue } from "@/utils/admin/calendarTime";
-import { formatTimeLabel } from "@/utils/admin/time";
+import { CALENDAR_DAY_END_HOUR, CALENDAR_DAY_START_HOUR, CALENDAR_HOUR_HEIGHT_PX } from "@/features/admin/constants/calendar";
+import { minutesToTimeValue } from "@/features/admin/utils/calendarTimeline";
+import { formatTimeLabel } from "@/features/admin/utils/dates";
 
 type CalendarDayEmptySlotsProps = {
   onEmptySlot?: (time: string) => void;

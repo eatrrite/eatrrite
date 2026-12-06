@@ -1,6 +1,7 @@
-import { Calendar, CalendarDays, Clock3, LayoutDashboard, Settings, UserRound, Users } from "lucide-react";
+import { Calendar, CalendarDays, Clock3, LayoutDashboard, Settings, UserRound, Users, type LucideIcon } from "lucide-react";
 import { ADMIN_ROUTES } from "@/constants/routes";
-import type { AdminNavItem } from "@/types/admin/nav";
+
+export type AdminNavItem = { href: string; label: string; icon: LucideIcon; exact?: boolean };
 
 // The admin sidebar, in order. `exact`: active only on that address, not on pages below it.
 export const ADMIN_NAV: AdminNavItem[] = [

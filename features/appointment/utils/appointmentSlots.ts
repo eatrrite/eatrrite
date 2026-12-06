@@ -1,15 +1,18 @@
-import type { Appointment, AppointmentInput } from "@/types/admin/appointment";
-import type { DaySchedule } from "@/types/admin/schedule";
+import type { Appointment, AppointmentInput } from "@/types/appointment";
+import type { DaySchedule } from "@/types/schedule";
 import type { BookingSettings, OccupiedSlot } from "@/features/appointment/types/slots";
-import { scheduleToWeekly } from "@/features/appointment/utils/scheduleWeekly";
-import { timesOverlap } from "@/features/appointment/utils/blocks";
-import { availableTimes, offeredTimes } from "@/features/appointment/utils/slots";
+import { scheduleToWeekly } from "@/features/appointment/utils/hours";
+import { availableTimes, offeredTimes, timesOverlap } from "@/features/appointment/utils/slots";
+
+// The admin's booking rules: which times an appointment may use, and whether two clash.
+
+type SlotRow = Pick<Appointment, "id" | "date" | "time" | "status">;
 
 // A cancelled appointment frees its slot. Every other status keeps it taken.
-export function occupiedFrom(appointments: Pick<Appointment, "id" | "date" | "time" | "status">[], ignoreId?: string): OccupiedSlot[] {
+export function occupiedFrom(appointments: SlotRow[], ignoreId?: string): OccupiedSlot[] {
   return appointments
     .filter((item) => item.id !== ignoreId && item.status !== "cancelled")
-    .map(({ date, time }) => ({ date, time }));
+    .map((item) => ({ date: item.date, time: item.time }));
 }
 
 // Times the admin can pick on a date: offered by the schedule and free of other
@@ -30,13 +33,8 @@ export function adminSlotTimes(
   });
 }
 
-export function hasSlotConflict(
-  date: string,
-  time: string,
-  appointments: Pick<Appointment, "id" | "date" | "time" | "status">[],
-  blockMinutes: number,
-  ignoreId?: string,
-): boolean {
+// True when another appointment on the same date blocks this time.
+export function hasSlotConflict(date: string, time: string, appointments: SlotRow[], blockMinutes: number, ignoreId?: string): boolean {
   return occupiedFrom(appointments, ignoreId).some((item) => item.date === date && timesOverlap(item.time, time, blockMinutes));
 }
 
@@ -50,14 +48,19 @@ export function adminSlotError(
   original?: Pick<Appointment, "id" | "date" | "time"> | null,
 ): string | null {
   if (input.status === "cancelled") return null;
-  if (original && original.date === input.date && original.time === input.time) {
-    return hasSlotConflict(input.date, input.time, appointments, settings.blockMinutes, original.id)
-      ? "Another appointment already uses this time."
-      : null;
+  const ignoreId = original?.id;
+  const keepsItsTime = original?.date === input.date && original?.time === input.time;
+  if (keepsItsTime) {
+    if (hasSlotConflict(input.date, input.time, appointments, settings.blockMinutes, ignoreId)) {
+      return "Another appointment already uses this time.";
+    }
+    return null;
   }
-  const weekly = scheduleToWeekly(days);
-  if (!offeredTimes(input.date, weekly, settings).includes(input.time)) return "That time is outside the working hours.";
-  return hasSlotConflict(input.date, input.time, appointments, settings.blockMinutes, original?.id)
-    ? `Another appointment already uses this time. Each booking blocks ${settings.blockMinutes} minutes.`
-    : null;
+  if (!offeredTimes(input.date, scheduleToWeekly(days), settings).includes(input.time)) {
+    return "That time is outside the working hours.";
+  }
+  if (hasSlotConflict(input.date, input.time, appointments, settings.blockMinutes, ignoreId)) {
+    return `Another appointment already uses this time. Each booking blocks ${settings.blockMinutes} minutes.`;
+  }
+  return null;
 }

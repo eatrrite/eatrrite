@@ -3,10 +3,10 @@
 import { ConfirmationModal } from "@/components/admin/ConfirmationModal";
 import { ScheduleDayCard } from "@/components/admin/schedule/ScheduleDayCard";
 import { AdminMotion } from "@/components/admin/AdminPage";
-import { useConfirmDialog } from "@/hooks/admin/useConfirmDialog";
-import { useAdminStore } from "@/stores/useAdminStore";
-import { WEEKDAY_LABELS } from "@/constants/admin/schedule/weekdays";
-import type { Weekday } from "@/types/admin/schedule";
+import { useConfirmDialog } from "@/features/admin/hooks/useConfirmDialog";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { WEEKDAY_LABELS } from "@/features/admin/constants/schedule";
+import type { Weekday } from "@/types/schedule";
 
 export function ScheduleEditor() {
   const days = useAdminStore((s) => s.days);

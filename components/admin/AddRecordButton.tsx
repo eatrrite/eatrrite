@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { requestCreate, type CreateKind } from "@/hooks/admin/useCreateRequest";
+import { requestCreate, type CreateKind } from "@/features/admin/hooks/useCreateRequest";
 
 // The page's main "Add …" action, shown in the page header (AdminPageHeader children). The list
 // on the page opens its form when pressed (useCreateRequest).

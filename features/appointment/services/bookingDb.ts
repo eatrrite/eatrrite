@@ -1,10 +1,9 @@
 import "server-only";
 import type { BookingInput } from "@/features/appointment/types/booking";
-import type { OccupiedSlot } from "@/features/appointment/types/slots";
+import type { OccupiedSlot, SlotSource } from "@/features/appointment/types/slots";
 import { getBookingSettings, getWeeklyHours } from "@/features/appointment/services/bookingConfig";
-import type { SlotSource } from "@/features/appointment/utils/customerSlots";
 import { hasSlotConflict } from "@/features/appointment/utils/appointmentSlots";
-import { addDays, todayIst } from "@/features/appointment/utils/istTime";
+import { addDays, todayIst } from "@/features/appointment/utils/time";
 import { db } from "@/services/database";
 
 const formatPhone = (phone: string) => `${phone.slice(0, 5)} ${phone.slice(5)}`;

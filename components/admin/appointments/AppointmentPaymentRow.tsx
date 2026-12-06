@@ -2,10 +2,11 @@
 
 import { CheckCircle2, RotateCcw, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { STATUS_BADGE_BASE, STATUS_TONES } from "@/constants/admin/statusTones";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { Appointment } from "@/types/admin/appointment";
-import { PAYMENT_STATE_LABELS, needsPaymentAction, paymentState } from "@/utils/admin/paymentState";
+import { STATUS_BADGE_BASE, STATUS_TONES } from "@/features/admin/constants/styles";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Appointment } from "@/types/appointment";
+import { PAYMENT_STATE_LABELS } from "@/features/admin/constants/appointments";
+import { needsPaymentAction, paymentState } from "@/features/admin/utils/appointments";
 import { cn } from "cn";
 
 /** Red "Payment due" chip while the fee is owed; nothing otherwise. */

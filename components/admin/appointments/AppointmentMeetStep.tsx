@@ -2,17 +2,16 @@
 
 import { Check, CircleDashed, Copy, Link2, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
-import { useMeetLink } from "@/hooks/admin/useMeetLink";
+import { useMeetLink } from "@/features/admin/hooks/useMeetLink";
 import { AppointmentLeadSummary } from "@/components/admin/appointments/AppointmentLeadSummary";
 import { Button } from "@/components/ui/button";
-import { APPOINTMENT_STATUS_LABELS } from "@/constants/admin/appointments/statuses";
-import type { AppointmentInput } from "@/types/admin/appointment";
-import type { Lead } from "@/types/admin/lead";
+import { APPOINTMENT_STATUS_LABELS } from "@/features/admin/constants/appointments";
+import type { AppointmentInput } from "@/types/appointment";
+import type { Lead } from "@/types/lead";
 import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
-import { hasAppointmentBasics } from "@/utils/admin/appointmentReady";
-import { formatDateLabel } from "@/utils/admin/date";
-import { isAdminQuestionnaireComplete } from "@/utils/admin/leadQuestionnaire";
-import { formatTimeLabel } from "@/utils/admin/time";
+import { hasAppointmentBasics } from "@/features/admin/utils/appointmentForm";
+import { formatDateLabel, formatTimeLabel } from "@/features/admin/utils/dates";
+import { isAdminQuestionnaireComplete } from "@/features/appointment/utils/questionnaire";
 
 type AppointmentMeetStepProps = {
   value: AppointmentInput;

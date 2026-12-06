@@ -22,6 +22,17 @@ export type RazorpayOptions = {
   modal: { ondismiss: () => void; confirm_close?: boolean };
 };
 
+/** The order from POST /api/appointments, with the held slot and how long it is held. */
+export type CheckoutOrder = { orderId: string; amount: number; currency: string; keyId: string; holdId: string; holdMinutes: number };
+
+export type CheckoutPrefill = { name: string; email: string; contact: string };
+
+/** How the checkout ended: paid, closed by the customer, or failed (with the reason). */
+export type CheckoutResult =
+  | { status: "paid"; payment: RazorpaySuccess }
+  | { status: "dismissed" }
+  | { status: "failed"; message: string };
+
 export type RazorpayInstance = {
   open: () => void;
   on: (event: "payment.failed", callback: (response: RazorpayFailure) => void) => void;

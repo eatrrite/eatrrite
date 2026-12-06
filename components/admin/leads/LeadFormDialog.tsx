@@ -10,7 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { Lead, LeadInput } from "@/types/admin/lead";
+import type { Lead, LeadInput } from "@/types/lead";
 
 const EMPTY: LeadInput = {
   name: "",

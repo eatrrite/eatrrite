@@ -3,8 +3,7 @@ import { env } from "@/config/env";
 import { getServices } from "@/features/appointment/services/bookingConfig";
 import { attachOrder, createHold, releaseHold, slotSource } from "@/features/appointment/services/bookingDb";
 import { createOrder } from "@/features/appointment/services/razorpay";
-import { customerSlotError } from "@/features/appointment/utils/customerSlots";
-import { validateBooking } from "@/features/appointment/utils/validateBooking";
+import { customerSlotError, validateBooking } from "@/features/appointment/utils/bookingRules";
 import { fail, ok } from "@/utils/apiResponse";
 
 // POST /api/appointments → checks the details and the slot, holds the slot, then creates the

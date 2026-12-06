@@ -8,7 +8,7 @@ import { DashboardStats } from "@/components/admin/dashboard/DashboardStats";
 import { RecentLeads } from "@/components/admin/dashboard/RecentLeads";
 import { TodayAppointments } from "@/components/admin/dashboard/TodayAppointments";
 import { TodayTodo } from "@/components/admin/dashboard/TodayTodo";
-import type { DashboardFilters } from "@/types/admin/dashboard";
+import type { DashboardFilters } from "@/features/admin/types/dashboard";
 
 const INITIAL_FILTERS: DashboardFilters = {
   range: "all",

@@ -1,8 +1,8 @@
 "use client";
 
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { Appointment } from "@/types/admin/appointment";
-import { answerForKey } from "@/utils/admin/questionnaireAnswers";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Appointment } from "@/types/appointment";
+import { answerForKey } from "@/features/appointment/utils/questionnaire";
 
 function formatAnswer(value: string | string[]) {
   return Array.isArray(value) ? value.join(", ") : value;

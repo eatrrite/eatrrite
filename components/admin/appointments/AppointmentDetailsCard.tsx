@@ -5,7 +5,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { AppointmentDetailsBody } from "@/components/admin/appointments/AppointmentDetailsBody";
 import { Button } from "@/components/ui/button";
 import { HeroMotion } from "@/components/motion/FadeIn";
-import type { Appointment } from "@/types/admin/appointment";
+import type { Appointment } from "@/types/appointment";
 
 type AppointmentDetailsCardProps = {
   appointment: Appointment | null;

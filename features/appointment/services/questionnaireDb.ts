@@ -2,8 +2,8 @@ import "server-only";
 import { getBookingSettings, getQuestions } from "@/features/appointment/services/bookingConfig";
 import { createMeetLink } from "@/features/appointment/services/meetLink";
 import type { QuestionnaireAnswers } from "@/features/appointment/types/questionnaire";
-import type { Lead, LeadGender } from "@/types/admin/lead";
-import { applyLeadToQuestionnaire, isAdminQuestionnaireComplete } from "@/utils/admin/leadQuestionnaire";
+import type { Lead, LeadGender } from "@/types/lead";
+import { applyLeadToQuestionnaire, isAdminQuestionnaireComplete } from "@/features/appointment/utils/questionnaire";
 import { db } from "@/services/database";
 
 /** What the confirmation page shows. */

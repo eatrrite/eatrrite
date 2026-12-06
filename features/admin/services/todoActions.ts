@@ -2,7 +2,7 @@
 
 import { assertAdmin } from "@/features/auth/services/session";
 import { db } from "@/services/database";
-import type { Todo } from "@/types/admin/todo";
+import type { Todo } from "@/features/admin/types/todos";
 import { attempt, type ActionResult } from "@/utils/actionResult";
 
 // The dashboard to-do list. Each action checks the session first.

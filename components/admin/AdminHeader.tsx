@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { AdminHeaderActions } from "@/components/admin/AdminHeaderActions";
 import { AdminHeaderBreadcrumbs } from "@/components/admin/AdminHeaderBreadcrumbs";
-import { SHELL_HEADER_MOTION } from "@/constants/admin/adminShell";
+import { SHELL_HEADER_MOTION } from "@/features/admin/constants/styles";
 
 type AdminHeaderProps = {
   title: string;

@@ -8,11 +8,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-  formatDateLabel,
-  parseDateValue,
-  toDateValue,
-} from "@/utils/admin/date";
+import { formatDateLabel, parseDateValue, toDateValue } from "@/features/admin/utils/dates";
 import { cn } from "cn";
 
 type DatePickerProps = {

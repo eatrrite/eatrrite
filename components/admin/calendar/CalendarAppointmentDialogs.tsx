@@ -3,7 +3,7 @@
 import { CalendarAppointmentSheet } from "@/components/admin/calendar/CalendarAppointmentSheet";
 import { AppointmentFormDialog } from "@/components/admin/appointments/AppointmentFormDialog";
 import { ConfirmationModal } from "@/components/admin/ConfirmationModal";
-import type { useCalendarDayActions } from "@/hooks/admin/useCalendarDayActions";
+import type { useCalendarDayActions } from "@/features/admin/hooks/useCalendarDayActions";
 
 type Actions = ReturnType<typeof useCalendarDayActions>;
 

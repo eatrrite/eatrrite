@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { Todo, TodoInput } from "@/types/admin/todo";
+import type { Todo, TodoInput } from "@/features/admin/types/todos";
 
 type TodoFormDialogProps = {
   open: boolean;

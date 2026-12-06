@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { AdminData } from "@/features/admin/types";
-import { useAdminStore } from "@/stores/useAdminStore";
+import type { AdminData } from "@/features/admin/types/adminData";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 
 // At most one reload of the admin data per this many milliseconds when the tab regains focus.
 const REFRESH_GAP_MS = 15_000;

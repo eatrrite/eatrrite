@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { EmptyState } from "@/components/shared/EmptyState";
-import { displayDate, displayTime } from "@/features/appointment/utils/istTime";
+import { displayDate, displayTime } from "@/features/appointment/utils/time";
 
 // Open times for one day, from the server, so booked and held slots are hidden.
 export function TimeGrid({

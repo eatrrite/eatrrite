@@ -4,8 +4,8 @@ import { sendQuestionnaireEmail } from "@/features/appointment/messages/bookingE
 import { sendBookingConfirmedWhatsApp } from "@/features/appointment/messages/bookingWhatsApp";
 import { getServices } from "@/features/appointment/services/bookingConfig";
 import { confirmBooking } from "@/features/appointment/services/bookingDb";
-import { isValidPaymentSignature } from "@/features/appointment/utils/razorpaySignature";
-import { validateBooking } from "@/features/appointment/utils/validateBooking";
+import { isValidPaymentSignature } from "@/features/appointment/services/razorpay";
+import { validateBooking } from "@/features/appointment/utils/bookingRules";
 import { fail, ok } from "@/utils/apiResponse";
 
 type VerifyBody = {

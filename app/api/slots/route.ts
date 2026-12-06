@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { slotSource } from "@/features/appointment/services/bookingDb";
-import { customerAvailability } from "@/features/appointment/utils/customerSlots";
+import { customerAvailability } from "@/features/appointment/utils/bookingRules";
 import { fail, ok } from "@/utils/apiResponse";
 
 // GET /api/slots → open start times for every bookable day (India time), from the database.

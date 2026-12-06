@@ -1,9 +1,14 @@
 import "server-only";
 import { env } from "@/config/env";
-import { generateAdminMeetLink } from "@/utils/admin/generateMeetLink";
 
 /** `appointmentId` makes the calendar event id, so one appointment never gets two events. */
 export type MeetRequest = { appointmentId: string; name: string; service: string; date: string; time: string; minutes: number };
+
+// A Meet-style link for local development, where the Apps Script is not set up.
+function placeholderMeetLink(): string {
+  const part = () => Math.random().toString(36).slice(2, 5);
+  return `https://meet.google.com/${part()}-${part()}-${part()}`;
+}
 
 const istIso = (date: string, time: string) => `${date}T${time}:00+05:30`;
 const endTime = (date: string, time: string, minutes: number) =>
@@ -15,7 +20,7 @@ const endTime = (date: string, time: string, minutes: number) =>
 export async function createMeetLink(request: MeetRequest): Promise<string> {
   const url = env.appsScriptUrl();
   const secret = env.appsScriptSecret();
-  if (!url || !secret) return generateAdminMeetLink();
+  if (!url || !secret) return placeholderMeetLink();
 
   const response = await fetch(url, {
     method: "POST",

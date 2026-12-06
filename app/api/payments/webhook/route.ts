@@ -3,7 +3,7 @@ import { env } from "@/config/env";
 import { sendQuestionnaireEmail } from "@/features/appointment/messages/bookingEmails";
 import { sendBookingConfirmedWhatsApp } from "@/features/appointment/messages/bookingWhatsApp";
 import { confirmBooking, holdForOrder } from "@/features/appointment/services/bookingDb";
-import { isValidWebhookSignature } from "@/features/appointment/utils/razorpaySignature";
+import { isValidWebhookSignature } from "@/features/appointment/services/razorpay";
 import { fail, ok } from "@/utils/apiResponse";
 
 type PaymentEvent = { event?: string; payload?: { payment?: { entity?: { id?: string; order_id?: string } } } };

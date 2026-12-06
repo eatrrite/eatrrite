@@ -9,9 +9,8 @@ import {
   startOfMonth,
   startOfWeek,
 } from "date-fns";
-import { adminNow } from "@/constants/admin/dashboard/reference";
-import type { CalendarView } from "@/types/admin/calendar";
-import { toDateValue } from "@/utils/admin/date";
+import { adminNow, toDateValue } from "@/features/admin/utils/dates";
+import type { CalendarView } from "@/features/admin/types/calendar";
 
 /** The admin “today”: the current date and time in India. */
 export function getCalendarToday(): Date {

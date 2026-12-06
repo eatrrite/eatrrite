@@ -1,6 +1,6 @@
 "use client";
 
-import type { CalendarMonthCell as MonthCell } from "@/utils/admin/calendarMonth";
+import type { CalendarMonthCell as MonthCell } from "@/features/admin/types/calendar";
 import { cn } from "cn";
 
 const MAX_DOTS = 8;

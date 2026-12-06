@@ -1,8 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { APPOINTMENT_DATE_FILTER_OPTIONS } from "@/constants/admin/appointments/dateFilters";
-import { APPOINTMENT_PAYMENT_FILTER_OPTIONS, APPOINTMENT_SORT_OPTIONS, APPOINTMENT_STATUS_FILTER_OPTIONS } from "@/constants/admin/appointments/statuses";
+import { APPOINTMENT_DATE_FILTER_OPTIONS, APPOINTMENT_PAYMENT_FILTER_OPTIONS, APPOINTMENT_SORT_OPTIONS, APPOINTMENT_STATUS_FILTER_OPTIONS } from "@/features/admin/constants/appointments";
 import { FilterSelect } from "@/components/admin/forms/FilterSelect";
 import { DateFilter } from "@/components/shared/DateFilter";
 import {
@@ -13,8 +12,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useShowToast } from "@/hooks/useShowToast";
-import type { AppointmentListFilters } from "@/types/admin/appointment";
-import { notifyFilterApplied } from "@/utils/admin/filterToast";
+import type { AppointmentListFilters } from "@/features/admin/types/appointments";
+import { filterAppliedToast } from "@/features/admin/utils/toasts";
 
 type AppointmentsToolbarProps = {
   filters: AppointmentListFilters;
@@ -42,7 +41,7 @@ export function AppointmentsToolbar({
             onChange={(e) => onChange({ ...filters, query: e.target.value })}
             onBlur={() => {
               const q = filters.query.trim();
-              if (q) notifyFilterApplied(showToast, "Search applied", q);
+              if (q) showToast(filterAppliedToast("Search applied", q));
             }}
             placeholder="Search appointments..."
             className="h-9 w-full rounded-full sm:h-8 border border-border bg-card py-1.5 pr-4 pl-9 text-sm shadow-xs outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -55,7 +54,7 @@ export function AppointmentsToolbar({
           range={filters.dateRange}
           onPreset={(date) => {
             onChange({ ...filters, date, dateRange: undefined });
-            notifyFilterApplied(showToast, "Date filter applied", APPOINTMENT_DATE_FILTER_OPTIONS.find((o) => o.value === date)?.label ?? date);
+            showToast(filterAppliedToast("Date filter applied", APPOINTMENT_DATE_FILTER_OPTIONS.find((o) => o.value === date)?.label ?? date));
           }}
           onRange={(dateRange) => {
             onChange({ ...filters, date: "all", dateRange });
@@ -68,12 +67,10 @@ export function AppointmentsToolbar({
             if (!value) return;
             const status = value as AppointmentListFilters["status"];
             onChange({ ...filters, status });
-            notifyFilterApplied(
-              showToast,
-              "Status filter applied",
+            showToast(filterAppliedToast("Status filter applied",
               APPOINTMENT_STATUS_FILTER_OPTIONS.find((o) => o.value === status)
                 ?.label ?? status,
-            );
+            ));
           }}
         >
           <SelectTrigger size="sm" className="flex-1 sm:w-auto sm:flex-none min-w-[8.5rem] shrink-0">
@@ -94,7 +91,7 @@ export function AppointmentsToolbar({
           className="flex-1 sm:w-auto sm:flex-none"
           onChange={(payment) => {
             onChange({ ...filters, payment });
-            notifyFilterApplied(showToast, "Payment filter applied", APPOINTMENT_PAYMENT_FILTER_OPTIONS.find((o) => o.value === payment)?.label ?? payment);
+            showToast(filterAppliedToast("Payment filter applied", APPOINTMENT_PAYMENT_FILTER_OPTIONS.find((o) => o.value === payment)?.label ?? payment));
           }}
         />
         <FilterSelect

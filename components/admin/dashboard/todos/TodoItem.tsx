@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { Todo } from "@/types/admin/todo";
+import type { Todo } from "@/features/admin/types/todos";
 import { cn } from "cn";
 
 type TodoItemProps = {

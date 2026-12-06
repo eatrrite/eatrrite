@@ -25,19 +25,18 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `components/shared/` | Parts used by several pages |
 | `components/ui/` | shadcn components |
 | `components/admin/` | Admin panel, by page (`components/admin/calendar/`) |
-| `features/<feature>/` | Everything one feature needs, in one place: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `stores/`, `messages/` (its emails and WhatsApp messages, written and sent in one function each). Today: `features/appointment/`, `features/contact/` (contact form messages), `features/auth/` (Neon Auth: sign-in, sign-up, session, profile), `features/admin/` (admin data load and save actions), `features/cms/` |
+| `features/<feature>/` | Everything one feature needs, in one place: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `stores/`, `messages/` (its emails and WhatsApp messages, written and sent in one function each). Today: `features/appointment/`, `features/contact/` (contact form messages), `features/auth/` (Neon Auth: sign-in, sign-up, session, profile), `features/admin/` (all admin logic: `services/` load and save actions, `stores/` the zustand `useAdminStore` with `saveOrRevert`, `hooks/`, `utils/` and `constants/` named by screen), `features/cms/` |
 | `emails/` | The shared email look (`layout.ts`, `parts.ts`, `theme.ts`, `logo.ts`). Each feature's messages live in its own `messages/` folder; the list of every message is `constants/messages.ts` (`MESSAGES`) |
-| `stores/` | Client state for the admin (zustand), until Neon is wired |
 | `constants/<page>/` | Copy for one page, such as `constants/about/`. Imported into Cosmic once; now the shape and the fallback |
 | `constants/` | Brand manifest, motion values, and the address maps: `routes.ts` (every page: `ROUTES`, `ADMIN_ROUTES`, `adminAppointmentPath(id)`), `api.ts` (every API route: `API_URL.slots.url`, `API_URL.slots.method`), `admin/nav.ts` (the admin sidebar) |
-| `hooks/` | Shared React hooks; admin hooks in `hooks/admin/`. Feature hooks live in their feature |
+| `hooks/` | Shared React hooks (toasts, media query). Feature hooks live in their feature |
 | `services/` | Shared services: the database client, `mailer.ts` (SMTP) and `whatsapp.ts` (Meta). Feature services live in their feature |
 | `utils/` | Small pure helpers used everywhere, such as API responses. Feature helpers live in their feature |
 | `config/` | Server environment variables |
-| `types/` | Shared types |
+| `types/` | Shared types, including the records the booking and admin features both use: `appointment.ts`, `lead.ts`, `schedule.ts` |
 | `db/migrations/` | SQL to run in Neon, numbered in order |
 
-New feature code goes in `features/<feature>/`. Import it with `@/features/<feature>/...`. A feature never imports another feature's internals, and shared code (`components/ui`, `utils/apiResponse`, `services/database`) never imports from a feature.
+New feature code goes in `features/<feature>/`. Import it with `@/features/<feature>/...`. A feature never imports another feature's internals, with one exception: the admin uses the booking rules and questionnaire helpers from `features/appointment/` (never the other way round). Shared code (`components/ui`, `utils/apiResponse`, `services/database`) never imports from a feature.
 
 ## Naming
 
@@ -47,7 +46,7 @@ No clinic, dental or other-brand wording in names, files, comments or text. The 
 | --- | --- | --- |
 | Components and their files | PascalCase | `BookingForm.tsx` |
 | Hooks | `use` + camelCase | `useBooking.ts` |
-| Functions, variables, other files | camelCase | `validateBooking.ts` |
+| Functions, variables, other files | camelCase | `bookingRules.ts` |
 | Constants | SCREAMING_SNAKE_CASE | `HOLD_MINUTES` |
 | Routes | kebab-case | `/appointment-confirmed` |
 | Database tables and columns | snake_case | `slot_start` |

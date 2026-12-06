@@ -1,5 +1,5 @@
 import { DashboardAvatar } from "@/components/admin/dashboard/DashboardAvatar";
-import type { Lead } from "@/types/admin/lead";
+import type { Lead } from "@/types/lead";
 
 // Who the appointment is for, shown on the questionnaire and Meet steps.
 export function AppointmentLeadSummary({ lead }: { lead: Lead | undefined }) {

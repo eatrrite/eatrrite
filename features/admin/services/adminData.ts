@@ -1,5 +1,5 @@
 import "server-only";
-import type { AdminData } from "@/features/admin/types";
+import type { AdminData } from "@/features/admin/types/adminData";
 import { getPreferences, listAppointments, listHiddenSlots, listLeads, listTodos } from "@/features/admin/services/adminQueries";
 import { getBookingSettings, getQuestions, getScheduleDays, getServices } from "@/features/appointment/services/bookingConfig";
 import type { AdminUser } from "@/features/auth/types";

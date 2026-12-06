@@ -3,7 +3,7 @@
 import { EmptyState } from "@/components/shared/EmptyState";
 import { useMemo } from "react";
 import { ListPagination } from "@/components/admin/ListPagination";
-import { usePagination } from "@/hooks/admin/usePagination";
+import { usePagination } from "@/features/admin/hooks/usePagination";
 import Link from "next/link";
 import { ADMIN_ROUTES, adminAppointmentPath } from "@/constants/routes";
 import { CalendarDays } from "lucide-react";
@@ -14,10 +14,10 @@ import {
 } from "@/components/admin/dashboard/DashboardCard";
 import { DashboardStatusBadge } from "@/components/admin/dashboard/DashboardStatusBadge";
 import { buttonVariants } from "@/components/ui/button";
-import { todayIst } from "@/features/appointment/utils/istTime";
-import { useAdminStore } from "@/stores/useAdminStore";
-import { buildTodayAppointments } from "@/utils/admin/dashboardTodayAppointments";
-import { formatTimeLabel } from "@/utils/admin/time";
+import { todayIst } from "@/features/appointment/utils/time";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { buildTodayAppointments } from "@/features/admin/utils/dashboard";
+import { formatTimeLabel } from "@/features/admin/utils/dates";
 import { cn } from "cn";
 
 export function TodayAppointments() {

@@ -7,12 +7,12 @@ import { BOOKING_CONFIG_TAG, getBookingSettings, getScheduleDays } from "@/featu
 import { adminSlotError } from "@/features/appointment/utils/appointmentSlots";
 import { assertAdmin } from "@/features/auth/services/session";
 import { db } from "@/services/database";
-import type { Appointment, AppointmentInput } from "@/types/admin/appointment";
-import type { Lead } from "@/types/admin/lead";
-import type { DaySchedule } from "@/types/admin/schedule";
-import type { AdminSettings } from "@/types/admin/settings";
+import type { Appointment, AppointmentInput } from "@/types/appointment";
+import type { Lead } from "@/types/lead";
+import type { DaySchedule } from "@/types/schedule";
+import type { AdminSettings } from "@/features/admin/types/settings";
 import { attempt, type ActionResult } from "@/utils/actionResult";
-import { weekHasProblems } from "@/utils/admin/scheduleChecks";
+import { weekHasProblems } from "@/features/admin/utils/schedule";
 
 // Every admin change goes through here. Each action checks the session first.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

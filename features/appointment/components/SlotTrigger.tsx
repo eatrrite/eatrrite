@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { displayDate, displayTime } from "@/features/appointment/utils/istTime";
+import { displayDate, displayTime } from "@/features/appointment/utils/time";
 import type { BookingSlot } from "@/features/appointment/types/booking";
 
 // The "Appointment slot" button that opens the picker.

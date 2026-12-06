@@ -3,24 +3,24 @@
 import { create } from "zustand";
 import { savePreferencesAction } from "@/features/admin/services/adminActions";
 import { updateProfileAction, type ProfileInput } from "@/features/admin/services/profileActions";
-import type { AdminData } from "@/features/admin/types";
-import { createAppointmentSlotActions } from "@/features/appointment/stores/appointmentSlotActions";
+import { DEFAULT_ADMIN_SETTINGS } from "@/features/admin/constants/settings";
+import { createAppointmentActions } from "@/features/admin/stores/appointmentActions";
+import { createHiddenSlotActions } from "@/features/admin/stores/hiddenSlotActions";
+import { createLeadActions } from "@/features/admin/stores/leadActions";
+import { saveOrRevert, type SaveNotice } from "@/features/admin/stores/saveOrRevert";
+import { createScheduleActions } from "@/features/admin/stores/scheduleActions";
+import { createTodoActions } from "@/features/admin/stores/todoActions";
+import type { AdminData } from "@/features/admin/types/adminData";
+import type { AdminSettings, AdminSettingsKey } from "@/features/admin/types/settings";
+import type { Todo, TodoInput } from "@/features/admin/types/todos";
+import { weekHasProblems } from "@/features/admin/utils/schedule";
 import { DEFAULT_BOOKING_SETTINGS } from "@/features/appointment/constants/appointment-settings";
 import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
 import type { BookingSettings, OccupiedSlot } from "@/features/appointment/types/slots";
 import type { Profile } from "@/features/auth/types";
-import { DEFAULT_ADMIN_SETTINGS } from "@/constants/admin/settings";
-import { createEntityActions } from "@/stores/adminEntityActions";
-import { createHiddenSlotActions } from "@/stores/hiddenSlotActions";
-import { createTodoActions } from "@/stores/todoActions";
-import { saveOrRevert, type SaveNotice } from "@/stores/saveOrRevert";
-import { weekHasProblems } from "@/utils/admin/scheduleChecks";
-import { createScheduleActions } from "@/stores/scheduleActions";
-import type { Appointment, AppointmentInput, PaymentStatus } from "@/types/admin/appointment";
-import type { Lead, LeadInput } from "@/types/admin/lead";
-import type { DaySchedule, ScheduleTimeSlot, Weekday } from "@/types/admin/schedule";
-import type { AdminSettings, AdminSettingsKey } from "@/types/admin/settings";
-import type { Todo, TodoInput } from "@/types/admin/todo";
+import type { Appointment, AppointmentInput, PaymentStatus } from "@/types/appointment";
+import type { Lead, LeadInput } from "@/types/lead";
+import type { DaySchedule, ScheduleTimeSlot, Weekday } from "@/types/schedule";
 import type { ActionResult } from "@/utils/actionResult";
 
 // The admin's in-memory copy of the Neon data. The admin layout fills it on every page load
@@ -86,8 +86,8 @@ export const useAdminStore = create<AdminState>()((set, get) => ({
   // yet, so they stay as they are on screen instead of the server's copy.
   hydrate: ({ preferences, ...data }) =>
     set({ ...preferences, ...data, days: weekHasProblems(get().days) ? get().days : data.days }),
-  ...createEntityActions(set, get),
-  ...createAppointmentSlotActions(set, get),
+  ...createLeadActions(set, get),
+  ...createAppointmentActions(set, get),
   ...createScheduleActions(set, get),
   ...createTodoActions(set, get),
   ...createHiddenSlotActions(set, get),

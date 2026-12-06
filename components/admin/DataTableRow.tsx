@@ -4,8 +4,7 @@ import { ALIGN_CLASS } from "@/components/admin/DataTableHead";
 import { SelectRowCell } from "@/components/admin/DataTableSelect";
 import { RowActionsCell, type RowActions } from "@/components/admin/DataTableRowActions";
 import { TableCell, TableRow } from "@/components/ui/table";
-import type { TableSelection } from "@/hooks/admin/useBulkSelection";
-import type { DataTableColumn } from "@/types/admin/dataTable";
+import type { TableSelection, DataTableColumn } from "@/features/admin/types/dataTable";
 import { cn } from "cn";
 
 type DataTableRowProps<T> = {

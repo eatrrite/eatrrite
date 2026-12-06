@@ -7,7 +7,7 @@ import { AppointmentQuestionnaireAnswers } from "@/components/admin/appointments
 import { AppointmentPaymentRow } from "@/components/admin/appointments/AppointmentPaymentRow";
 import { AppointmentQuestionnaireLink } from "@/components/admin/appointments/AppointmentQuestionnaireLink";
 import { AppointmentStatusBadge } from "@/components/admin/appointments/AppointmentStatusBadge";
-import type { Appointment } from "@/types/admin/appointment";
+import type { Appointment } from "@/types/appointment";
 
 type AppointmentDetailsBodyProps = {
   appointment: Appointment;

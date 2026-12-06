@@ -3,7 +3,14 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { filterAdminNav } from "@/utils/admin/filterAdminNav";
+import { ADMIN_NAV, type AdminNavItem } from "@/constants/admin/nav";
+
+// Sidebar pages whose name or address contains the search text.
+function filterAdminNav(query: string): AdminNavItem[] {
+  const text = query.trim().toLowerCase();
+  if (!text) return [];
+  return ADMIN_NAV.filter((item) => item.label.toLowerCase().includes(text) || item.href.toLowerCase().includes(text));
+}
 
 export function AdminNavSearch() {
   const router = useRouter();

@@ -6,13 +6,12 @@ import { DEFAULT_BOOKING_SETTINGS, DEFAULT_SERVICES } from "@/features/appointme
 import { EATRRITE_AVAILABLE_TIMES } from "@/features/appointment/constants/eatrrite-available-times";
 import { QUESTIONNAIRE_QUESTIONS } from "@/features/appointment/constants/questionnaire-questions";
 import type { QuestionnaireAnswers } from "@/features/appointment/types/questionnaire";
-import type { OccupiedSlot } from "@/features/appointment/types/slots";
-import { customerAvailability, customerSlotError, customerTimes, type SlotSource } from "@/features/appointment/utils/customerSlots";
+import type { OccupiedSlot, SlotSource } from "@/features/appointment/types/slots";
+import { customerAvailability, customerSlotError, customerTimes, validateBooking } from "@/features/appointment/utils/bookingRules";
 import { weekdayName } from "@/features/appointment/utils/hours";
-import { addDays, todayIst } from "@/features/appointment/utils/istTime";
-import { validateBooking } from "@/features/appointment/utils/validateBooking";
-import { applyLeadToQuestionnaire, isAdminQuestionnaireComplete, unansweredRequiredCount } from "@/utils/admin/leadQuestionnaire";
-import type { Lead } from "@/types/admin/lead";
+import { addDays, todayIst } from "@/features/appointment/utils/time";
+import { applyLeadToQuestionnaire, isAdminQuestionnaireComplete, unansweredRequiredCount } from "@/features/appointment/utils/questionnaire";
+import type { Lead } from "@/types/lead";
 
 const today = todayIst();
 const nextDay = (day: string) => Array.from({ length: 20 }, (_, i) => addDays(today, i + 2)).find((d) => weekdayName(d) === day)!;

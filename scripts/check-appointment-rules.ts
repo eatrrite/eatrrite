@@ -2,14 +2,12 @@
 import assert from "node:assert/strict";
 import { DEFAULT_BOOKING_SETTINGS as S } from "@/features/appointment/constants/appointment-settings";
 import { EATRRITE_AVAILABLE_TIMES } from "@/features/appointment/constants/eatrrite-available-times";
-import type { Appointment } from "@/types/admin/appointment";
+import type { Appointment } from "@/types/appointment";
 import { adminSlotError, adminSlotTimes, occupiedFrom } from "@/features/appointment/utils/appointmentSlots";
-import { scheduleToWeekly, weeklyToSchedule } from "@/features/appointment/utils/scheduleWeekly";
-import { mergeBlocks, timesOverlap } from "@/features/appointment/utils/blocks";
-import { bookingError, isBookableDate } from "@/features/appointment/utils/bookable";
-import { parseClock } from "@/features/appointment/utils/clock";
-import { hoursNote } from "@/features/appointment/utils/hours";
-import { availableTimes, offeredTimes } from "@/features/appointment/utils/slots";
+import { hoursNote, scheduleToWeekly, weeklyToSchedule } from "@/features/appointment/utils/hours";
+import { availableTimes, mergeBlocks, offeredTimes, timesOverlap } from "@/features/appointment/utils/slots";
+import { bookingError, isBookableDate } from "@/features/appointment/utils/bookingRules";
+import { parseClock } from "@/features/appointment/utils/time";
 
 const MON = "2026-11-09";
 const FRI = "2026-11-13";

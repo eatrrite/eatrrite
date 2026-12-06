@@ -10,16 +10,16 @@ import { AppointmentsToolbar } from "@/components/admin/appointments/Appointment
 import { AppointmentBulkBar } from "@/components/admin/appointments/AppointmentBulkBar";
 import { ConfirmationModal } from "@/components/admin/ConfirmationModal";
 import { StickyToolbar } from "@/components/admin/StickyToolbar";
-import { useBulkSelection } from "@/hooks/admin/useBulkSelection";
-import { useCreateRequest } from "@/hooks/admin/useCreateRequest";
-import { useAppointmentTableActions } from "@/hooks/admin/useAppointmentTableActions";
-import { useSelectedRow } from "@/hooks/admin/useSelectedRow";
-import { DETAILS_PANEL_CLASS, useDetailsPanel } from "@/hooks/admin/useDetailsPanel";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { Appointment } from "@/types/admin/appointment";
-import type { AppointmentListFilters } from "@/types/admin/appointment";
-import { filterAppointments } from "@/utils/admin/filterAppointments";
-import { PAYMENT_STATE_LABELS, paymentState } from "@/utils/admin/paymentState";
+import { useBulkSelection } from "@/features/admin/hooks/useBulkSelection";
+import { useCreateRequest } from "@/features/admin/hooks/useCreateRequest";
+import { useAppointmentTableActions } from "@/features/admin/hooks/useAppointmentTableActions";
+import { useSelectedRow } from "@/features/admin/hooks/useSelectedRow";
+import { DETAILS_PANEL_CLASS, useDetailsPanel } from "@/features/admin/hooks/useDetailsPanel";
+import { APPOINTMENT_LIST_DEFAULT_FILTERS } from "@/features/admin/constants/appointments";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Appointment } from "@/types/appointment";
+import { filterAppointments, paymentState } from "@/features/admin/utils/appointments";
+import { PAYMENT_STATE_LABELS } from "@/features/admin/constants/appointments";
 
 // ", payment due" / ", refund due" … for screen readers, after the name and slot.
 const paymentLabel = (item: Appointment) => {
@@ -27,19 +27,11 @@ const paymentLabel = (item: Appointment) => {
   return state ? `, ${PAYMENT_STATE_LABELS[state].toLowerCase()}` : "";
 };
 
-const INITIAL_FILTERS: AppointmentListFilters = {
-  query: "",
-  status: "all",
-  date: "all",
-  payment: "all",
-  sort: "updated",
-};
-
 export function AppointmentsTable() {
   const appointments = useAdminStore((s) => s.appointments);
   const leads = useAdminStore((s) => s.leads);
   const actions = useAppointmentTableActions();
-  const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const [filters, setFilters] = useState(APPOINTMENT_LIST_DEFAULT_FILTERS);
   const rows = useMemo(
     () => filterAppointments(appointments, leads, filters),
     [appointments, leads, filters],

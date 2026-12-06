@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { createMeetLinkAction } from "@/features/admin/services/meetActions";
-import type { AppointmentInput } from "@/types/admin/appointment";
+import type { AppointmentInput } from "@/types/appointment";
 
 type UseMeetLinkOptions = {
   value: AppointmentInput;

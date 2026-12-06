@@ -2,8 +2,8 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CALENDAR_VIEWS } from "@/constants/admin/calendar/views";
-import type { CalendarView } from "@/types/admin/calendar";
+import { CALENDAR_VIEWS } from "@/features/admin/constants/calendar";
+import type { CalendarView } from "@/features/admin/types/calendar";
 
 type CalendarToolbarProps = {
   title: string;

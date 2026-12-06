@@ -39,7 +39,7 @@ Questionnaire answers are stored on the appointment as JSON: `[{ "key": "primary
 ## How the code reads and writes
 
 - `services/database.ts` gives one SQL client (`db()`), server only. Queries use tagged templates, never string-built SQL.
-- **Admin:** the admin layout checks the session, loads everything from Neon on the server and fills the zustand store (an in-memory cache, no longer saved in the browser). Each change updates the store at once and is saved through a server action (`stores/saveOrRevert.ts`). A "Saving…" toast shows until Neon answers, then turns into the success message; if saving fails the change is undone and the same toast says why.
+- **Admin:** the admin layout checks the session, loads everything from Neon on the server and fills the zustand store (an in-memory cache, no longer saved in the browser). Each change updates the store at once and is saved through a server action (`features/admin/stores/saveOrRevert.ts`). A "Saving…" toast shows until Neon answers, then turns into the success message; if saving fails the change is undone and the same toast says why.
 - **Public site:** slots, holds, payment confirmation and the questionnaire run on the server (`app/api/…` and server components), reading the settings, schedule, services and questions from Neon.
 - **Auth:** `features/auth/` holds the Neon Auth server instance, the sign-in, sign-up and sign-out actions, the admin email check and the login and signup forms. `proxy.ts` sends anyone without a session from `/admin` to `/admin/login`, with the page they asked for in `?next=` so sign-in returns there (dashboard otherwise); the admin layout also checks the email is in `ADMIN_EMAILS`.
 

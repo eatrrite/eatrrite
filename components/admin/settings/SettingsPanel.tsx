@@ -6,8 +6,8 @@ import {
   DashboardCardHeader,
 } from "@/components/admin/dashboard/DashboardCard";
 import { SettingsToggleRow } from "@/components/admin/settings/SettingsToggleRow";
-import { SETTINGS_TOGGLES } from "@/constants/admin/settings";
-import { useAdminStore } from "@/stores/useAdminStore";
+import { SETTINGS_TOGGLES } from "@/features/admin/constants/settings";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 
 export function SettingsPanel() {
   const settings = useAdminStore();

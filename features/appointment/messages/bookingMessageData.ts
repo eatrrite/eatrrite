@@ -2,8 +2,8 @@ import "server-only";
 import { env } from "@/config/env";
 import { adminAppointmentPath, confirmedPath } from "@/constants/routes";
 import type { BookingMessageData } from "@/features/appointment/types/bookingMessage";
+import { displayTime } from "@/features/appointment/utils/time";
 import { db } from "@/services/database";
-import { formatTimeLabel } from "@/utils/admin/time";
 
 const displayDate = (date: string) =>
   new Date(`${date}T00:00:00+05:30`).toLocaleDateString("en-IN", {
@@ -35,7 +35,7 @@ export async function bookingMessageData(appointmentId: string): Promise<Booking
     service: row.service ?? "",
     displayDate: displayDate(row.date),
     shortDate: shortDate(row.date),
-    displayTime: formatTimeLabel(row.time),
+    displayTime: displayTime(row.time),
     meetLink: row.meet_link ?? "",
     paymentId: row.payment_id ?? "",
     questionnaireUrl: `${env.siteUrl()}${confirmedPath(appointmentId)}`,

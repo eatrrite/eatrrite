@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ICON_TONES, type IconTone } from "@/constants/admin/tones";
+import { ICON_TONES, type IconTone } from "@/features/admin/constants/styles";
 import { cn } from "cn";
 
 type DashboardCardProps = {

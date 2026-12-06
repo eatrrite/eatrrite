@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo } from "react";
-import { useAdminStore } from "@/stores/useAdminStore";
-import type { Appointment } from "@/types/admin/appointment";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import type { Appointment } from "@/types/appointment";
 import { CalendarAppointmentBlock } from "@/components/admin/calendar/CalendarAppointmentBlock";
 import { CalendarDayEmptySlots } from "@/components/admin/calendar/CalendarDayEmptySlots";
-import { layoutOverlaps } from "@/utils/admin/calendarOverlap";
-import { appointmentBlockLayout } from "@/utils/admin/calendarTime";
+import { layoutOverlaps } from "@/features/admin/utils/calendarOverlap";
+import { appointmentBlockLayout } from "@/features/admin/utils/calendarTimeline";
 import { cn } from "cn";
 
 type CalendarWeekDayColumnProps = {

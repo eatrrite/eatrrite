@@ -1,24 +1,17 @@
 "use client";
 
-import { useAdminStore } from "@/stores/useAdminStore";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 import { useMemo } from "react";
-import type { Appointment } from "@/types/admin/appointment";
+import type { Appointment } from "@/types/appointment";
 import { CalendarDayBlock } from "@/components/admin/calendar/CalendarDayBlock";
 import { CalendarDayEmptySlots } from "@/components/admin/calendar/CalendarDayEmptySlots";
 import { CalendarHourLines } from "@/components/admin/calendar/CalendarHourLines";
 import { CalendarTimeGutter } from "@/components/admin/calendar/CalendarTimeGutter";
-import { CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/constants/admin/calendar/layout";
-import {
-  appointmentsOnDate,
-  groupAppointmentsByDate,
-} from "@/utils/admin/calendarAppointments";
-import {
-  appointmentBlockLayout,
-  calendarGridHeightPx,
-  calendarTimelineOuterHeightPx,
-} from "@/utils/admin/calendarTime";
-import { layoutOverlaps } from "@/utils/admin/calendarOverlap";
-import { toDateValue } from "@/utils/admin/date";
+import { CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/features/admin/constants/calendar";
+import { appointmentsOnDate, groupAppointmentsByDate } from "@/features/admin/utils/calendar";
+import { appointmentBlockLayout, calendarGridHeightPx, calendarTimelineOuterHeightPx } from "@/features/admin/utils/calendarTimeline";
+import { layoutOverlaps } from "@/features/admin/utils/calendarOverlap";
+import { toDateValue } from "@/features/admin/utils/dates";
 
 type CalendarDayViewProps = {
   date: Date;

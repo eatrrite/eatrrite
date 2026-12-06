@@ -1,7 +1,7 @@
 "use client";
 
-import { CALENDAR_HOUR_HEIGHT_PX } from "@/constants/admin/calendar/layout";
-import { calendarHourMarks } from "@/utils/admin/calendarTime";
+import { CALENDAR_HOUR_HEIGHT_PX } from "@/features/admin/constants/calendar";
+import { calendarHourMarks } from "@/features/admin/utils/calendarTimeline";
 
 /** Horizontal dashed hour rules for week/day grids. */
 export function CalendarHourLines() {

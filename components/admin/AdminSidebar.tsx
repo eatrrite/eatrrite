@@ -8,7 +8,7 @@ import { AdminSidebarArt } from "@/components/admin/AdminSidebarArt";
 import { AdminSidebarFooter } from "@/components/admin/AdminSidebarFooter";
 import { AdminSidebarNav } from "@/components/admin/AdminSidebarNav";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { SHELL_SIDEBAR_MOTION } from "@/constants/admin/adminShell";
+import { SHELL_SIDEBAR_MOTION } from "@/features/admin/constants/styles";
 import { cn } from "cn";
 
 type AdminSidebarProps = {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { DataTableAlign, DataTableColumn } from "@/types/admin/dataTable";
+import type { DataTableAlign, DataTableColumn } from "@/features/admin/types/dataTable";
 import { cn } from "cn";
 
 export const ALIGN_CLASS: Record<DataTableAlign, string> = {

@@ -4,10 +4,9 @@ import { Coffee, Plus } from "lucide-react";
 import { ScheduleTimeSlotRow } from "@/components/admin/schedule/ScheduleTimeSlotRow";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { WEEKDAY_LABELS } from "@/constants/admin/schedule/weekdays";
-import type { DaySchedule, ScheduleTimeSlot } from "@/types/admin/schedule";
-import { slotProblems } from "@/utils/admin/scheduleChecks";
-import { openHours } from "@/utils/admin/scheduleHours";
+import { WEEKDAY_LABELS } from "@/features/admin/constants/schedule";
+import type { DaySchedule, ScheduleTimeSlot } from "@/types/schedule";
+import { slotProblems, openHours } from "@/features/admin/utils/schedule";
 import { cn } from "cn";
 
 type ScheduleDayCardProps = {
