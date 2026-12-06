@@ -2,5 +2,33 @@
     "pill": "Pricing",
     "title": "Choose the Program Length That Fits Your Goal",
     "lead": "Every Eat Rrite program is available in three lengths. Mukta will recommend the right one on your consultation call.",
-    "note": "Every package begins with a consultation call, where Mukta reviews your history, symptoms and reports before recommending a length."
+    "note": "Every package begins with a consultation call, where Mukta reviews your history, symptoms and reports before recommending a length.",
+    "approach": {
+        "pill": "Why these lengths",
+        "title": "Why our programs run for 30, 90 or 180 days",
+        "lead": "We don't believe health can be fixed for good in 7 or 15 days. Lasting change in weight, blood sugar, digestion or hormones comes from small, steady changes repeated until they become your normal, with monitoring and adjustments along the way. Each program length gives you time to understand your body, build habits, track how you respond and make them your own.",
+        "items": [
+            {
+                "length": "30 days",
+                "title": "Build the foundation",
+                "text": "Time to understand your body, see how your plan works with the food you already eat, and build your first habits. A good fit for a recent concern or a focused reset."
+            },
+            {
+                "length": "90 days",
+                "title": "Build consistency",
+                "text": "Habits need repetition to stick, and your body needs weeks, not days, to respond to steady change. It takes about 12 weeks for nutrition, movement and mindset to come together, so three months leaves room to track progress, adjust your plan and settle into a routine you can keep."
+            },
+            {
+                "length": "180 days",
+                "title": "Make it last",
+                "text": "For long-standing or more complex concerns that built up over years. Six months gives room for gradual change, regular monitoring and real life, such as festivals, travel and busy seasons, until managing on your own feels natural."
+            }
+        ],
+        "note": "The right length depends on your reports, history and goals, and Mukta recommends one on your consultation call. Whichever you choose, the aim is the same: not a temporary result, but habits you can keep on your own for years."
+    },
+    "support": {
+        "pill": "24×7 support",
+        "title": "Support every day, not once a week",
+        "text": "Your Friday check-in is a scheduled review of your progress with Mukta. It is not the only time you can talk to us. Throughout your program you can message us on WhatsApp any day of the week, at any hour, whenever you have a question, need guidance or something comes up: a meal out, a festival, travel, a craving or a new report. That is what we mean by 24×7 support: there is no day or time you have to wait for."
+    }
 }

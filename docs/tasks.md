@@ -10,6 +10,7 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [x] **SEO:** the brief's titles and descriptions, one H1 per page, clean slugs with 301s from the old `.php` addresses, www as the one address, sitemap, robots, canonicals, `en-IN`, share card, favicons; Organization, Person, Service, BreadcrumbList and home FAQPage data; Search Console verified and sitemap submitted on 19 Nov 2026 (`seo.md`)
 - [x] **Brief fixes:** tap-to-call and mail, hours line, sticky WhatsApp and Book bar, WhatsApp message per page, footer year and disclaimer, and the home, About (Credentials & Media), program, pricing, booking (consent tick, line under the pay button), contact and blog fixes
 - [x] **Speed:** home scores 100 on Lighthouse for performance, accessibility, best practices and SEO; performance was 44 (CSS reveals, GSAP and toasts loaded late, only the first hero image at load)
+- [x] **Support and program lengths (6 Dec 2026):** 24×7 support on WhatsApp, with the Friday check-in as a scheduled review rather than the only day to talk, and why programs run 30, 90 or 180 days (habits that last, not quick fixes). Pricing has two new sections ("Why our programs run for 30, 90 or 180 days", "Support every day, not once a week"); the home FAQ has three new questions (in its FAQPage data); the home process step, the program pages' package heading and the hero chip ("24×7 Support") say it too. Copy is in Cosmic and the JSON fallback
 - [x] **Google Business Profile:** run from the marketing account; the site shows the same 4.7★
 ## Checks and approvals
 - [ ] Full test booking in the browser: Razorpay test card, booking in the admin, questionnaire, a real Meet link and calendar event, the three emails; then a failed payment, a cancelled checkout and a Meet failure
@@ -17,6 +18,7 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [ ] Password reset email end to end on the deployed site (Neon Auth email provider and trusted domain)
 - [ ] Dev database: move sample rows dated in the future back to now (`database.md`, step 5); confirmation page wording about emails once they are tested; decide whether `/appointment-thank-you` is needed (the PHP page only redirects)
 - [ ] Approvals: Farhan approves the front end, booking flow and admin; Mukta approves the redesign (the brief asked for none) and the colours on staging
+- [ ] Mukta approves the 24×7 support and program-length copy (Pricing, home FAQ, program pages). Her request said 30, 60 and 90 days; the site keeps the lengths it sells (30, 90, 180) until she says otherwise
 - [ ] Optional: real cut-out food images instead of the floating icons
 - [ ] Cosmic: deploy the all-pages change and check one edit per page type live; replace the write key and webhook secret (pasted in a chat) in `.env.local` and Vercel; decide whether SEO titles move into Cosmic
 ## Brief Phase 1: pages, SEO and redirects

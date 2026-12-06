@@ -1,12 +1,12 @@
-import { CalendarCheck2, FileText, UtensilsCrossed, Video } from "lucide-react";
+import { FileText, MessagesSquare, UtensilsCrossed, Video } from "lucide-react";
 
 // What sets Eat Rrite apart, drawn from the site copy: plans built on reports,
-// everyday meals, online consultations and the Friday check-ins.
+// everyday meals, online consultations and 24×7 support (not only on the Friday check-ins).
 const FEATURES = [
   { label: "Report-based Plans", icon: FileText },
   { label: "Your Everyday Meals", icon: UtensilsCrossed },
   { label: "Online Consultations", icon: Video },
-  { label: "Friday Check-ins", icon: CalendarCheck2 },
+  { label: "24×7 Support", icon: MessagesSquare },
 ] as const;
 
 // Phones: a 2×2 grid, so both rows line up (a wrapped divided row puts dividers and padding on the

@@ -47,7 +47,7 @@ export default async function ProgramPage({ params }: Props) {
       <ProgramAbout program={program} pill={copy.aboutPill} />
       <ProgramBenefits program={program} benefitsTitle={copy.benefitsTitle} idealTitle={copy.idealTitle} />
       <PageSection tone="white" food={pageFood(7)}>
-        <SectionIntro eyebrow={copy.packagesPill} title={copy.packagesTitle} center eyebrowHeading />
+        <SectionIntro eyebrow={copy.packagesPill} title={copy.packagesTitle} lead={copy.packagesLead} center eyebrowHeading />
         <PackageCards />
       </PageSection>
       <ClosingBlock pathname={programPath(program.slug)} />

@@ -150,7 +150,7 @@
                 "num": "04",
                 "icon": "fa-handshake",
                 "title": "Ongoing Support",
-                "text": "Monitoring, adjustments and coaching to help you maintain the results you earn."
+                "text": "Friday check-ins to monitor and adjust your plan, and 24×7 support on WhatsApp for everything in between."
             }
         ]
     },
@@ -181,8 +181,20 @@
                 "a": "Every live program is available as a 30-Day Foundation, 90-Day Journey or 180-Day Commitment. Mukta will recommend the right length for you on your consultation call."
             },
             {
+                "q": "Why are programs 30, 90 or 180 days, and not 7 or 15?",
+                "a": "Because lasting health doesn't come from a quick fix. Better weight, blood sugar, digestion and energy come from small changes repeated until they become habits, and that takes weeks to months, with monitoring and adjustments along the way. Each length gives you that time, so the habits stay with you after the program ends. Our Pricing page explains what each length is for."
+            },
+            {
                 "q": "How soon can I expect results?",
                 "a": "Every body is different, so we never promise a fixed timeline — some clients notice weight loss first, others notice inch loss or general health improvements before the scale moves. As a general pattern, it takes about 12 weeks for nutrition, movement and mindset to fully align, though most people start feeling better within the first 4 weeks."
+            },
+            {
+                "q": "Can I talk to Eat Rrite outside the Friday check-in?",
+                "a": "Yes. Your Friday check-in is a scheduled review of your progress, not the only day we talk. During your program you can message us on WhatsApp any day of the week whenever you have a question or need guidance."
+            },
+            {
+                "q": "What does 24×7 support mean?",
+                "a": "It means there is no fixed day or time you have to wait for. Whenever something comes up during your program, such as a meal out, a festival, travel, a craving or a new report, you can message us on WhatsApp at any hour and we will guide you."
             },
             {
                 "q": "Do you work with specific ages or conditions that need a doctor?",
