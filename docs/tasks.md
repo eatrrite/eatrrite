@@ -52,10 +52,15 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 ### 2.4 WhatsApp and email automation (`messages.md`, `meta_whatsapp_flow.md`)
 - [x] Sender built beside the emails: 6 templates (booking, reminder, Meet link, team booking with "View appointment", enquiry received, team enquiry); wording and buttons in `messages.md`
 - [x] Test setup in Mukta's portfolio, test number registered, test booking passed on localhost (5 Dec 2026, `meta_whatsapp_flow.md`)
-- [ ] `admin_booking_alert_v2` approved by Meta (in review since 5 Dec 2026), then one test booking: "View appointment" opens that appointment
+- [x] `admin_booking_alert_v2` approved by Meta (checked 10 Dec 2026)
+- [ ] One test booking: "View appointment" in the team WhatsApp opens that appointment
 - [ ] Local test of the contact form (`enquiry_received`, `admin_new_enquiry`) and one reminder (`questionnaire_reminder`); then commit and push
-- [ ] Choose with Mukta how her number becomes the sender: coexistence through a partner, moving it off the app, or a new SIM (`meta_whatsapp_flow.md`, Go-live)
-- [ ] Go-live (`meta_whatsapp_flow.md`): sender `CONNECTED`, templates copied and Approved, Mukta's card added, `WHATSAPP_*` in Vercel, deploy; one live booking and one enquiry
+- [x] Decided (11 Dec 2026, `meta_whatsapp_flow.md`): +91 96398 77483 moves to the Cloud API (its app account and chats deleted), replies handled in an inbox we build in the admin on Neon; no partner, wacrm or Supabase
+- [ ] Meta app Live with the privacy policy URL; `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`
+- [ ] Webhook and tables: `/api/whatsapp/webhook` (signature, store first, then process), `er_whatsapp_conversations`, `er_whatsapp_messages`, `er_whatsapp_events`; sends saved, retried and status-tracked
+- [ ] Admin inbox: conversations, thread, reply box (template only after 24 hours), email alert, failed-send alert; a Utility "reply to us" template for closed chats
+- [ ] Move the number (`meta_whatsapp_flow.md`, Go-live phase 6): chats exported, templates copied and Approved, Mukta's card, account deleted, number added and registered, `WHATSAPP_PHONE_NUMBER_ID` in Vercel; one live booking and one enquiry
+- [ ] Mukta: live Messaging account billed in INR before 31 Dec 2026 (Meta stops non-INR India accounts on 1 Jan 2027)
 - [ ] Privacy Policy line in Cosmic: "Meta, for WhatsApp messages about your consultation or enquiry" (lawyer checks)
 - [ ] WhatsApp reminders 24 hours and 1 hour before the consultation; Google review request when a program ends
 ### 2.5 Legal, privacy and consent (Mukta's lawyer checks the wording)
@@ -93,7 +98,7 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [ ] Links: Google reviews profile, YouTube testimonial videos, YouTube and Facebook profiles
 - [ ] Written testimonial consent (Anju and others); certificate images and the Global Sustainability Award; event photo captions (event, place, year)
 - [ ] OK to reprint the 2019 columns in full, and the dates of the 4 undated ones
-- [ ] WhatsApp (Meta Cloud API, direct, decided): her choice of how the sending number joins, her phone for the code, and a card for Meta (`meta_whatsapp_flow.md` §6)
+- [ ] WhatsApp (Meta Cloud API, direct, decided): her chats exported, then her WhatsApp Business account on +91 96398 77483 deleted on the day of the move, the SIM for the code, and a card for Meta (`meta_whatsapp_flow.md`, Go-live)
 ## Handover and go-live (in this order)
 - [ ] Choose the host and confirm it runs Next.js; deploy to staging and show Mukta; back up the live PHP site and database
 - [ ] Every variable from `.env.example` on the host, secrets never in the repo; Cosmic: show Mukta how to edit and publish, confirm the plan limits once the setup period ends
