@@ -51,17 +51,14 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [ ] Contact form connected (name, phone, city, optional email, program) with a consent tick: built, sends team and customer email and WhatsApp (`messages.md`); test it; "Not ready yet?" guides for name + WhatsApp, with consent: /guides/diwali, /guides/sugar-sense, /guides/midlife
 ### 2.4 WhatsApp and email automation (`messages.md`, `meta_whatsapp_flow.md`)
 - [x] Sender built beside the emails: 6 templates (booking, reminder, Meet link, team booking with "View appointment", enquiry received, team enquiry); wording and buttons in `messages.md`
-- [x] Test setup in Mukta's portfolio, test number registered, test booking passed on localhost (5 Dec 2026, `meta_whatsapp_flow.md`)
+- [x] Test setup in Mukta's portfolio, test number registered, test booking passed on localhost (5 Dec 2026); templates Active – Quality High on Test Messaging account (14 Dec 2026)
 - [x] `admin_booking_alert_v2` approved by Meta (checked 10 Dec 2026)
-- [ ] One test booking: "View appointment" in the team WhatsApp opens that appointment
-- [ ] Local test of the contact form (`enquiry_received`, `admin_new_enquiry`) and one reminder (`questionnaire_reminder`); then commit and push
-- [x] Decided (11 Dec 2026, `meta_whatsapp_flow.md`): +91 96398 77483 moves to the Cloud API (its app account and chats deleted), replies handled in an inbox we build in the admin on Neon; no partner, wacrm or Supabase
-- [ ] Meta app Live with the privacy policy URL; `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`
-- [ ] Webhook and tables: `/api/whatsapp/webhook` (signature, store first, then process), `er_whatsapp_conversations`, `er_whatsapp_messages`, `er_whatsapp_events`; sends saved, retried and status-tracked
-- [ ] Admin inbox: conversations, thread, reply box (template only after 24 hours), email alert, failed-send alert; a Utility "reply to us" template for closed chats
-- [ ] Move the number (`meta_whatsapp_flow.md`, Go-live phase 6): chats exported, templates copied and Approved, Mukta's card, account deleted, number added and registered, `WHATSAPP_PHONE_NUMBER_ID` in Vercel; one live booking and one enquiry
+- [x] Decided (14 Dec 2026): **Kapso** + coexistence — keep WhatsApp Business app on +91 96398 77483; site sends via Kapso; Kapso inbox (not Neon, not wacrm). Code: `services/whatsapp.ts` → Kapso API
+- [ ] **Owner checklist A–C** in `meta_whatsapp_flow.md` (Meta business details + payment, Kapso connect QR, templates on live WABA, env keys, prove booking/contact/reminder)
+- [ ] One test booking through Kapso: "View appointment" opens that appointment; phone app and Kapso inbox both work
+- [ ] Contact form (`enquiry_received`, `admin_new_enquiry`) and one reminder (`questionnaire_reminder`) through Kapso
 - [ ] Mukta: live Messaging account billed in INR before 31 Dec 2026 (Meta stops non-INR India accounts on 1 Jan 2027)
-- [ ] Privacy Policy line in Cosmic: "Meta, for WhatsApp messages about your consultation or enquiry" (lawyer checks)
+- [ ] Privacy Policy line in Cosmic: Meta (and Kapso) for WhatsApp about consultation or enquiry (lawyer checks)
 - [ ] WhatsApp reminders 24 hours and 1 hour before the consultation; Google review request when a program ends
 ### 2.5 Legal, privacy and consent (Mukta's lawyer checks the wording)
 - [ ] Lawyer checks `/privacy-policy`; Terms of Service, Cancellation & Reschedule Policy and Disclaimer pages, linked in the footer and on every form
@@ -98,13 +95,13 @@ Numbers like 1.2 and 2.4 follow Mukta's brief and the Notion page "Eat Rrite: Ph
 - [ ] Links: Google reviews profile, YouTube testimonial videos, YouTube and Facebook profiles
 - [ ] Written testimonial consent (Anju and others); certificate images and the Global Sustainability Award; event photo captions (event, place, year)
 - [ ] OK to reprint the 2019 columns in full, and the dates of the 4 undated ones
-- [ ] WhatsApp (Meta Cloud API, direct, decided): her chats exported, then her WhatsApp Business account on +91 96398 77483 deleted on the day of the move, the SIM for the code, and a card for Meta (`meta_whatsapp_flow.md`, Go-live)
+- [ ] WhatsApp (Kapso coexistence): Business contact details + payment method in portfolio “Mukta Patil”; phone nearby for Kapso QR connect; do **not** delete the Business app (`meta_whatsapp_flow.md` owner checklist)
 ## Handover and go-live (in this order)
 - [ ] Choose the host and confirm it runs Next.js; deploy to staging and show Mukta; back up the live PHP site and database
 - [ ] Every variable from `.env.example` on the host, secrets never in the repo; Cosmic: show Mukta how to edit and publish, confirm the plan limits once the setup period ends
 - [ ] Apps Script on marketing.eatrrite@gmail.com (today on Farhan's account): new project, Calendar advanced service, Script Property `SECRET`, web app (execute as me, anyone can access); new `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` on the host; a Meet link from the admin and one from a booking land in the marketing calendar; old deployment removed
 - [ ] `SMTP_*`, `MAIL_FROM` and `ADMIN_NOTIFY_EMAIL` are the client's; `GET /api/cron/questionnaire-reminders` every 15 minutes with `Authorization: Bearer <CRON_SECRET>`; questionnaire email, one reminder (left empty past the first hour), Meet email and admin email checked on a phone and desktop
-- [ ] WhatsApp: sender number `CONNECTED`, display name approved, payment method added, the 6 templates in `messages.md` Approved; `WHATSAPP_*` in Vercel (see 2.4, live publish test)
+- [ ] WhatsApp: +91 connected in Kapso (Business App path), payment method + INR, 6 templates Active on that Messaging account; `KAPSO_API_KEY`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS` in Vercel (`meta_whatsapp_flow.md`)
 - [ ] Razorpay live: `rzp_live_…` keys on the host and no test keys anywhere; webhook `https://www.eatrrite.com/api/payments/webhook` (`payment.captured`, `order.paid`) with `RAZORPAY_WEBHOOK_SECRET`; test mode off
 - [ ] With Mukta's agreement, one real ₹800 booking: payment, slot, questionnaire email and WhatsApp, questionnaire, Meet link, Meet email and WhatsApp, admin email and WhatsApp, booking in the admin and calendar; refund if she wants
 - [ ] Switch the domain; old `.php` addresses redirect and HTTPS works everywhere; keep the PHP site for rollback until stable

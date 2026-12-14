@@ -4,6 +4,8 @@ import { WHATSAPP_GRAPH_VERSION, WHATSAPP_LANGUAGE } from "@/constants/messages"
 import { whatsAppNumber } from "@/utils/phone";
 
 const TIMEOUT_MS = 10_000;
+// Kapso's Meta-compatible WhatsApp API (docs.kapso.ai). Same template body as Meta Graph.
+const KAPSO_WHATSAPP_BASE = "https://api.kapso.ai/meta/whatsapp";
 // Meta rejects an empty variable, so an empty value is sent as this.
 const EMPTY_PARAM = "-";
 
@@ -37,13 +39,13 @@ function templateComponents(message: WhatsAppMessage) {
   return [body, ...buttons];
 }
 
-// One POST to Meta. Null when the network fails or Meta does not answer in 10 seconds.
-async function postToMeta(to: string, message: WhatsAppMessage): Promise<Response | null> {
-  const url = `https://graph.facebook.com/${WHATSAPP_GRAPH_VERSION}/${env.whatsappPhoneNumberId()}/messages`;
+// One POST through Kapso. Null when the network fails or Kapso does not answer in 10 seconds.
+async function postToKapso(to: string, message: WhatsAppMessage): Promise<Response | null> {
+  const url = `${KAPSO_WHATSAPP_BASE}/${WHATSAPP_GRAPH_VERSION}/${env.whatsappPhoneNumberId()}/messages`;
   try {
     return await fetch(url, {
       method: "POST",
-      headers: { Authorization: `Bearer ${env.whatsappToken()}`, "Content-Type": "application/json" },
+      headers: { "X-API-Key": env.kapsoApiKey(), "Content-Type": "application/json" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
       body: JSON.stringify({
         messaging_product: "whatsapp",
@@ -58,18 +60,18 @@ async function postToMeta(to: string, message: WhatsAppMessage): Promise<Respons
   }
 }
 
-// Logs Meta's error code and text (never the phone number). Codes: docs/messages.md.
-async function logMetaError(template: string, response: Response): Promise<void> {
+// Logs Kapso/Meta's error code and text (never the phone number). Codes: docs/messages.md.
+async function logSendError(template: string, response: Response): Promise<void> {
   const body = (await response.json().catch(() => null)) as MetaError | null;
   const code = body?.error?.code ?? "none";
   const text = body?.error?.message ?? "no message";
   console.error(`WhatsApp failed: ${template} (HTTP ${response.status}, Meta code ${code}): ${text}`);
 }
 
-// Sends one template message. The only function that calls Meta. Returns true when Meta
+// Sends one template message. The only function that calls Kapso. Returns true when Kapso/Meta
 // accepted the message (not that it was delivered), false otherwise, and never throws.
 export async function sendWhatsAppMessage(phone: string, message: WhatsAppMessage): Promise<boolean> {
-  if (!env.whatsappToken() || !env.whatsappPhoneNumberId()) {
+  if (!env.kapsoApiKey() || !env.whatsappPhoneNumberId()) {
     console.warn(`WhatsApp skipped (not set up): ${message.template}`);
     return false;
   }
@@ -78,10 +80,10 @@ export async function sendWhatsAppMessage(phone: string, message: WhatsAppMessag
     console.warn(`WhatsApp skipped (no usable number): ${message.template}`);
     return false;
   }
-  const response = await postToMeta(to, message);
+  const response = await postToKapso(to, message);
   if (!response) return false;
   if (!response.ok) {
-    await logMetaError(message.template, response);
+    await logSendError(message.template, response);
     return false;
   }
   return true;

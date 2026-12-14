@@ -1,6 +1,6 @@
 # Messages: Emails and WhatsApp
 
-The source of truth for every message the site sends: when, to whom, the exact WhatsApp template wording to create in Meta, and the code that sends it. Change a template here first, then in Meta and in the code. Meta setup, IDs, current status and costs: `meta_whatsapp_flow.md`.
+The source of truth for every message the site sends: when, to whom, the exact WhatsApp template wording to create in Meta, and the code that sends it. Change a template here first, then in Meta and in the code. Kapso + Meta setup, coexistence, IDs and owner checklist: `meta_whatsapp_flow.md`.
 
 ## Rules
 
@@ -9,7 +9,7 @@ The source of truth for every message the site sends: when, to whom, the exact W
 - WhatsApp templates are **Utility**, language **English** (code `en`). Plain wording only: anything that reads like an offer can be moved to Marketing by Meta (about 7 times the price).
 - A URL button can hold one variable, only at the end of the address.
 - Buttons may not link to WhatsApp itself (`wa.me`, `api.whatsapp.com`): Meta rejects the template.
-- Today the site only sends; nothing is stored and replies are not read. Decided 11 Dec 2026 (`meta_whatsapp_flow.md`): a webhook and an inbox in the admin, on Neon, so customer replies (the "Reply to this message" footers) reach Mukta, and every message sent is saved in its conversation.
+- The site only sends templates (through Kapso). Mukta reads and replies in the WhatsApp Business app and/or Kapso’s inbox (coexistence, decided 14 Dec 2026, `meta_whatsapp_flow.md`). We do not store WhatsApp threads in Neon.
 
 ## Overview
 
@@ -38,7 +38,7 @@ So: **6 WhatsApp templates**, **6 emails** and **12 send functions** (one per me
 
 ## WhatsApp templates to create in Meta
 
-Templates belong to a **Messaging account** (Meta's WhatsApp Business account that holds templates), so each one is created once per account: on the test Messaging account now (done by API, `meta_whatsapp_flow.md`), again on Mukta's at go-live. The six names below are final on every account; never reuse the retired `meet_link_ready`, `admin_new_booking` or `admin_booking_alert` (replaced by `_v2` to link one appointment). Copy every value exactly; the name, language, number of variables and button order must match the code.
+Templates belong to a **Messaging account** (Meta's WhatsApp Business account that holds templates). They are Active on the Test Messaging account; copy or recreate them on the Messaging account tied to +91 96398 77483 after Kapso connect (`meta_whatsapp_flow.md` checklist B6). The six names below are final on every account; never reuse the retired `meet_link_ready`, `admin_new_booking` or `admin_booking_alert` (replaced by `_v2` to link one appointment). Copy every value exactly; the name, language, number of variables and button order must match the code.
 
 ### How to create one
 
@@ -205,9 +205,9 @@ Team emails go to every `ADMIN_NOTIFY_EMAIL` address with Reply-To set to the cu
 | File | Holds |
 | --- | --- |
 | `services/mailer.ts` | `sendMail`: the only function that talks to SMTP |
-| `services/whatsapp.ts` | `sendWhatsAppMessage`, `sendWhatsAppToTeam` (each value cleaned for Meta first): the only code that calls Meta |
+| `services/whatsapp.ts` | `sendWhatsAppMessage`, `sendWhatsAppToTeam` (each value cleaned for Meta first): the only code that calls Kapso |
 | `utils/phone.ts`, `utils/name.ts` | `whatsAppNumber`, `indianMobile`, `firstName` |
-| `constants/messages.ts` | `MESSAGES`: every message, when it is sent, to whom, its email function and WhatsApp template name; `REMINDER_HOURS`, `WHATSAPP_REMINDER_HOURS`, the template language and Graph API version |
+| `constants/messages.ts` | `MESSAGES`: every message, when it is sent, to whom, its email function and WhatsApp template name; `REMINDER_HOURS`, `WHATSAPP_REMINDER_HOURS`, the template language and Kapso Graph version |
 | `constants/routes.ts` | `adminAppointmentPath` (`/admin/appointments?id=…`) |
 | `emails/` | Shared email look: `layout.ts`, `parts.ts`, `theme.ts`, `logo.ts` |
 | `features/appointment/messages/bookingEmails.ts` | Booking emails 1–4: each function loads the appointment, writes the email and sends it |
@@ -237,4 +237,4 @@ To add a message: write the template here, create it in Meta, add an entry to `M
 | Meet button in testing | Templates hold `www.eatrrite.com`, so test buttons open the live site; the questionnaire link only works there if that deployment uses the same database |
 | Meta slow or down | Gives up after 10 seconds, logs, returns false |
 
-Meta error codes in the logs: `190` token expired; `131030` recipient not in the test number's allowed list; `133010` sender number not registered (`meta_whatsapp_flow.md` §2); `132001` template not approved, or name or language differs; `132000` wrong number of variables; `131026` number not on WhatsApp; `131047` more than 24 hours since the customer's last reply (only for non-template messages: inbox replies, once built).
+Meta error codes in the logs: `190` bad or expired credentials; `131030` recipient not allowed (test number); `133010` sender not registered; `132001` template not approved, or name or language differs; `132000` wrong number of variables; `131026` number not on WhatsApp; `131047` more than 24 hours since the customer's last reply (only for free-text replies in Kapso/phone).

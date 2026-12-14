@@ -27,9 +27,11 @@ export const env = {
   mailFromName: () => optional("MAIL_FROM_NAME") || "Eat Rrite",
   adminNotifyEmail: () => optional("ADMIN_NOTIFY_EMAIL"),
   cronSecret: () => optional("CRON_SECRET"),
-  // WhatsApp Cloud API (Meta, direct). When the token or number ID is missing, messages are skipped.
-  whatsappToken: () => optional("WHATSAPP_TOKEN"),
+  // WhatsApp via Kapso (docs/meta_whatsapp_flow.md). When the key or number ID is missing, messages are skipped.
+  kapsoApiKey: () => optional("KAPSO_API_KEY"),
   whatsappPhoneNumberId: () => optional("WHATSAPP_PHONE_NUMBER_ID"),
+  // Meta system-user token: only for `bun run whatsapp:templates` (copy between Messaging accounts).
+  whatsappToken: () => optional("WHATSAPP_TOKEN"),
   // Team numbers with country code, no "+" or spaces, comma-separated: "919876543210,919812345678".
   whatsappAdminNumbers: () => optional("WHATSAPP_ADMIN_NUMBERS").split(",").map((number) => number.trim()).filter(Boolean),
   // Search tools. Each is empty until the owner copies the value from the tool's own screen.

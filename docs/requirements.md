@@ -22,7 +22,7 @@ Client work for Mukta Patil on www.eatrrite.com: fixes, SEO, speed and automatio
 | Data and auth | Neon Postgres (`@neondatabase/serverless`); Neon Auth for the admin, access by `ADMIN_EMAILS` |
 | Payments | Razorpay Standard Checkout and webhook; test mode until handover |
 | Meet links | Google Apps Script web app (`apps-script/Code.gs`), Calendar advanced service |
-| Messages | Email with nodemailer over SMTP; WhatsApp through Meta's Cloud API, direct, no provider or paid tool (decided with Mukta, confirmed 10 Dec 2026). Sending is built and tested on Meta's test number; the inbox in the admin (webhook, Neon tables) is decided, not built (11 Dec 2026). Every message: `messages.md`; setup and status: `meta_whatsapp_flow.md` |
+| Messages | Email with nodemailer over SMTP; WhatsApp through **Kapso** (Meta Cloud API partner): site sends templates; Mukta replies in the WhatsApp Business app and/or Kapso inbox (coexistence, decided 14 Dec 2026). Every message: `messages.md`; setup and owner checklist: `meta_whatsapp_flow.md` |
 | Site copy and blog | Cosmic headless CMS, JSON files and the Set 1 article files as fallback; blog posts in markdown, drawn with `react-markdown` (`cosmic.md`) |
 
 ## Design
@@ -72,7 +72,7 @@ The order never changes. Rules and settings: `appointment-rules.md`.
 
 `.env.local`, never committed; `.env.example` lists the names; the host has the same names. Database setup: `database.md`.
 
-**Vercel:** set these in Project Settings → Environment Variables (Production), then redeploy. Only the three `WHATSAPP_*` keys are optional: without them the site works and WhatsApp messages are skipped with a log line (`messages.md`). The other names in the table are needed for booking, payment, email and admin.
+**Vercel:** set these in Project Settings → Environment Variables (Production), then redeploy. WhatsApp keys are optional: without `KAPSO_API_KEY` and `WHATSAPP_PHONE_NUMBER_ID` the site works and WhatsApp is skipped with a log line (`messages.md`). The other names in the table are needed for booking, payment, email and admin.
 
 | Name | Value |
 | --- | --- |
@@ -82,7 +82,7 @@ The order never changes. Rules and settings: `appointment-rules.md`.
 | `SMTP_*`, `MAIL_FROM`, `MAIL_FROM_NAME`, `ADMIN_NOTIFY_EMAIL` | Sending account; team addresses, comma-separated |
 | `CRON_SECRET` | Protects the reminder route |
 | `COSMIC_BUCKET_SLUG`, `COSMIC_READ_KEY`, `COSMIC_WEBHOOK_SECRET` | Cosmic (also on the host); `COSMIC_WRITE_KEY` only in `.env.local` |
-| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS` | WhatsApp (optional; testing: the test number of Mukta's Meta app; live: +91 96398 77483, moved from the WhatsApp Business app (`meta_whatsapp_flow.md`, Go-live); team messages go to the developer's number in both; numbers are only in `.env.local` and on the host, `meta_whatsapp_flow.md`) |
+| `KAPSO_API_KEY`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_NUMBERS` | WhatsApp via Kapso (optional until connect); live number +91 96398 77483 stays on the Business app (`meta_whatsapp_flow.md`). `WHATSAPP_TOKEN` only for `bun run whatsapp:templates` |
 | `SITE_URL` | `https://www.eatrrite.com` in Vercel Production, for email and sign-in links |
 
 ## Admin account
@@ -100,5 +100,5 @@ The order never changes. Rules and settings: `appointment-rules.md`.
 | Admin | Reference admin layout in Eat Rrite colours, Leads in place of patients; its theme applies only inside `.admin-shell` |
 | Buttons | shadcn `Button` with the Deccan variants everywhere; `LinkButton` for button-styled links on public pages |
 | Small details | Hover sits on a wrapper that does not move (no flicker); works down to 310px; "Reserve your slot" is an H2, as the brief asks |
-| WhatsApp | Cloud API direct; +91 96398 77483 (Eat Rrite only) leaves the WhatsApp Business app, losing its chat history; replies handled in our own admin inbox, not wacrm or a partner (11 Dec 2026, `meta_whatsapp_flow.md`) |
+| WhatsApp | Kapso + coexistence: +91 96398 77483 stays on the WhatsApp Business app; site sends through Kapso; inbox is Kapso’s (not Neon, not wacrm) (14 Dec 2026, `meta_whatsapp_flow.md`) |
 | Muted text | `#819291` is about 3.3:1 on white (the brief asks 4.5:1, 2.10); one line in `globals.css` if Mukta agrees |

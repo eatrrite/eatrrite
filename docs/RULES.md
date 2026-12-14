@@ -30,7 +30,7 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `constants/<page>/` | Copy for one page, such as `constants/about/`. Imported into Cosmic once; now the shape and the fallback |
 | `constants/` | Brand manifest, motion values, and the address maps: `routes.ts` (every page: `ROUTES`, `ADMIN_ROUTES`, `adminAppointmentPath(id)`), `api.ts` (every API route: `API_URL.slots.url`, `API_URL.slots.method`), `admin/nav.ts` (the admin sidebar) |
 | `hooks/` | Shared React hooks (toasts, media query). Feature hooks live in their feature |
-| `services/` | Shared services: the database client, `mailer.ts` (SMTP) and `whatsapp.ts` (Meta). Feature services live in their feature |
+| `services/` | Shared services: the database client, `mailer.ts` (SMTP) and `whatsapp.ts` (Kapso). Feature services live in their feature |
 | `utils/` | Small pure helpers used everywhere, such as API responses. Feature helpers live in their feature |
 | `config/` | Server environment variables |
 | `types/` | Shared types, including the records the booking and admin features both use: `appointment.ts`, `lead.ts`, `schedule.ts` |

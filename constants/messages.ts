@@ -50,5 +50,5 @@ export const WHATSAPP_REMINDER_HOURS = [3, 24];
 /** Every template is created in English, which Meta stores as "en". */
 export const WHATSAPP_LANGUAGE = "en";
 
-/** The Graph API version shown on the app's WhatsApp → API Setup page. */
-export const WHATSAPP_GRAPH_VERSION = "v25.0";
+/** Kapso Meta-proxy Graph version (docs.kapso.ai send examples). Also used by `whatsapp:templates` on Meta. */
+export const WHATSAPP_GRAPH_VERSION = "v24.0";
