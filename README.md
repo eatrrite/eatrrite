@@ -17,7 +17,7 @@ Next.js site and admin for www.eatrrite.com. Start with `docs/tasks.md` (what is
 
 ## Checks
 
-`bun run lint`, `bun run check:rules`, `bun run check:booking`, `bun run check:cms`, `bun run build`
+`bun run lint`, `bun run check:rules`, `bun run check:booking`, `bun run check:cms`, `bun run check:enquiry`, `bun run build`
 
 ## Docs
 

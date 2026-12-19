@@ -29,7 +29,7 @@ The source of truth for every message the site sends: when, to whom, the exact t
 
 ## The contact flow
 
-1. The visitor sends `/contact` (name, mobile, city, optional email, program, message, consent tick). `submitEnquiryAction` checks it on the server.
+1. The visitor sends `/contact` (name, mobile, city, optional email, program, message, consent tick). `submitEnquiryAction` checks it on the server. A sales pitch stops here (one sales phrase, or 2 different sales words such as SEO and ads; 4 if it also mentions health): nothing is sent to anyone, and the visitor is told to WhatsApp or call if we got it wrong.
 2. Message 5 to the team, email and WhatsApp together. If **both** fail, the visitor sees "We could not send your enquiry just now. Please WhatsApp or call us on" followed by `BRAND.phone`, and nothing else is sent.
 3. If at least one reached the team: message 6 to the visitor, and a success toast. Enquiries are not stored in the database; the team messages are the record.
 
@@ -202,6 +202,7 @@ To add a message: write it here, create the template in Meta, add it to `MESSAGE
 | Reminder: one channel fails | The hour is recorded (the other sent it). Both fail: retried next run |
 | Reminder email permanently failing | Reminders stay on the first unsent hour, so the WhatsApp reminders (3 and 24 h) wait too; fix SMTP |
 | Contact form filled by a bot (hidden `website` field) | Told it worked, nothing sent, log line |
+| Contact form message is a sales pitch (`isPromotionalMessage`) | Nothing sent; error toast with the phone number, log line without the message. If a new pitch gets through, add it to `scripts/check-enquiry-spam.ts`, add a phrase or word, and run `bun run check:enquiry` |
 | Contact form: team email and WhatsApp both fail | Error toast with the phone number; no acknowledgement to the visitor |
 | Admin opens "View appointment" signed out | Sign-in page, then that appointment's details (`?next=`) |
 | Meet button in testing | Templates hold `www.eatrrite.com`, so test buttons open the live site; the questionnaire link only works there if that deployment uses the same database |

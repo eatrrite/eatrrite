@@ -9,6 +9,7 @@
     "lint": "eslint",
     "check:rules": "bun scripts/check-appointment-rules.ts",
     "check:booking": "bun scripts/check-booking-flow.ts",
+    "check:enquiry": "bun scripts/check-enquiry-spam.ts",
     "check:cms": "bun scripts/check-cms-content.ts",
     "db:migrate": "bun --env-file=.env.local scripts/migrate.ts",
     "whatsapp:templates": "bun --env-file=.env.local scripts/whatsapp-copy-templates.ts",

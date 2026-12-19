@@ -50,6 +50,7 @@ Setup details, IDs and numbers: `meta_whatsapp_flow.md`. Wording: `messages.md`.
 - [x] Site copy and blog posts in Cosmic, with a copy in the code as fallback
 - [x] 10 blog articles (Set 1), with written consent for the client stories
 - [x] SEO basics, structured data, sitemap, Search Console (19 Nov 2026), Google Business Profile, GA4 tag
+- [x] Contact form blocks sales pitches (19 Dec 2026)
 - [x] 24×7 support and program-length copy (6 Dec 2026)
 
 ## 3. Before handover, in this order
