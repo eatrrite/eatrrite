@@ -1,6 +1,6 @@
 # Messages: Emails and WhatsApp
 
-The source of truth for every message the site sends: when, to whom, the exact WhatsApp template wording to create in Meta, and the code that sends it. Change a template here first, then in Meta and in the code. Kapso + Meta setup, coexistence, IDs and owner checklist: `meta_whatsapp_flow.md`.
+The source of truth for every message the site sends: when, to whom, the exact template wording, and the code. Change a template here first, then in Meta, then in the code. Setup and numbers: `meta_whatsapp_flow.md`.
 
 ## Rules
 
@@ -9,7 +9,6 @@ The source of truth for every message the site sends: when, to whom, the exact W
 - WhatsApp templates are **Utility**, language **English** (code `en`). Plain wording only: anything that reads like an offer can be moved to Marketing by Meta (about 7 times the price).
 - A URL button can hold one variable, only at the end of the address.
 - Buttons may not link to WhatsApp itself (`wa.me`, `api.whatsapp.com`): Meta rejects the template.
-- The site only sends templates (through Kapso). Mukta reads and replies in the WhatsApp Business app and/or Kapso’s inbox (coexistence, decided 14 Dec 2026, `meta_whatsapp_flow.md`). We do not store WhatsApp threads in Neon.
 
 ## Overview
 
@@ -21,8 +20,6 @@ The source of truth for every message the site sends: when, to whom, the exact W
 | 4 | Questionnaire submitted (first time only) | Team | `sendAdminBookingEmail` | `admin_booking_alert_v2` (`sendAdminBookingWhatsApp`) |
 | 5 | Contact form sent | Team | `sendAdminEnquiryEmail` | `admin_new_enquiry` (`sendAdminEnquiryWhatsApp`) |
 | 6 | Contact form reached the team | Customer | `sendEnquiryReceivedEmail`, only if they gave an email | `enquiry_received` (`sendEnquiryReceivedWhatsApp`) |
-
-So: **6 WhatsApp templates**, **6 emails** and **12 send functions** (one per message and channel; each email function writes its own wording).
 
 ## The booking flow
 
@@ -36,31 +33,11 @@ So: **6 WhatsApp templates**, **6 emails** and **12 send functions** (one per me
 2. Message 5 to the team, email and WhatsApp together. If **both** fail, the visitor sees "We could not send your enquiry just now. Please WhatsApp or call us on" followed by `BRAND.phone`, and nothing else is sent.
 3. If at least one reached the team: message 6 to the visitor, and a success toast. Enquiries are not stored in the database; the team messages are the record.
 
-## WhatsApp templates to create in Meta
+## WhatsApp templates
 
-Templates belong to a **Messaging account** (Meta's WhatsApp Business account that holds templates). They are Active on the Test Messaging account; copy or recreate them on the Messaging account tied to +91 96398 77483 after Kapso connect (`meta_whatsapp_flow.md` checklist B6). The six names below are final on every account; never reuse the retired `meet_link_ready`, `admin_new_booking` or `admin_booking_alert` (replaced by `_v2` to link one appointment). Copy every value exactly; the name, language, number of variables and button order must match the code.
+Approved on the test Messaging account; copy them to the live one with `bun run whatsapp:templates` (`meta_whatsapp_flow.md`). The name, language (`en`), number of variables and button order must match the code. Never reuse the retired names `meet_link_ready`, `admin_new_booking` and `admin_booking_alert`.
 
-### How to create one
-
-**By API (the way used):** `POST /v25.0/{Messaging account ID}/message_templates` with the name, `"language": "en"`, `"category": "UTILITY"` and the BODY (with `example.body_text`), FOOTER and BUTTONS below; a dynamic URL button holds `{{1}}` once at the end and an `example` URL. Request shape: `meta_whatsapp_flow.md` §3.
-
-**In WhatsApp Manager (same result, by hand):**
-
-1. business.facebook.com → **WhatsApp Manager** → **Message templates** → **Manage templates** → check the right WhatsApp account is selected at the top → **Create template**.
-2. **Set up template** (step one): choose **Utility**, then **Default** → **Next**.
-3. **Template name and language:** the name from the template below (lowercase, underscores); language **English** (not English (US) or English (UK): the code sends `en`).
-4. **Content:**
-   - **Type of variable:** Number (variables are `{{1}}`, `{{2}}`…).
-   - **Media sample:** None.
-   - **Header:** leave empty.
-   - **Body:** paste the body below, keeping the blank lines. Type variables as `{{1}}`, or use "+ Add variable".
-   - **Variable samples:** fill in each sample below. Samples are only for Meta's review, never sent.
-   - **Footer:** paste the footer below, or leave empty when it says none.
-5. **Buttons:** for each button below, in the order given: **Add button** → **Visit website**. Fill in **Button text**, choose **URL type** (Static or Dynamic) and paste the **Website URL**. For a Dynamic URL, type the address **without** `{{1}}` (for example `https://meet.google.com/`): Meta adds `{{1}}` at the end itself. Typing `{{1}}` as well gives a broken link (`https://meet.google.com/%7B%7B1%7D%7D{{1}}`). Meta then shows **Add sample URL**: paste the full sample URL below. After submitting, open the template and check the URL ends in exactly one `{{1}}`.
-6. **Message validity period:** leave off.
-7. **Submit for review.** Status goes from In review to **Active**, usually within minutes (at most 24 hours).
-
-If Meta suggests changing the category to Marketing, keep Utility. If a template is rejected, change only that template, here first, then in Meta and in the code.
+**To create one by hand:** WhatsApp Manager → Message templates → Create template → Utility, Default, language **English** (not US or UK). No header or media. For a Dynamic URL, type the address without `{{1}}`, because Meta adds it; then check the saved URL ends in exactly one `{{1}}`. If Meta suggests Marketing, keep Utility.
 
 ### 1. `booking_confirmed` (customer, after payment)
 
@@ -204,20 +181,13 @@ Team emails go to every `ADMIN_NOTIFY_EMAIL` address with Reply-To set to the cu
 
 | File | Holds |
 | --- | --- |
-| `services/mailer.ts` | `sendMail`: the only function that talks to SMTP |
-| `services/whatsapp.ts` | `sendWhatsAppMessage`, `sendWhatsAppToTeam` (each value cleaned for Meta first): the only code that calls Kapso |
-| `utils/phone.ts`, `utils/name.ts` | `whatsAppNumber`, `indianMobile`, `firstName` |
-| `constants/messages.ts` | `MESSAGES`: every message, when it is sent, to whom, its email function and WhatsApp template name; `REMINDER_HOURS`, `WHATSAPP_REMINDER_HOURS`, the template language and Kapso Graph version |
-| `constants/routes.ts` | `adminAppointmentPath` (`/admin/appointments?id=…`) |
-| `emails/` | Shared email look: `layout.ts`, `parts.ts`, `theme.ts`, `logo.ts` |
-| `features/appointment/messages/bookingEmails.ts` | Booking emails 1–4: each function loads the appointment, writes the email and sends it |
-| `features/appointment/messages/bookingWhatsApp.ts` | Booking WhatsApp 1–4: each function loads the appointment and sends its template |
-| `features/appointment/messages/bookingMessageData.ts` | One query for everything a booking message needs |
-| `features/appointment/messages/questionnaireReminders.ts` | The reminder job: the 48-hour stop, one reminder per run, which hours also go on WhatsApp |
-| `features/contact/messages/enquiryEmails.ts`, `features/contact/messages/enquiryWhatsApp.ts` | Contact messages 5–6, written and sent in one function each |
-| `features/contact/services/enquiryActions.ts` | The contact form's server action |
+| `constants/messages.ts` | `MESSAGES`: every message, when, to whom, its template; the reminder hours |
+| `services/mailer.ts`, `services/whatsapp.ts` | The only code that talks to SMTP and to Kapso |
+| `features/appointment/messages/` | Booking emails and WhatsApp, their data, the reminder job |
+| `features/contact/messages/` | Contact form emails and WhatsApp |
+| `emails/` | The shared email look |
 
-To add a message: write the template here, create it in Meta, add an entry to `MESSAGES` in `constants/messages.ts`, add one send function per channel in the feature's `messages/` folder (wording and sending together), and call each on its own line with `after()`.
+To add a message: write it here, create the template in Meta, add it to `MESSAGES`, write one send function per channel in the feature's `messages/` folder, and call each on its own `after()` line.
 
 ## Edge cases
 
