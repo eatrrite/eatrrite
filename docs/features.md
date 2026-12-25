@@ -30,9 +30,8 @@ The order never changes: slot, payment, questionnaire, Meet link.
 | Paid after the slot was freed | Booked if still free (details stay 7 days), else as below |
 | Paid, but someone else has the slot | No appointment; the customer sees the payment id, the team gets an "Action needed" email |
 | Order this site did not create | Ignored, with a log line |
-| Same mobile number and name as a lead | Booked on that lead; its email becomes the one just typed, and all messages go there |
-| Half name once, full name later ("Farhan", "Farhan Ahmed"), or a title added ("Syed Farhan") | Same lead, and it keeps the fuller name. If a half name fits two leads on that number, a new lead is made |
-| Same mobile number, different name (a family) | A new lead; the other one is not touched |
+| Same mobile number as a lead, and the names share any word ("Farhan Ahmed", "Syed Farhan") | Booked on that lead; it takes the name and email just typed, and all messages go there. Family members with one surname match too |
+| Same mobile number, no word in common | A new lead; the other one is not touched |
 | Questionnaire names someone else | The lead changes only when this is its only appointment |
 | Page and webhook both confirm | One appointment, one set of messages |
 | Questionnaire sent twice, even together | First answers stay, messages go out once |

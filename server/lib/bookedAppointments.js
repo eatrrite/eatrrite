@@ -1,4 +1,4 @@
-import { fullerName, isSamePerson } from "../utils/personName";
+import { checkName } from "../utils/checkName";
 import { pool } from "./db";
 
 // What the questionnaire step needs to know about an appointment, or null when it is unknown or cancelled
@@ -16,8 +16,7 @@ export async function getBookedAppointment(id) {
 // The name to save on the lead, or null to leave the lead alone: it has other appointments and the
 // questionnaire names someone else, so changing it would put the wrong person on those appointments
 function nameForLead({ leadName, hasOtherAppointments }, name) {
-  if (!hasOtherAppointments) return name;
-  return isSamePerson(leadName, name) ? fullerName(leadName, name) : null;
+  return (!hasOtherAppointments || checkName(leadName, name)) ? name : null;
 }
 
 // Saves the answers and the Meet link on the appointment, and the name, age and gender on the lead, in one
