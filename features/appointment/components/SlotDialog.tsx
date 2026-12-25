@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { todayIst } from "@/features/appointment/utils/time";
+import { todayIst } from "@/utils/dateTime";
 import type { BookingSlot } from "@/features/appointment/types/booking";
 import { useAvailability } from "@/features/appointment/hooks/useAvailability";
 import { CalendarGrid } from "./CalendarGrid";
 import { TimeGrid } from "./TimeGrid";
+import { twoDigits } from "@/utils/twoDigits";
 
 const iconButton =
   "size-9 cursor-pointer rounded-xs bg-slot-icon text-xl leading-none text-primary disabled:cursor-default disabled:opacity-35";
@@ -26,7 +27,7 @@ export function SlotDialog({
   const [month, setMonth] = useState({ year: Number(today.slice(0, 4)), month: Number(today.slice(5, 7)) - 1 });
   const [date, setDate] = useState<string | null>(null);
   const [time, setTime] = useState("");
-  const atFirstMonth = `${month.year}-${String(month.month + 1).padStart(2, "0")}` === today.slice(0, 7);
+  const atFirstMonth = `${month.year}-${twoDigits(month.month + 1)}` === today.slice(0, 7);
   const label = new Date(Date.UTC(month.year, month.month, 1)).toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
   const shift = (by: number) => {
     const next = new Date(Date.UTC(month.year, month.month + by, 1));

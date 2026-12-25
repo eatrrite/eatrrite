@@ -29,7 +29,7 @@ export function StickyToolbar({ children }: { children: React.ReactNode }) {
       className={cn(
         "sticky -top-6 z-20 -mx-4 -mt-3 border-b px-4 pt-3 pb-2 transition-[background-color,border-color,box-shadow] duration-200 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8",
         stuck
-          ? "border-border/70 bg-background/85 shadow-[0_10px_24px_-20px_rgba(1,54,54,0.45)] backdrop-blur-md"
+          ? "border-border/70 bg-background/85 shadow-admin-bar backdrop-blur-md"
           : "border-transparent",
       )}
     >

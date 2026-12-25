@@ -1,18 +1,14 @@
 import { endOfDay, endOfMonth, endOfWeek, format, isValid, parseISO, startOfDay, startOfMonth, startOfWeek } from "date-fns";
 import type { DateRange } from "react-day-picker";
 import type { AppointmentDateFilter } from "@/features/admin/types/appointments";
-import { nowIst } from "@/features/appointment/utils/time";
+import { nowIst, toTime } from "@/utils/dateTime";
 
 // Dates and times as the admin screens show and filter them.
-
-function pad(value: number): string {
-  return String(value).padStart(2, "0");
-}
 
 /** "Now" in India as a local date-time string (no offset), for the dashboard, lists and calendar. */
 export function adminNow(): string {
   const { date, minutes } = nowIst();
-  return `${date}T${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}:00`;
+  return `${date}T${toTime(minutes)}:00`;
 }
 
 /** "2026-12-07" to a Date, or undefined when empty or not a date. */
@@ -34,18 +30,8 @@ export function formatDateLabel(value: string): string {
   return format(date, "MMMM do yyyy");
 }
 
-/** "14:30" to "2:30 PM". Anything that is not a time is shown as it is. */
-export function formatTimeLabel(value: string): string {
-  const [hourText, minuteText] = value.split(":");
-  const hour = Number(hourText);
-  const minute = Number(minuteText);
-  if (Number.isNaN(hour) || Number.isNaN(minute)) return value;
-  const period = hour >= 12 ? "PM" : "AM";
-  return `${hour % 12 || 12}:${pad(minute)} ${period}`;
-}
-
 /** Every half hour of the day as "HH:mm", for the time pickers. */
-export const HALF_HOUR_SLOTS: string[] = Array.from({ length: 48 }, (_, index) => `${pad(Math.floor(index / 2))}:${index % 2 ? "30" : "00"}`);
+export const HALF_HOUR_SLOTS: string[] = Array.from({ length: 48 }, (_, index) => toTime(index * 30));
 
 /**
  * True when the day falls inside the picked range (whole days, both ends included). No range

@@ -4,7 +4,7 @@ import { after } from "next/server";
 import { sendAdminBookingEmail, sendMeetLinkEmail } from "@/features/appointment/messages/bookingEmails";
 import { sendAdminBookingWhatsApp, sendMeetLinkWhatsApp } from "@/features/appointment/messages/bookingWhatsApp";
 import { submitQuestionnaire } from "@/features/appointment/services/submitQuestionnaire";
-import type { QuestionnaireInput } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireInput } from "@/types/questionnaire";
 import { attempt, type ActionResult } from "@/utils/actionResult";
 
 // The customer submits the questionnaire on the confirmation page. On the first save, the Meet

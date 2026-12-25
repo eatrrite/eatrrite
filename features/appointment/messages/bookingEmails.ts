@@ -7,9 +7,9 @@ import { escapeHtml } from "@/emails/theme";
 import { bookingMessageData } from "@/features/appointment/messages/bookingMessageData";
 import type { BookingInput } from "@/features/appointment/types/booking";
 import type { BookingMessageData } from "@/features/appointment/types/bookingMessage";
-import { displayDate, displayTime } from "@/features/appointment/utils/time";
 import { sendMail } from "@/services/mailer";
 import { firstName } from "@/utils/name";
+import { formatTime, formatDate } from "@/utils/dateTime";
 
 // The booking emails (constants/messages.ts). Each function loads the appointment, writes one
 // email and sends it. Each has a WhatsApp twin in bookingWhatsApp.ts. Returns true when the mail
@@ -114,7 +114,7 @@ export async function sendAdminBookingEmail(appointmentId: string): Promise<bool
 // Team, when a payment arrived but its slot was already taken: the customer needs a new time or
 // a refund. No WhatsApp twin, because it should almost never happen.
 export async function sendPaidNotBookedEmail(booking: BookingInput, paymentId: string): Promise<boolean> {
-  const slot = `${displayDate(booking.date)}, ${displayTime(booking.time)} IST`;
+  const slot = `${formatDate(booking.date)}, ${formatTime(booking.time)} IST`;
   const html = emailLayout({
     preheader: `${booking.name} paid, but ${slot} was already taken.`,
     eyebrow: "Action needed",

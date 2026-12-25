@@ -4,11 +4,12 @@ import { ChevronRight, FileText } from "lucide-react";
 import { PaymentActionBadge } from "@/components/admin/appointments/AppointmentPaymentRow";
 import { AppointmentStatusBadge } from "@/components/admin/appointments/AppointmentStatusBadge";
 import { paymentAvatarTone } from "@/features/admin/utils/appointments";
-import { DashboardAvatar } from "@/components/admin/dashboard/DashboardAvatar";
+import { Avatar } from "@/components/shared/Avatar";
 import type { Appointment } from "@/types/appointment";
 import { appointmentEndTime } from "@/features/admin/utils/calendarTimeline";
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
-import { formatTimeLabel } from "@/features/admin/utils/dates";
+import { formatTime } from "@/utils/dateTime";
+
 
 type CalendarDayAppointmentCardProps = {
   appointment: Appointment;
@@ -32,14 +33,14 @@ export function CalendarDayAppointmentCard({
       <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-primary/70 transition-colors group-hover:bg-primary" />
       <div className="w-14 shrink-0 text-[11px] leading-snug text-muted-foreground sm:w-[4.5rem] sm:text-xs">
         <p className="font-heading font-bold text-primary">
-          {formatTimeLabel(appointment.time)}
+          {formatTime(appointment.time)}
         </p>
-        <p>{formatTimeLabel(appointmentEndTime(appointment.time, meetingMinutes))}</p>
+        <p>{formatTime(appointmentEndTime(appointment.time, meetingMinutes))}</p>
       </div>
 
       <div className="min-w-0 flex-1">
         <div className="flex items-start gap-2">
-          <DashboardAvatar name={leadName} toneClass={paymentAvatarTone(appointment)} className="size-8 text-[10px]" />
+          <Avatar name={leadName} toneClass={paymentAvatarTone(appointment)} className="size-8 text-[10px]" />
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">

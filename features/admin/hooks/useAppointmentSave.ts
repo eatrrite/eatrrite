@@ -1,24 +1,23 @@
 "use client";
 
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
-import { useShowToast } from "@/hooks/useShowToast";
+import { showToast } from "@/utils/showToast";
 import type { Appointment, AppointmentInput } from "@/types/appointment";
 
 // Saves an appointment from the form, with a "Saving…" toast that becomes the result.
 // Used by the Appointments list and the Calendar.
 export function useAppointmentSave() {
   const saveAppointment = useAdminStore((s) => s.saveAppointment);
-  const showToast = useShowToast();
 
   // Resolves true when saved, so the form closes only then and keeps the entries otherwise.
   return async function save(input: AppointmentInput, editing: Appointment | null): Promise<boolean> {
-    const id = showToast({ title: "Saving appointment…", type: "pending" });
+    const id = showToast("pending", "Saving appointment…");
     const result = await saveAppointment(input, editing?.id);
     if (!result.ok) {
-      showToast({ title: "Appointment not saved", description: result.error, type: "error", id });
+      showToast("error", "Appointment not saved", { id, description: result.error });
       return false;
     }
-    showToast({ title: "Appointment saved", type: "success", id });
+    showToast("success", "Appointment saved", { id });
     return true;
   };
 }

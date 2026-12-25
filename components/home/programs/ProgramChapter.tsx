@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { programPath } from "@/constants/routes";
 import { LinkButton } from "@/components/shared/section/LinkButton";
+import { twoDigits } from "@/utils/twoDigits";
 
 type Program = {
   slug: string;
@@ -43,14 +44,14 @@ export function ProgramChapter({
           className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/60 to-transparent px-5 pb-5 pt-16 text-white"
         >
           <p className="m-0 font-heading text-4xl font-bold tabular-nums opacity-85">
-            {String(index + 1).padStart(2, "0")}
+            {twoDigits(index + 1)}
           </p>
         </div>
       </div>
 
       <div data-chapter-copy className="min-w-0 max-w-xl">
         <p className="m-0 type-eyebrow text-accent-deep">
-          Program {String(index + 1).padStart(2, "0")}
+          Program {twoDigits(index + 1)}
         </p>
         <h3 className="mt-3 mb-0 font-heading text-2xl leading-tight font-bold text-ink sm:text-3xl">
           {program.short}

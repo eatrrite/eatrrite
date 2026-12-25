@@ -1,17 +1,18 @@
 "use client";
 
 import { Check, CircleDashed, Copy, Link2, RefreshCw } from "lucide-react";
-import { toast } from "sonner";
 import { useMeetLink } from "@/features/admin/hooks/useMeetLink";
-import { AppointmentLeadSummary } from "@/components/admin/appointments/AppointmentLeadSummary";
+import { PersonSummary } from "@/features/appointment/components/questionnaire/PersonSummary";
 import { Button } from "@/components/ui/button";
+import { copyText } from "@/utils/copyText";
 import { APPOINTMENT_STATUS_LABELS } from "@/features/admin/constants/appointments";
 import type { AppointmentInput } from "@/types/appointment";
 import type { Lead } from "@/types/lead";
-import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireQuestion } from "@/types/questionnaire";
 import { hasAppointmentBasics } from "@/features/admin/utils/appointmentForm";
-import { formatDateLabel, formatTimeLabel } from "@/features/admin/utils/dates";
+import { formatDateLabel } from "@/features/admin/utils/dates";
 import { isAdminQuestionnaireComplete } from "@/features/appointment/utils/questionnaire";
+import { formatTime } from "@/utils/dateTime";
 
 type AppointmentMeetStepProps = {
   value: AppointmentInput;
@@ -37,25 +38,17 @@ export function AppointmentMeetStep({ value, lead, onChange, questions, appointm
   const canGenerate = basicsReady;
   const { creating, generate } = useMeetLink({ value, leadName: lead?.name, appointmentId, enabled: canGenerate, onCreated: (meetLink) => onChange({ ...value, meetLink }) });
 
-  async function copy() {
-    if (!value.meetLink) return;
-    try {
-      await navigator.clipboard.writeText(value.meetLink);
-      toast.success("Meet link copied");
-    } catch {
-      toast.error("Could not copy the link");
-    }
-  }
+  const copy = () => copyText(value.meetLink ?? "", "Meet link copied");
 
   return (
     <div className="flex flex-col gap-4">
-      <AppointmentLeadSummary lead={lead} />
+      {lead ? <PersonSummary person={lead} /> : null}
 
       <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border border-border px-3.5 py-3 text-sm">
         <dt className="text-muted-foreground">When</dt>
         <dd className="m-0 text-foreground">
           {value.date ? formatDateLabel(value.date) : "—"}
-          {value.time ? ` · ${formatTimeLabel(value.time)}` : ""}
+          {value.time ? ` · ${formatTime(value.time)}` : ""}
         </dd>
         <dt className="text-muted-foreground">Service</dt>
         <dd className="m-0 text-foreground">{value.service || "—"}</dd>

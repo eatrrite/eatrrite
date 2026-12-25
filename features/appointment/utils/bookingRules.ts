@@ -2,7 +2,7 @@ import { DEFAULT_BOOKING_SETTINGS } from "@/features/appointment/constants/appoi
 import type { BookingInput } from "@/features/appointment/types/booking";
 import type { BookingError, SlotContext, SlotSource } from "@/features/appointment/types/slots";
 import { availableTimes, isDisabledSlot, isPastSlot, offeredTimes } from "@/features/appointment/utils/slots";
-import { addDays, isValidDate, nowIst, parseClock } from "@/features/appointment/utils/time";
+import { addDays, isValidDate, nowIst, parseClock } from "@/utils/dateTime";
 import { indianMobile } from "@/utils/phone";
 import { cleanText, isEmail, type Checked } from "@/utils/validate";
 

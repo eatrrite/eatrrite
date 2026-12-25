@@ -2,7 +2,7 @@ import { DEFAULT_BOOKING_SETTINGS } from "@/features/appointment/constants/appoi
 import { EATRRITE_AVAILABLE_TIMES } from "@/features/appointment/constants/eatrrite-available-times";
 import type { Block, BookingSettings, IstNow, OccupiedSlot, SlotContext, SlotWindow, WeeklyHours } from "@/features/appointment/types/slots";
 import { windowsFor } from "@/features/appointment/utils/hours";
-import { nowIst, parseClock, toMinutes, toTime } from "@/features/appointment/utils/time";
+import { nowIst, parseClock, toMinutes, toTime } from "@/utils/dateTime";
 
 // Start times: what the working hours offer on a date, minus taken blocks, hidden slots and the past.
 

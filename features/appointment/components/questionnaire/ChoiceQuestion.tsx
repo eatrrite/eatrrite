@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ChoiceChips } from "@/components/admin/forms/ChoiceChips";
+import { ChoiceChips } from "@/components/shared/form/ChoiceChips";
 import {
   Select,
   SelectContent,
@@ -9,9 +9,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireQuestion } from "@/types/questionnaire";
 
-type AppointmentChoiceQuestionProps = {
+type ChoiceQuestionProps = {
   question: QuestionnaireQuestion;
   label: ReactNode;
   /** The answer as one text (a single choice). */
@@ -37,7 +37,7 @@ export function isChoiceQuestion(question: QuestionnaireQuestion): boolean {
 }
 
 // A question answered by picking: chips, a dropdown, or chips in named groups.
-export function AppointmentChoiceQuestion({ question, label, text, list, onSet }: AppointmentChoiceQuestionProps) {
+export function ChoiceQuestion({ question, label, text, list, onSet }: ChoiceQuestionProps) {
   const options = question.options ?? [];
 
   if (question.type === "checkbox-groups") {

@@ -8,7 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { HALF_HOUR_SLOTS, formatTimeLabel } from "@/features/admin/utils/dates";
+import { HALF_HOUR_SLOTS } from "@/features/admin/utils/dates";
+import { formatTime } from "@/utils/dateTime";
 
 type TimeSelectProps = {
   value: string;
@@ -39,13 +40,13 @@ export function TimeSelect({
       <SelectTrigger id={id} className="w-full">
         <Clock3 className="size-3.5 text-muted-foreground" />
         <SelectValue placeholder={placeholder}>
-          {value ? formatTimeLabel(value) : null}
+          {value ? formatTime(value) : null}
         </SelectValue>
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false} align="start">
         {options.map((slot) => (
           <SelectItem key={slot} value={slot}>
-            {formatTimeLabel(slot)}
+            {formatTime(slot)}
           </SelectItem>
         ))}
       </SelectContent>

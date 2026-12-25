@@ -4,7 +4,8 @@ import { Suspense, useActionState } from "react";
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/shared/form/SubmitButton";
+import { TextField } from "@/components/shared/form/TextField";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ADMIN_ROUTES } from "@/constants/routes";
@@ -26,10 +27,7 @@ export function LoginForm() {
         </Suspense>
 
         <div className="mt-6 grid gap-4">
-          <div className="grid gap-2">
-            <Label htmlFor="auth-email">Email</Label>
-            <Input id="auth-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
-          </div>
+          <TextField id="auth-email" label="Email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
           <div className="grid gap-2">
             <div className="flex items-center justify-between gap-3">
               <Label htmlFor="auth-password">Password</Label>
@@ -43,9 +41,9 @@ export function LoginForm() {
 
         {state?.error ? <AuthError message={state.error} /> : null}
 
-        <Button type="submit" size="lg" disabled={pending} className="mt-6 w-full">
-          {pending ? "Logging in…" : "Log In"}
-        </Button>
+        <SubmitButton size="lg" className="mt-6 w-full" pending={pending} pendingLabel="Logging in…">
+          Log In
+        </SubmitButton>
       </form>
     </AuthCard>
   );

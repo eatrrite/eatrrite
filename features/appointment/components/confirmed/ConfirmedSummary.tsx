@@ -1,5 +1,6 @@
 import { BlurIn } from "@/components/motion/BlurIn";
-import { displayDate, displayTime } from "@/features/appointment/utils/time";
+import { formatTime, formatDate } from "@/utils/dateTime";
+
 
 type ConfirmedDetails = { name: string; service: string; date: string; time: string };
 
@@ -9,8 +10,8 @@ export function ConfirmedSummary({ details, done, paid }: { details: ConfirmedDe
   const rows = [
     ["Name", details.name],
     ["Consultation", details.service],
-    ["Date", displayDate(details.date)],
-    ["Time", displayTime(details.time)],
+    ["Date", formatDate(details.date)],
+    ["Time", formatTime(details.time)],
   ];
   return (
     // Stays in view on wide screens while the right side scrolls. top-28 clears the sticky header.

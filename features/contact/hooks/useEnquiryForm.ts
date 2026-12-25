@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { submitEnquiryAction } from "@/features/contact/services/enquiryActions";
-import { useShowToast } from "@/hooks/useShowToast";
+import { showToast } from "@/utils/showToast";
 
 // The form's fields as plain text (a file input would be dropped; the form has none).
 function formFields(form: HTMLFormElement): Record<string, string> {
@@ -12,8 +12,8 @@ function formFields(form: HTMLFormElement): Record<string, string> {
 
 // Sends the contact form: consent first, a "Sending…" toast, then the result in its place.
 // A second press while sending is ignored.
-export function useEnquiryForm() {
-  const showToast = useShowToast();
+export function useEnquiryForm(firstProgram = "") {
+  const [program, setProgram] = useState(firstProgram);
   const [consent, setConsent] = useState(false);
   const [pending, setPending] = useState(false);
 
@@ -21,29 +21,30 @@ export function useEnquiryForm() {
     event.preventDefault();
     if (pending) return;
     if (!consent) {
-      showToast({ title: "Please tick the consent box", description: "We need your consent to reply to your enquiry.", type: "error" });
+      showToast("error", "Please tick the consent box", { description: "We need your consent to reply to your enquiry." });
       return;
     }
     const form = event.currentTarget;
     setPending(true);
-    const id = showToast({ title: "Sending your enquiry…", type: "pending" });
-    const result = await submitEnquiryAction({ ...formFields(form), consent: true }).catch((error: unknown) => {
+    const id = showToast("pending", "Sending your enquiry…");
+    const result = await submitEnquiryAction({ ...formFields(form), program, consent: true }).catch((error: unknown) => {
       console.error("Enquiry request failed", error);
       return null;
     });
     setPending(false);
     if (!result) {
-      showToast({ id, title: "Could not send your enquiry", description: "Please check your connection and try again.", type: "error" });
+      showToast("error", "Could not send your enquiry", { id, description: "Please check your connection and try again." });
       return;
     }
     if (!result.ok) {
-      showToast({ id, title: "Could not send your enquiry", description: result.error, type: "error" });
+      showToast("error", "Could not send your enquiry", { id, description: result.error });
       return;
     }
     form.reset();
+    setProgram(firstProgram);
     setConsent(false);
-    showToast({ id, title: "Thank you, we have your enquiry", description: "We will get back to you soon on WhatsApp or by phone.", type: "success" });
+    showToast("success", "Thank you, we have your enquiry", { id, description: "We will get back to you soon on WhatsApp or by phone." });
   }
 
-  return { consent, setConsent, pending, submit };
+  return { program, setProgram, consent, setConsent, pending, submit };
 }

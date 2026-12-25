@@ -1,5 +1,5 @@
 import type { Todo, TodoFilters } from "@/features/admin/types/todos";
-import { addDays } from "@/features/appointment/utils/time";
+import { addDays } from "@/utils/dateTime";
 
 // The dashboard to-do list's filters.
 

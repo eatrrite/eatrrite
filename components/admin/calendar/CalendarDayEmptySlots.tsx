@@ -2,7 +2,8 @@
 
 import { CALENDAR_DAY_END_HOUR, CALENDAR_DAY_START_HOUR, CALENDAR_HOUR_HEIGHT_PX } from "@/features/admin/constants/calendar";
 import { minutesToTimeValue } from "@/features/admin/utils/calendarTimeline";
-import { formatTimeLabel } from "@/features/admin/utils/dates";
+import { formatTime } from "@/utils/dateTime";
+
 
 type CalendarDayEmptySlotsProps = {
   onEmptySlot?: (time: string) => void;
@@ -27,7 +28,7 @@ export function CalendarDayEmptySlots({ onEmptySlot }: CalendarDayEmptySlotsProp
               event.stopPropagation();
               onEmptySlot?.(time);
             }}
-            aria-label={`Add appointment at ${formatTimeLabel(time)}`}
+            aria-label={`Add appointment at ${formatTime(time)}`}
             className="absolute inset-x-0 border-0 bg-transparent transition-colors hover:bg-muted/40"
             style={{
               top: index * CALENDAR_HOUR_HEIGHT_PX,

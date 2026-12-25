@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useShowToast } from "@/hooks/useShowToast";
+import { showToast } from "@/utils/showToast";
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 
 type ProfileFormDialogProps = { open: boolean; onClose: () => void };
@@ -26,7 +26,6 @@ export function ProfileFormDialog({ open, onClose }: ProfileFormDialogProps) {
 function ProfileFormBody({ onClose }: { onClose: () => void }) {
   const profile = useAdminStore((s) => s.profile);
   const saveProfile = useAdminStore((s) => s.saveProfile);
-  const showToast = useShowToast();
   const [name, setName] = useState(profile?.name ?? "");
   const [mobile, setMobile] = useState(profile?.mobile ?? "");
   const [address, setAddress] = useState(profile?.address ?? "");
@@ -34,11 +33,11 @@ function ProfileFormBody({ onClose }: { onClose: () => void }) {
 
   const submit = async () => {
     setSaving(true);
-    const id = showToast({ title: "Saving your profile…", type: "pending" });
+    const id = showToast("pending", "Saving your profile…");
     const result = await saveProfile({ name, mobile, address });
     setSaving(false);
-    if (!result.ok) return showToast({ title: "Profile not saved", description: result.error, type: "error", id });
-    showToast({ title: "Profile updated", description: "Your name and contact details are saved.", type: "success", id });
+    if (!result.ok) return showToast("error", "Profile not saved", { id, description: result.error });
+    showToast("success", "Profile updated", { id, description: "Your name and contact details are saved." });
     onClose();
   };
 

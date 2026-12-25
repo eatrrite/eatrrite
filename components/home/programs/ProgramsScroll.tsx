@@ -5,6 +5,7 @@ import { cn } from "cn";
 import type { CmsItem, CmsPage } from "@/features/cms/sources";
 import { LinkButton } from "@/components/shared/section/LinkButton";
 import { ProgramChapter } from "./ProgramChapter";
+import { twoDigits } from "@/utils/twoDigits";
 
 // Sticky intro rail + scroll-triggered program chapters.
 // Never put transform/filter on the sticky aside — that kills position:sticky.
@@ -72,7 +73,7 @@ export function ProgramsScroll({ block, programs }: ProgramsScrollProps) {
                 )}
               >
                 <span className="font-heading text-sm font-bold tabular-nums opacity-50">
-                  {String(index + 1).padStart(2, "0")}
+                  {twoDigits(index + 1)}
                 </span>
                 <span className="text-sm font-medium">{program.short}</span>
               </button>

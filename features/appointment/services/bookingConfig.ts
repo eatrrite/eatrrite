@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import type { QuestionnaireQuestion, QuestionnaireQuestionType } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireQuestion, QuestionnaireQuestionType } from "@/types/questionnaire";
 import type { BookingSettings, WeeklyHours } from "@/features/appointment/types/slots";
 import { WEEKDAYS } from "@/features/appointment/utils/hours";
 import type { DaySchedule, Weekday } from "@/types/schedule";

@@ -5,11 +5,11 @@ import assert from "node:assert/strict";
 import { DEFAULT_BOOKING_SETTINGS, DEFAULT_SERVICES } from "@/features/appointment/constants/appointment-settings";
 import { EATRRITE_AVAILABLE_TIMES } from "@/features/appointment/constants/eatrrite-available-times";
 import { QUESTIONNAIRE_QUESTIONS } from "@/features/appointment/constants/questionnaire-questions";
-import type { QuestionnaireAnswers } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireAnswers } from "@/types/questionnaire";
 import type { OccupiedSlot, SlotSource } from "@/features/appointment/types/slots";
 import { customerAvailability, customerSlotError, customerTimes, validateBooking } from "@/features/appointment/utils/bookingRules";
 import { weekdayName } from "@/features/appointment/utils/hours";
-import { addDays, todayIst } from "@/features/appointment/utils/time";
+import { addDays, todayIst } from "@/utils/dateTime";
 import { applyLeadToQuestionnaire, isAdminQuestionnaireComplete, unansweredRequiredCount } from "@/features/appointment/utils/questionnaire";
 import type { Lead } from "@/types/lead";
 

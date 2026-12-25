@@ -1,8 +1,8 @@
 "use client";
 
 import { cn } from "cn";
-import { displayDate, displayTime } from "@/features/appointment/utils/time";
 import type { BookingSlot } from "@/features/appointment/types/booking";
+import { formatTime, formatDate } from "@/utils/dateTime";
 
 // The "Appointment slot" button that opens the picker.
 export function SlotTrigger({ slot, onOpen }: { slot: BookingSlot | null; onOpen: () => void }) {
@@ -17,7 +17,7 @@ export function SlotTrigger({ slot, onOpen }: { slot: BookingSlot | null; onOpen
     >
       <span className="text-sm font-medium text-ink">Appointment slot</span>
       <span className={cn("text-sm", slot ? "font-semibold text-primary" : "text-muted-foreground")}>
-        {slot ? `${displayDate(slot.date)} · ${displayTime(slot.time)}` : "Select date and time"}
+        {slot ? `${formatDate(slot.date)} · ${formatTime(slot.time)}` : "Select date and time"}
       </span>
     </button>
   );

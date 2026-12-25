@@ -8,14 +8,14 @@ const TONE_ORDER: IconTone[] = ["teal", "gold", "leaf", "coral"];
 const toneFor = (name: string) =>
   TONE_ORDER[[...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % TONE_ORDER.length];
 
-type DashboardAvatarProps = {
+type AvatarProps = {
   name: string;
   className?: string;
   /** Colour classes to use instead of the name's colour (an appointment's status tone). */
   toneClass?: string;
 };
 
-export function DashboardAvatar({ name, className, toneClass }: DashboardAvatarProps) {
+export function Avatar({ name, className, toneClass }: AvatarProps) {
   return (
     <span
       className={cn(

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Star } from "lucide-react";
 import { cn } from "cn";
+import { twoDigits } from "@/utils/twoDigits";
 
 type Testimonial = { image?: string; name: string; role: string; quote: string };
 
@@ -36,7 +37,7 @@ export function TestimonialCard({ item, index, focused }: { item: Testimonial; i
             <p className="m-0 text-xs text-muted-foreground">{item.role}</p>
           </div>
         </div>
-        <span className="text-xs text-muted-foreground/60 tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+        <span className="text-xs text-muted-foreground/60 tabular-nums">{twoDigits(index + 1)}</span>
       </div>
       <div className="relative mt-3 flex gap-0.5 text-accent">
         {[0, 1, 2, 3, 4].map((n) => (

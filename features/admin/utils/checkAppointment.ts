@@ -1,6 +1,6 @@
 import { APPOINTMENT_STATUSES, PAYMENT_STATUSES } from "@/features/admin/constants/appointments";
 import { isAnswerList } from "@/features/appointment/utils/questionnaire";
-import { isValidDate } from "@/features/appointment/utils/time";
+import { isValidDate } from "@/utils/dateTime";
 import type { AppointmentInput } from "@/types/appointment";
 import { isUuid } from "@/utils/validate";
 

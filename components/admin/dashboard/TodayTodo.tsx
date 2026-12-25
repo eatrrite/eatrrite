@@ -3,14 +3,14 @@
 import { useMemo, useState } from "react";
 import { ListTodo, Plus } from "lucide-react";
 import { ConfirmationModal } from "@/components/admin/ConfirmationModal";
-import { DashboardCard, DashboardCardHeader } from "@/components/admin/dashboard/DashboardCard";
+import { AdminCard, AdminCardHeader } from "@/components/admin/AdminCard";
 import { TodoFormDialog } from "@/components/admin/dashboard/TodoFormDialog";
 import { TodoFilters } from "@/components/admin/dashboard/todos/TodoFilters";
 import { TodoItem } from "@/components/admin/dashboard/todos/TodoItem";
 import { ListPagination } from "@/components/admin/ListPagination";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { Button } from "@/components/ui/button";
-import { todayIst } from "@/features/appointment/utils/time";
+import { todayIst } from "@/utils/dateTime";
 import { useConfirmDialog } from "@/features/admin/hooks/useConfirmDialog";
 import { usePagination } from "@/features/admin/hooks/usePagination";
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
@@ -46,8 +46,8 @@ export function TodayTodo() {
     ask({ title: "Delete to-do?", description: `“${todo.label}” will be removed.`, confirmLabel: "Delete to-do", onConfirm: () => deleteTodo(todo.id) });
 
   return (
-    <DashboardCard>
-      <DashboardCardHeader
+    <AdminCard>
+      <AdminCardHeader
         icon={<ListTodo className="size-4" />}
         tone="leaf"
         title={filters.day === "today" ? "Today's To-Do" : "To-Do"}
@@ -79,6 +79,6 @@ export function TodayTodo() {
 
       <TodoFormDialog open={open} todo={editing} onClose={() => setOpen(false)} onSave={save} />
       {confirmProps ? <ConfirmationModal {...confirmProps} /> : null}
-    </DashboardCard>
+    </AdminCard>
   );
 }

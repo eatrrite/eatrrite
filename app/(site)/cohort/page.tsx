@@ -3,13 +3,14 @@ import { pageMetadata } from "@/utils/seo";
 import { CohortCompare } from "@/components/cohort/CohortCompare";
 import { CohortConsult } from "@/components/cohort/CohortConsult";
 import { CohortCta } from "@/components/cohort/CohortCta";
-import { CohortFaq } from "@/components/cohort/CohortFaq";
+import { FaqSection } from "@/components/shared/FaqSection";
 import { CohortFit } from "@/components/cohort/CohortFit";
 import { CohortGuide } from "@/components/cohort/CohortGuide";
 import { CohortHero } from "@/components/cohort/CohortHero";
 import { CohortSticky } from "@/components/cohort/CohortSticky";
 import { CohortVideos } from "@/components/cohort/CohortVideos";
 import { getPage } from "@/features/cms/services/cmsContent";
+import { pageFood } from "@/constants/home/floatingFood";
 import { ROUTES } from "@/constants/routes";
 
 export const metadata: Metadata = pageMetadata({
@@ -31,7 +32,7 @@ export default async function CohortPage() {
       <CohortConsult />
       <CohortVideos />
       <CohortCta copy={copy.investment} food={6} />
-      <CohortFaq />
+      <FaqSection faq={copy.faq} food={pageFood(5)} />
       <CohortCta id="apply" copy={copy.cta} food={7} />
       <CohortSticky />
     </>

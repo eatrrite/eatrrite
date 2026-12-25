@@ -24,16 +24,17 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `components/layout/` | Top bar, header, footer, page banner |
 | `components/shared/` | Parts used by several pages |
 | `components/ui/` | shadcn components |
+| `components/shared/form/` | `TextField`, `TextAreaField`, `SelectField`, `SubmitButton`: every form uses these |
 | `components/admin/` | Admin panel, by page (`components/admin/calendar/`) |
 | `features/<feature>/` | Everything one feature needs: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `stores/`, `messages/`. Today: `appointment/`, `contact/`, `auth/`, `admin/` (all admin logic, `useAdminStore`), `blog/`, `cms/` |
 | `emails/` | The shared email look; each message lives in its feature's `messages/` folder |
 | `constants/<page>/` | Copy for one page: the fallback for Cosmic |
 | `constants/` | Brand manifest, motion values, and the address maps: `routes.ts` (every page: `ROUTES`, `ADMIN_ROUTES`, `adminAppointmentPath(id)`), `api.ts` (every API route: `API_URL.slots.url`, `API_URL.slots.method`), `admin/nav.ts` (the admin sidebar) |
-| `hooks/` | Shared React hooks (toasts, media query). Feature hooks live in their feature |
+| `hooks/` | Shared React hooks (media query, scroll). Feature hooks live in their feature |
 | `services/` | Shared services: the database client, `mailer.ts` (SMTP) and `whatsapp.ts` (Kapso). Feature services live in their feature |
-| `utils/` | Small pure helpers used everywhere, such as API responses. Feature helpers live in their feature |
+| `utils/` | Small pure helpers used everywhere: API responses, dates and times (`dateTime.ts`), toasts, copying. Feature helpers live in their feature |
 | `config/` | Server environment variables |
-| `types/` | Shared types, including the records the booking and admin features both use: `appointment.ts`, `lead.ts`, `schedule.ts` |
+| `types/` | Shared types, including the records the booking and admin features both use: `appointment.ts`, `questionnaire.ts`, `lead.ts`, `schedule.ts` |
 | `db/migrations/` | SQL to run in Neon, numbered in order |
 | `scripts/` | Run with `bun run`: checks, `db:migrate`, the one-time Cosmic imports, `whatsapp:templates` |
 
@@ -61,7 +62,7 @@ No clinic, dental or other-brand wording in names, files, comments or text. The 
 - Dropdowns use the shadcn `Select`, never a native `<select>`.
 - Every eyebrow (the line above a section heading) uses `type-eyebrow`, the handwritten Caveat style from the home page. Public pages and admin page headers alike. Never an uppercase small-caps line.
 - Anything you can press or pick shows the pointer cursor. One rule in `app/globals.css` covers buttons, chips, radios, checkboxes, tabs and options; do not add `cursor-pointer` by hand.
-- Every user action that changes something ends with a toast through `useShowToast` (long forms may also use `useProgressToast`). Search, filters and sorting show no toast: the list itself shows the result. An action that waits on the server shows a pending toast first and replaces it with the result.
+- Every user action that changes something ends with a toast through `showToast` (`utils/showToast.ts`; long forms may also use `showProgressToast`). Search, filters and sorting show no toast: the list itself shows the result. An action that waits on the server shows a pending toast first and replaces it with the result.
 - Empty and failed views use `components/shared/EmptyState` (illustrations in `public/images/empty-states/`). Server waits use `LoadingState`; every route group has an `error.tsx` with `ErrorState` and a Try again button.
 - Site copy is read with `getPage()` / `getCollection()` from `features/cms/services/cmsContent.ts`, never by importing a page's JSON in a component. Client components get it as props. Copy changes are made in Cosmic (`docs/cosmic.md`).
 - Brand name, contact details and links come from `constants/brand.ts`. WhatsApp links come from `constants/whatsapp.ts` (pre-filled per page, never health details).

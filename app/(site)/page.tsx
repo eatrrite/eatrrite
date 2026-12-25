@@ -3,11 +3,12 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { getPage } from "@/features/cms/services/cmsContent";
 import { faqData, websiteData } from "@/utils/structuredData";
 import { pageMetadata } from "@/utils/seo";
+import { FLOATING_FOOD } from "@/constants/home/floatingFood";
 import { ROUTES } from "@/constants/routes";
 import { AboutSection } from "@/components/home/AboutSection";
 import { CredentialsStrip } from "@/components/home/CredentialsStrip";
 import { CtaSection } from "@/components/home/CtaSection";
-import { FaqSection } from "@/components/home/FaqSection";
+import { FaqSection } from "@/components/shared/FaqSection";
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { ProcessSection } from "@/components/home/ProcessSection";
@@ -34,7 +35,7 @@ export default async function HomePage() {
       <ProgramGridSection />
       <WhyChooseSection />
       <ProcessSection />
-      <FaqSection />
+      <FaqSection faq={home.faq} food={FLOATING_FOOD.faq} defer />
       {/* Blog section hidden until the Media articles are live (brief §5.1). */}
       <TestimonialsSection />
       <CtaSection />

@@ -2,31 +2,30 @@
 
 import { useState } from "react";
 import { KeyRound, Mail, MapPin, Pencil, Phone } from "lucide-react";
-import { DashboardCard } from "@/components/admin/dashboard/DashboardCard";
+import { AdminCard } from "@/components/admin/AdminCard";
 import { ProfileFormDialog } from "@/components/admin/account/ProfileFormDialog";
 import { Button } from "@/components/ui/button";
 import { sendMyResetLinkAction } from "@/features/auth/services/passwordActions";
 import { useAdminProfile } from "@/features/admin/hooks/useAdminProfile";
-import { useShowToast } from "@/hooks/useShowToast";
+import { showToast } from "@/utils/showToast";
 
 // The admin's own card: details, Edit profile, and a password reset link sent to their email.
 export function ProfileHeroCard() {
   const profile = useAdminProfile();
-  const showToast = useShowToast();
   const [editing, setEditing] = useState(false);
   const [sending, setSending] = useState(false);
 
   const sendResetLink = async () => {
     setSending(true);
-    const id = showToast({ title: "Sending the reset link…", type: "pending" });
+    const id = showToast("pending", "Sending the reset link…");
     const result = await sendMyResetLinkAction();
     setSending(false);
-    if (!result.ok) return showToast({ title: "Link not sent", description: result.error, type: "error", id });
-    showToast({ title: "Reset link sent", description: `Check ${result.email} for a link to set a new password.`, type: "success", id });
+    if (!result.ok) return showToast("error", "Link not sent", { id, description: result.error });
+    showToast("success", "Reset link sent", { id, description: `Check ${result.email} for a link to set a new password.` });
   };
 
   return (
-    <DashboardCard>
+    <AdminCard>
       {/* Teal band with the admin's initials and name, like the lead and appointment cards. */}
       <div className="relative -mx-4 -mt-4 mb-5 flex items-center gap-4 overflow-hidden rounded-t-2xl bg-linear-to-br from-primary to-primary-dark px-5 py-6 text-white sm:-mx-5 sm:-mt-5">
         <div aria-hidden className="absolute -top-12 -right-10 size-40 rounded-full bg-accent/20 blur-2xl" />
@@ -63,6 +62,6 @@ export function ProfileHeroCard() {
         </Button>
       </div>
       <ProfileFormDialog open={editing} onClose={() => setEditing(false)} />
-    </DashboardCard>
+    </AdminCard>
   );
 }

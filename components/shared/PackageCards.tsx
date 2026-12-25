@@ -3,6 +3,7 @@ import { LinkButton } from "@/components/shared/section/LinkButton";
 import { cn } from "cn";
 import { getCollection } from "@/features/cms/services/cmsContent";
 import { ROUTES } from "@/constants/routes";
+import { twoDigits } from "@/utils/twoDigits";
 
 type Package = { name: string; blurb: string; featured?: boolean };
 
@@ -28,7 +29,7 @@ export async function PackageCards({ badge = false }: { badge?: boolean }) {
             {badge && pack.featured ? (
               <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-ink">Most Popular</span>
             ) : null}
-            <span className="font-heading text-3xl font-bold text-accent/45 tabular-nums transition-colors duration-300 group-hover:text-accent-deep">{String(index + 1).padStart(2, "0")}</span>
+            <span className="font-heading text-3xl font-bold text-accent/45 tabular-nums transition-colors duration-300 group-hover:text-accent-deep">{twoDigits(index + 1)}</span>
             <h3 className="m-0 font-heading text-xl font-bold text-ink transition-colors duration-300 group-hover:text-primary">{pack.name}</h3>
             <p className="m-0 flex-1 text-sm leading-relaxed text-text">{pack.blurb}</p>
             {/* The outline buttons turn into the primary button while their card is hovered. */}

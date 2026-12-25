@@ -1,7 +1,7 @@
 "use server";
 
 import { assertAdmin } from "@/features/auth/services/session";
-import { isValidDate } from "@/features/appointment/utils/time";
+import { isValidDate } from "@/utils/dateTime";
 import { db } from "@/services/database";
 import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
 

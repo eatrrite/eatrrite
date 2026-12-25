@@ -5,7 +5,7 @@ import type {
   QuestionnaireInput,
   QuestionnaireProfile,
   QuestionnaireQuestion,
-} from "@/features/appointment/types/questionnaire";
+} from "@/types/questionnaire";
 import type { LeadGender } from "@/types/lead";
 import { cleanText, type Checked } from "@/utils/validate";
 

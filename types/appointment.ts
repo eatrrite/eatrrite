@@ -1,4 +1,4 @@
-import type { QuestionnaireAnswers } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireAnswers } from "@/types/questionnaire";
 
 // One consultation, as the booking flow saves it and the admin shows and edits it (er_appointments).
 

@@ -2,7 +2,7 @@ import { DEFAULT_BOOKING_SETTINGS } from "@/features/appointment/constants/appoi
 import { EATRRITE_AVAILABLE_TIMES } from "@/features/appointment/constants/eatrrite-available-times";
 import type { DaySchedule, Weekday } from "@/types/schedule";
 import type { BookingSettings, SlotWindow, TimeWindow, WeeklyHours } from "@/features/appointment/types/slots";
-import { displayTime, parseClock, toMinutes, weekdayOf } from "@/features/appointment/utils/time";
+import { parseClock, toMinutes, weekdayOf, formatTime } from "@/utils/dateTime";
 
 // Working hours: which windows a day has, the hours note, and the admin schedule's shape.
 
@@ -51,7 +51,7 @@ export function windowsFor(
 // "11:30 AM–2:00 PM, 3:30 PM–5:30 PM", or "unavailable" for a closed day.
 function windowsText(windows: TimeWindow[]): string {
   if (windows.length === 0) return "unavailable";
-  return windows.map((window) => `${displayTime(window.start)}–${displayTime(window.end)}`).join(", ");
+  return windows.map((window) => `${formatTime(window.start)}–${formatTime(window.end)}`).join(", ");
 }
 
 // "Mon", "Tue".

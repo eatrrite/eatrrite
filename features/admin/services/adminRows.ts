@@ -1,5 +1,5 @@
 import "server-only";
-import type { QuestionnaireAnswers } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireAnswers } from "@/types/questionnaire";
 import type { Appointment, AppointmentStatus, PaymentStatus } from "@/types/appointment";
 import type { Lead, LeadGender } from "@/types/lead";
 import type { Todo } from "@/features/admin/types/todos";

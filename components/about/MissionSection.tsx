@@ -4,6 +4,7 @@ import { PageSection } from "@/components/shared/section/PageSection";
 import { SectionIntro } from "@/components/shared/section/SectionIntro";
 import { getPage } from "@/features/cms/services/cmsContent";
 import { pageFood } from "@/constants/home/floatingFood";
+import { twoDigits } from "@/utils/twoDigits";
 
 // Mission, vision and approach as numbered cards with small real-photo icons.
 export async function MissionSection() {
@@ -24,7 +25,7 @@ export async function MissionSection() {
                 className="size-14 shrink-0 rounded-full object-cover ring-2 ring-accent/50 ring-offset-2 ring-offset-white"
               />
               <div className="min-w-0">
-                <span className="font-heading text-sm font-bold text-primary/35 tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-heading text-sm font-bold text-primary/35 tabular-nums">{twoDigits(index + 1)}</span>
                 <h3 className="m-0 font-heading text-xl font-bold text-ink">{card.title}</h3>
               </div>
             </div>

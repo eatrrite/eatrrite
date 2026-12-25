@@ -4,10 +4,9 @@ import Link from "next/link";
 import { ADMIN_ROUTES } from "@/constants/routes";
 import { ArrowRight, CalendarDays, Clock3, Link2, Users } from "lucide-react";
 import {
-  DashboardCard,
-  DashboardCardHeader,
-} from "@/components/admin/dashboard/DashboardCard";
-
+  AdminCard,
+  AdminCardHeader,
+} from "@/components/admin/AdminCard";
 import { ICON_TONES } from "@/features/admin/constants/styles";
 import { cn } from "cn";
 
@@ -19,8 +18,8 @@ const LINKS = [
 
 export function ProfileQuickLinks() {
   return (
-    <DashboardCard>
-      <DashboardCardHeader
+    <AdminCard>
+      <AdminCardHeader
         icon={<Link2 className="size-4" />}
         tone="leaf"
         title="Quick links"
@@ -44,6 +43,6 @@ export function ProfileQuickLinks() {
           );
         })}
       </div>
-    </DashboardCard>
+    </AdminCard>
   );
 }

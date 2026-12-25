@@ -5,7 +5,7 @@ import { AppointmentBasicsFields } from "@/components/admin/appointments/Appoint
 import { AppointmentFormFooter } from "@/components/admin/appointments/AppointmentFormFooter";
 import { AppointmentFormHeader } from "@/components/admin/appointments/AppointmentFormHeader";
 import { AppointmentMeetStep } from "@/components/admin/appointments/AppointmentMeetStep";
-import { AppointmentQuestionnaireFields } from "@/components/admin/appointments/AppointmentQuestionnaireFields";
+import { QuestionnaireFields } from "@/features/appointment/components/questionnaire/QuestionnaireFields";
 import { APPOINTMENT_FORM_STEPS } from "@/features/admin/constants/appointments";
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 import { appointmentFormHint, appointmentToInput, canSaveAppointment, hasAppointmentBasics, missingBasics } from "@/features/admin/utils/appointmentForm";
@@ -102,7 +102,7 @@ export function AppointmentFormBody({ appointment, defaults, leads, onClose, onS
       <AppointmentFormHeader isEdit={isEdit} step={step} stepDone={[basicsDone, questionnaireDone, canSave]} canOpen={(index) => isEdit || index === 0 || basicsDone} onOpen={setStep} />
 
       {step === 0 ? <AppointmentBasicsFields value={value} leads={leads} onChange={setValue} onLeadChange={selectLead} onDateChange={changeDate} timeOptions={visibleTimes} slotError={slotError} /> : null}
-      {step === 1 ? <AppointmentQuestionnaireFields lead={lead} questions={questions} value={value.questionnaire} onChange={(questionnaire) => setValue({ ...value, questionnaire: applyLeadToQuestionnaire(questionnaire, lead) })} /> : null}
+      {step === 1 && lead ? <QuestionnaireFields person={lead} questions={questions} answers={value.questionnaire} onChange={(questionnaire) => setValue({ ...value, questionnaire: applyLeadToQuestionnaire(questionnaire, lead) })} /> : null}
       {step === 2 ? <AppointmentMeetStep value={value} lead={lead} onChange={setValue} questions={questions} appointmentId={appointment?.id} /> : null}
 
       <AppointmentFormFooter hint={hint} isEdit={isEdit} showBack={!isEdit && step > 0} showContinue={!isEdit && step < LAST} canGoNext={canGoNext} canSave={canSave} saving={saving} onBack={() => setStep(step - 1)} onNext={() => setStep(step + 1)} onCancel={onClose} />

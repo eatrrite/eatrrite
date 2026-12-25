@@ -3,13 +3,14 @@
 import { format, parseISO } from "date-fns";
 import { CircleCheck, RotateCcw, WalletCards } from "lucide-react";
 import { cn } from "cn";
-import { DashboardAvatar } from "@/components/admin/dashboard/DashboardAvatar";
+import { Avatar } from "@/components/shared/Avatar";
 import type { Appointment } from "@/types/appointment";
 import type { DataTableColumn } from "@/features/admin/types/dataTable";
 import { APPOINTMENT_STATUS_LABELS, PAYMENT_STATE_LABELS, PAYMENT_TONES } from "@/features/admin/constants/appointments";
 import { paymentAvatarTone, paymentState } from "@/features/admin/utils/appointments";
 import type { PaymentState } from "@/features/admin/types/appointments";
-import { formatTimeLabel } from "@/features/admin/utils/dates";
+import { formatTime } from "@/utils/dateTime";
+
 
 const PAYMENT_ICONS: Record<PaymentState, typeof CircleCheck> = {
   due: WalletCards,
@@ -41,7 +42,7 @@ export function getAppointmentListColumns(
       // like the date's weekday line; the status column holds only the status.
       cell: (item) => (
         <span className="flex min-w-0 items-center gap-3">
-          <DashboardAvatar name={leadName(item.leadId)} toneClass={paymentAvatarTone(item)} className="size-8 text-[11px]" />
+          <Avatar name={leadName(item.leadId)} toneClass={paymentAvatarTone(item)} className="size-8 text-[11px]" />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="truncate font-medium text-ink">{leadName(item.leadId)}</span>
             <PaymentLine item={item} />
@@ -58,7 +59,7 @@ export function getAppointmentListColumns(
         <span className="flex flex-col leading-tight">
           <span className="truncate text-ink">{format(parseISO(item.date), "d MMM yyyy")}</span>
           <span className="mt-0.5 truncate text-xs text-muted-foreground">
-            {format(parseISO(item.date), "EEE")} · {formatTimeLabel(item.time)}
+            {format(parseISO(item.date), "EEE")} · {formatTime(item.time)}
           </span>
         </span>
       ),

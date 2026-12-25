@@ -3,19 +3,8 @@ import { env } from "@/config/env";
 import { adminAppointmentPath, confirmedPath } from "@/constants/routes";
 import { getBookingSettings } from "@/features/appointment/services/bookingConfig";
 import type { BookingMessageData } from "@/features/appointment/types/bookingMessage";
-import { displayTime } from "@/features/appointment/utils/time";
 import { db } from "@/services/database";
-
-const displayDate = (date: string) =>
-  new Date(`${date}T00:00:00+05:30`).toLocaleDateString("en-IN", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata",
-  });
-
-// "Tue, 10 Nov", short enough for a subject line.
-const shortDate = (date: string) =>
-  new Date(`${date}T00:00:00+05:30`).toLocaleDateString("en-IN", {
-    weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata",
-  });
+import { formatTime, formatDate, formatLongDate } from "@/utils/dateTime";
 
 // Everything an email or WhatsApp message about this appointment needs, or null when the
 // appointment does not exist. One query, shared by both channels.
@@ -35,9 +24,9 @@ export async function bookingMessageData(appointmentId: string): Promise<Booking
     email: row.email ?? "",
     phone: row.phone ?? "",
     service: row.service ?? "",
-    displayDate: displayDate(row.date),
-    shortDate: shortDate(row.date),
-    displayTime: displayTime(row.time),
+    displayDate: formatLongDate(row.date),
+    shortDate: formatDate(row.date),
+    displayTime: formatTime(row.time),
     meetingMinutes,
     meetLink: row.meet_link ?? "",
     paymentId: row.payment_id ?? "",

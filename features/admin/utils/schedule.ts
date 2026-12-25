@@ -1,4 +1,4 @@
-import { toMinutes, toTime } from "@/features/appointment/utils/time";
+import { toMinutes, toTime } from "@/utils/dateTime";
 import type { DaySchedule, ScheduleTimeSlot } from "@/types/schedule";
 
 // Checks for the weekly hours on the Schedule page. The store saves the week only when every

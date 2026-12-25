@@ -2,7 +2,8 @@
 
 import { cn } from "cn";
 import { EmptyState } from "@/components/shared/EmptyState";
-import { displayDate, displayTime } from "@/features/appointment/utils/time";
+import { formatTime, formatDate } from "@/utils/dateTime";
+
 
 // Open times for one day, from the server, so booked and held slots are hidden.
 export function TimeGrid({
@@ -25,7 +26,7 @@ export function TimeGrid({
     <div className="mt-4 border-t border-slot-line pt-4">
       <div className="flex items-center justify-between gap-3">
         <strong className="text-primary">
-          {date ? displayDate(date) : "Select a date"}
+          {date ? formatDate(date) : "Select a date"}
         </strong>
         {date ? (
           <span className="text-sm text-muted-foreground">
@@ -62,7 +63,7 @@ export function TimeGrid({
                 : "border-primary/20 bg-card text-primary hover:border-primary hover:translate-y-[-1px]",
             )}
           >
-            {displayTime(time)}
+            {formatTime(time)}
           </button>
         ))}
       </div>

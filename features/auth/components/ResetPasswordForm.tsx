@@ -3,9 +3,8 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { SubmitButton } from "@/components/shared/form/SubmitButton";
+import { TextField } from "@/components/shared/form/TextField";
 import { AuthCard, AuthError } from "@/features/auth/components/AuthCard";
 import { resetPasswordAction } from "@/features/auth/services/passwordActions";
 import { ADMIN_ROUTES } from "@/constants/routes";
@@ -24,18 +23,12 @@ export function ResetPasswordForm() {
       ) : (
         <form action={formAction} className="mt-6 grid gap-4">
           <input type="hidden" name="token" value={token} />
-          <div className="grid gap-2">
-            <Label htmlFor="new-password">New password</Label>
-            <Input id="new-password" name="password" type="password" autoComplete="new-password" minLength={8} required />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="confirm-password">Confirm new password</Label>
-            <Input id="confirm-password" name="confirm" type="password" autoComplete="new-password" minLength={8} required />
-          </div>
+          <TextField id="new-password" label="New password" name="password" type="password" autoComplete="new-password" minLength={8} required />
+          <TextField id="confirm-password" label="Confirm new password" name="confirm" type="password" autoComplete="new-password" minLength={8} required />
           {state?.error ? <AuthError message={state.error} /> : null}
-          <Button type="submit" size="lg" disabled={pending} className="mt-2 w-full">
-            {pending ? "Saving…" : "Save new password"}
-          </Button>
+          <SubmitButton size="lg" className="mt-2 w-full" pending={pending} pendingLabel="Saving…">
+            Save new password
+          </SubmitButton>
         </form>
       )}
       <p className="mt-4 text-center text-sm text-muted-foreground">

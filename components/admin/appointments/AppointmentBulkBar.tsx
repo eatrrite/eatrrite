@@ -8,7 +8,7 @@ import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 import { canBulkComplete } from "@/features/admin/utils/appointments";
 import { toDateValue } from "@/features/admin/utils/dates";
 import { plural } from "@/features/admin/utils/display";
-import { useShowToast } from "@/hooks/useShowToast";
+import { showToast } from "@/utils/showToast";
 import type { Appointment } from "@/types/appointment";
 
 type AppointmentBulkBarProps = {
@@ -34,12 +34,11 @@ function completeNotes(items: Appointment[], changing: Appointment[]): string[] 
 export function AppointmentBulkBar({ selected, ask, onDone }: AppointmentBulkBarProps) {
   const completeAppointments = useAdminStore((s) => s.completeAppointments);
   const deleteAppointments = useAdminStore((s) => s.deleteAppointments);
-  const showToast = useShowToast();
 
   const completeAll = () => {
     const changing = selected.filter((item) => canBulkComplete(item.status));
     if (changing.length === 0) {
-      showToast({ title: "Nothing to update", description: "The selected appointments are already completed or cancelled.", type: "info" });
+      showToast("info", "Nothing to update", { description: "The selected appointments are already completed or cancelled." });
       return;
     }
     const what = plural(changing.length, "appointment");

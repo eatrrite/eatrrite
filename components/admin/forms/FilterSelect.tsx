@@ -7,7 +7,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
 import { cn } from "cn";
 
 /** `short` is what the closed button shows when the full label is too long for it. */

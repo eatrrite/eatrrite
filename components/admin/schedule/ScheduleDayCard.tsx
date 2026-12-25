@@ -36,7 +36,7 @@ export function ScheduleDayCard({
       className={cn(
         "relative overflow-hidden rounded-2xl border bg-card p-4 transition-[border-color,box-shadow] duration-300 sm:p-5",
         day.isOpen
-          ? "border-border/80 shadow-[0_14px_40px_-28px_rgba(1,78,78,0.35)] hover:border-primary/20"
+          ? "border-border/80 shadow-panel hover:border-primary/20"
           : "border-dashed border-border bg-card/70",
       )}
     >

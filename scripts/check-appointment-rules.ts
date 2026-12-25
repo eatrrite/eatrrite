@@ -7,7 +7,7 @@ import { adminSlotError, adminSlotTimes, occupiedFrom } from "@/features/appoint
 import { hoursNote, scheduleToWeekly, weeklyToSchedule } from "@/features/appointment/utils/hours";
 import { availableTimes, mergeBlocks, offeredTimes, timesOverlap } from "@/features/appointment/utils/slots";
 import { bookingError, isBookableDate } from "@/features/appointment/utils/bookingRules";
-import { parseClock } from "@/features/appointment/utils/time";
+import { parseClock } from "@/utils/dateTime";
 
 const MON = "2026-11-09";
 const FRI = "2026-11-13";

@@ -4,9 +4,8 @@ import { useMemo } from "react";
 import { EyeOff, Globe } from "lucide-react";
 import { scheduleToWeekly } from "@/features/appointment/utils/hours";
 import { availableTimes } from "@/features/appointment/utils/slots";
-import { todayIst } from "@/features/appointment/utils/time";
+import { todayIst, formatTime } from "@/utils/dateTime";
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
-import { formatTimeLabel } from "@/features/admin/utils/dates";
 import { cn } from "cn";
 
 // The website's start times for one day. Tap a time to hide it from customers or show it again
@@ -46,7 +45,7 @@ export function CalendarDayHiddenSlots({ date }: { date: string }) {
               )}
             >
               {hidden ? <EyeOff className="size-3" /> : null}
-              {formatTimeLabel(time)}
+              {formatTime(time)}
             </button>
           );
         })}

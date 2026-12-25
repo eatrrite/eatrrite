@@ -1,7 +1,8 @@
 import { setSlotHiddenAction } from "@/features/admin/services/hiddenSlotActions";
 import type { OccupiedSlot } from "@/features/appointment/types/slots";
 import { saveOrRevert } from "@/features/admin/stores/saveOrRevert";
-import { formatTimeLabel } from "@/features/admin/utils/dates";
+import { formatTime } from "@/utils/dateTime";
+
 
 type HiddenSlice = { hiddenSlots: OccupiedSlot[] };
 type SetState = (partial: Partial<HiddenSlice>) => void;
@@ -19,7 +20,7 @@ export function createHiddenSlotActions(set: SetState, get: GetState) {
       set({ hiddenSlots: hidden ? [...before, { date, time }] : before.filter((slot) => !same(slot, date, time)) });
       saveOrRevert(setSlotHiddenAction(date, time, hidden), () => set({ hiddenSlots: before }), {
         title: hidden ? "Slot hidden" : "Slot shown",
-        description: `${formatTimeLabel(time)} on ${date} ${hidden ? "can no longer" : "can now"} be booked on the website.`,
+        description: `${formatTime(time)} on ${date} ${hidden ? "can no longer" : "can now"} be booked on the website.`,
       });
     },
   };

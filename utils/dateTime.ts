@@ -1,14 +1,10 @@
-import { APPOINTMENT_SETTINGS } from "@/features/appointment/constants/appointment-settings";
-import type { IstNow } from "@/features/appointment/types/slots";
+import { twoDigits } from "@/utils/twoDigits";
 
 // Dates and clock times. Every date is India time written YYYY-MM-DD; every time is "HH:mm".
 
-const IST_SHIFT_MS = APPOINTMENT_SETTINGS.utcOffsetMinutes * 60 * 1000;
+const IST_OFFSET_MINUTES = 330;
+const IST_SHIFT_MS = IST_OFFSET_MINUTES * 60 * 1000;
 const CLOCK = /^\s*(\d{1,2}):([0-5]\d)(?::[0-5]\d)?\s*([ap]m)?\s*$/i;
-
-function pad(value: number): string {
-  return String(value).padStart(2, "0");
-}
 
 // "HH:mm" to minutes since midnight. Pass times that are already normalized.
 export function toMinutes(time: string): number {
@@ -18,7 +14,7 @@ export function toMinutes(time: string): number {
 
 // Minutes since midnight to "HH:mm".
 export function toTime(minutes: number): string {
-  return `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+  return `${twoDigits(Math.floor(minutes / 60))}:${twoDigits(minutes % 60)}`;
 }
 
 // A 12-hour clock hour to a 24-hour one. Null when the hour cannot be on a 12-hour clock.
@@ -39,7 +35,7 @@ export function parseClock(input: string): string | null {
 }
 
 // The current date and minute of day in India.
-export function nowIst(): IstNow {
+export function nowIst(): { date: string; minutes: number } {
   const now = new Date(Date.now() + IST_SHIFT_MS);
   return { date: now.toISOString().slice(0, 10), minutes: now.getUTCHours() * 60 + now.getUTCMinutes() };
 }
@@ -70,7 +66,7 @@ export function isValidDate(date: string): boolean {
 }
 
 // "Mon, 9 Nov", for display.
-export function displayDate(date: string): string {
+export function formatDate(date: string): string {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-IN", {
     weekday: "short",
     day: "numeric",
@@ -79,9 +75,20 @@ export function displayDate(date: string): string {
   });
 }
 
+// "Tuesday, 10 November 2026", for messages.
+export function formatLongDate(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 // "11:30 AM", for display.
-export function displayTime(time: string): string {
+export function formatTime(time: string): string {
   const [hour, minute] = time.split(":").map(Number);
   const suffix = hour < 12 ? "AM" : "PM";
-  return `${hour % 12 || 12}:${pad(minute)} ${suffix}`;
+  return `${hour % 12 || 12}:${twoDigits(minute)} ${suffix}`;
 }

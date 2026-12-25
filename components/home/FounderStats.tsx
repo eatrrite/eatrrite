@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getPage } from "@/features/cms/services/cmsContent";
+import { twoDigits } from "@/utils/twoDigits";
 
 type Stat = { value: string; label: string; href?: string };
 
@@ -15,7 +16,7 @@ export async function FounderStats() {
               <p className="m-0 font-heading text-2xl font-bold text-ink transition-colors duration-300 group-hover:text-primary sm:text-3xl">{stat.value}</p>
               <p className="m-0 mt-0.5 text-sm text-text">{stat.label}</p>
             </div>
-            <span className="text-xs text-muted-foreground/60 tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+            <span className="text-xs text-muted-foreground/60 tabular-nums">{twoDigits(index + 1)}</span>
           </div>
         );
         return (

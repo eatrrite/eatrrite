@@ -5,11 +5,11 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { ADMIN_ROUTES, adminLeadPath } from "@/constants/routes";
 import { Users } from "lucide-react";
-import { DashboardAvatar } from "@/components/admin/dashboard/DashboardAvatar";
+import { Avatar } from "@/components/shared/Avatar";
 import {
-  DashboardCard,
-  DashboardCardHeader,
-} from "@/components/admin/dashboard/DashboardCard";
+  AdminCard,
+  AdminCardHeader,
+} from "@/components/admin/AdminCard";
 import { buttonVariants } from "@/components/ui/button";
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 import { buildRecentLeadRows } from "@/features/admin/utils/dashboard";
@@ -24,8 +24,8 @@ export function RecentLeads() {
   );
 
   return (
-    <DashboardCard>
-      <DashboardCardHeader
+    <AdminCard>
+      <AdminCardHeader
         icon={<Users className="size-4" />}
         tone="coral"
         title="Recent leads"
@@ -51,7 +51,7 @@ export function RecentLeads() {
               href={adminLeadPath(lead.id)}
               className="flex items-center gap-3 py-3.5 -mx-2 rounded-xl px-2 transition-[background-color,translate] duration-300 hover:translate-x-0.5 hover:bg-background"
             >
-              <DashboardAvatar name={lead.name} />
+              <Avatar name={lead.name} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-foreground">
                   {lead.name}
@@ -64,6 +64,6 @@ export function RecentLeads() {
           </li>
         ))}
       </ul>
-    </DashboardCard>
+    </AdminCard>
   );
 }

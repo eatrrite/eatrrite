@@ -2,7 +2,7 @@
 
 import { getBookingSettings } from "@/features/appointment/services/bookingConfig";
 import { createMeetLink } from "@/features/appointment/services/meetLink";
-import { isValidDate } from "@/features/appointment/utils/time";
+import { isValidDate } from "@/utils/dateTime";
 import { assertAdmin } from "@/features/auth/services/session";
 import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
 import { isUuid } from "@/utils/validate";

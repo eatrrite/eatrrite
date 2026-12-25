@@ -4,9 +4,9 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { useMemo, useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { DashboardCard, DashboardCardHeader } from "@/components/admin/dashboard/DashboardCard";
+import { AdminCard, AdminCardHeader } from "@/components/admin/AdminCard";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { todayIst } from "@/features/appointment/utils/time";
+import { todayIst } from "@/utils/dateTime";
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 import { appointmentTrend } from "@/features/admin/utils/dashboard";
 
@@ -38,8 +38,8 @@ export function AppointmentsChart() {
   const [range, setRange] = useState<Range>("7d");
   const data = useMemo(() => appointmentTrend(appointments, todayIst(), RANGES[range]), [appointments, range]);
   return (
-    <DashboardCard>
-      <DashboardCardHeader
+    <AdminCard>
+      <AdminCardHeader
         icon={<CalendarDays className="size-4" />}
         tone="gold"
         title="Appointments"
@@ -108,6 +108,6 @@ export function AppointmentsChart() {
         </ResponsiveContainer>
       </div>
       )}
-    </DashboardCard>
+    </AdminCard>
   );
 }

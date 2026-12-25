@@ -2,19 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AppointmentQuestionnaireFields } from "@/components/admin/appointments/AppointmentQuestionnaireFields";
-import { ChoiceChips } from "@/components/admin/forms/ChoiceChips";
-import { QuestionLabel } from "@/components/admin/forms/QuestionLabel";
+import { QuestionnaireFields } from "@/features/appointment/components/questionnaire/QuestionnaireFields";
+import { ChoiceChips } from "@/components/shared/form/ChoiceChips";
+import { QuestionLabel } from "@/features/appointment/components/questionnaire/QuestionLabel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { QUESTIONNAIRE_INTRO } from "@/features/appointment/constants/questionnaireIntro";
 import { submitQuestionnaireAction } from "@/features/appointment/services/bookingActions";
 import type { ConfirmedBooking } from "@/features/appointment/services/questionnaireDb";
-import type { QuestionnaireAnswers, QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
-import { useProgressToast } from "@/hooks/useProgressToast";
-import { useShowToast } from "@/hooks/useShowToast";
-import type { Lead, LeadGender } from "@/types/lead";
-import { unansweredRequiredCount } from "@/features/appointment/utils/questionnaire";
+import type { QuestionnaireAnswers, QuestionnaireQuestion } from "@/types/questionnaire";
+import { showProgressToast } from "@/utils/showProgressToast";
+import { showToast } from "@/utils/showToast";
+import type { LeadGender } from "@/types/lead";
+import { ageLimits, unansweredRequiredCount } from "@/features/appointment/utils/questionnaire";
 
 const GENDERS: LeadGender[] = ["Female", "Male"];
 // Name, age and gender come first, then the questions the admin form shows in step 2.
@@ -25,24 +25,15 @@ const PROFILE_QUESTIONS = 3;
 // Submitting saves the answers on the appointment; the page then refreshes and shows the Meet link.
 export function QuestionnaireForm({ booking, questions }: { booking: ConfirmedBooking; questions: QuestionnaireQuestion[] }) {
   const router = useRouter();
-  const showToast = useShowToast();
-  const showProgress = useProgressToast();
   const [name, setName] = useState(booking.name);
   const [age, setAge] = useState(booking.age ? String(booking.age) : "");
   const [gender, setGender] = useState<LeadGender | "">(booking.gender ?? "");
   const [answers, setAnswers] = useState<QuestionnaireAnswers>([]);
   const [submitting, setSubmitting] = useState(false);
 
-  // The lead summary at the top of the questions shows what is typed here.
-  const profile: Lead = {
-    id: booking.id,
-    name: name.trim() || booking.name,
-    phone: booking.phone,
-    age: age ? Number(age) : undefined,
-    gender: gender || undefined,
-    createdAt: "",
-    updatedAt: "",
-  };
+  // The summary above the questions shows what is typed here.
+  const person = { name: name.trim() || booking.name, phone: booking.phone, age: Number(age) || undefined, gender: gender || undefined };
+  const { min, max } = ageLimits(questions);
   const requiredTotal = PROFILE_QUESTIONS + unansweredRequiredCount([], questions);
   const left = unansweredRequiredCount(answers, questions) + (name.trim().length >= 2 ? 0 : 1) + (age ? 0 : 1) + (gender ? 0 : 1);
   const done = requiredTotal - left;
@@ -52,23 +43,23 @@ export function QuestionnaireForm({ booking, questions }: { booking: ConfirmedBo
   useEffect(() => {
     if (lastDone.current === done) return;
     lastDone.current = done;
-    showProgress(done, requiredTotal, "answered");
-  }, [done, requiredTotal, showProgress]);
+    showProgressToast(done, requiredTotal, "answered");
+  }, [done, requiredTotal]);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (left > 0 || !gender || submitting) return;
     setSubmitting(true);
-    const id = showToast({ title: "Submitting your answers…", type: "pending" });
+    const id = showToast("pending", "Submitting your answers…");
     const result = await submitQuestionnaireAction(booking.id, { name, age: Number(age), gender, answers }).catch(
       () => ({ ok: false as const, error: "Check your connection and try again." }),
     );
     if (!result.ok) {
       setSubmitting(false);
-      showToast({ title: "Please check your answers", description: result.error, type: "error", id });
+      showToast("error", "Please check your answers", { id, description: result.error });
       return;
     }
-    showToast({ title: "Questionnaire submitted", description: "Your Google Meet link is ready.", type: "success", id });
+    showToast("success", "Questionnaire submitted", { id, description: "Your Google Meet link is ready." });
     router.refresh();
   }
 
@@ -88,7 +79,7 @@ export function QuestionnaireForm({ booking, questions }: { booking: ConfirmedBo
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
           <QuestionLabel number={2} text="Age" required htmlFor="q-age" />
-          <Input id="q-age" type="number" inputMode="numeric" min={13} max={90} placeholder="Your age" value={age} onChange={(e) => setAge(e.target.value)} />
+          <Input id="q-age" type="number" inputMode="numeric" min={min} max={max} placeholder="Your age" value={age} onChange={(e) => setAge(e.target.value)} />
         </div>
         <div className="space-y-2">
           <QuestionLabel number={3} text="Gender" required />
@@ -96,7 +87,7 @@ export function QuestionnaireForm({ booking, questions }: { booking: ConfirmedBo
         </div>
       </div>
 
-      <AppointmentQuestionnaireFields lead={profile} value={answers} onChange={setAnswers} questions={questions} firstNumber={PROFILE_QUESTIONS + 1} />
+      <QuestionnaireFields person={person} answers={answers} onChange={setAnswers} questions={questions} firstNumber={PROFILE_QUESTIONS + 1} />
 
       <div className="flex flex-wrap items-center justify-end gap-3">
         {left > 0 ? (

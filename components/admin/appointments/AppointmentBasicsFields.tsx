@@ -2,7 +2,7 @@
 
 import { AppointmentLeadField } from "@/components/admin/appointments/AppointmentLeadField";
 import { AppointmentServiceField } from "@/components/admin/appointments/AppointmentServiceField";
-import { ChoiceChips } from "@/components/admin/forms/ChoiceChips";
+import { ChoiceChips } from "@/components/shared/form/ChoiceChips";
 import { DatePicker } from "@/components/admin/forms/DatePicker";
 import { PaymentSelect } from "@/components/admin/forms/PaymentSelect";
 import { TimeSelect } from "@/components/admin/forms/TimeSelect";

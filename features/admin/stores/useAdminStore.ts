@@ -12,7 +12,7 @@ import type { AdminData } from "@/features/admin/types/adminData";
 import type { Todo, TodoInput } from "@/features/admin/types/todos";
 import { weekHasProblems } from "@/features/admin/utils/schedule";
 import { DEFAULT_BOOKING_SETTINGS } from "@/features/appointment/constants/appointment-settings";
-import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireQuestion } from "@/types/questionnaire";
 import type { BookingSettings, OccupiedSlot } from "@/features/appointment/types/slots";
 import type { Profile } from "@/features/auth/types";
 import type { Appointment, AppointmentInput, PaymentStatus } from "@/types/appointment";

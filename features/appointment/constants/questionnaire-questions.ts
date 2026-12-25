@@ -1,4 +1,4 @@
-import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireQuestion } from "@/types/questionnaire";
 
 /** The starting questions of er_questions (core, symptoms, ready). */
 export const QUESTIONNAIRE_QUESTIONS: QuestionnaireQuestion[] = [

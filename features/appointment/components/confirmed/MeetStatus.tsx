@@ -2,20 +2,10 @@
 
 import { Check, Copy, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useShowToast } from "@/hooks/useShowToast";
+import { copyText } from "@/utils/copyText";
 
-// The confirmed panel: the Google Meet link, to open or copy. The link is a placeholder for now.
+// The confirmed panel: the Google Meet link, to open or copy.
 export function MeetStatus({ link }: { link: string }) {
-  const showToast = useShowToast();
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(link);
-      showToast({ title: "Meet link copied", type: "success" });
-    } catch {
-      showToast({ title: "Could not copy the link", description: "Select it and copy it by hand.", type: "error" });
-    }
-  }
 
   return (
     <div className="text-center">
@@ -32,7 +22,7 @@ export function MeetStatus({ link }: { link: string }) {
           <Video className="size-4" />
           Open Google Meet
         </Button>
-        <Button size="lg" variant="outline" onClick={copy}>
+        <Button size="lg" variant="outline" onClick={() => copyText(link, "Meet link copied")}>
           <Copy className="size-4" />
           Copy link
         </Button>

@@ -3,9 +3,8 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { MailCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { SubmitButton } from "@/components/shared/form/SubmitButton";
+import { TextField } from "@/components/shared/form/TextField";
 import { AuthCard, AuthError } from "@/features/auth/components/AuthCard";
 import { requestPasswordResetAction } from "@/features/auth/services/passwordActions";
 import { ADMIN_ROUTES } from "@/constants/routes";
@@ -24,14 +23,11 @@ export function ForgotPasswordForm() {
         </div>
       ) : (
         <form action={formAction} className="mt-6 grid gap-4">
-          <div className="grid gap-2">
-            <Label htmlFor="reset-email">Email</Label>
-            <Input id="reset-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
-          </div>
+          <TextField id="reset-email" label="Email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
           {state && "error" in state ? <AuthError message={state.error} /> : null}
-          <Button type="submit" size="lg" disabled={pending} className="mt-2 w-full">
-            {pending ? "Sending link…" : "Send reset link"}
-          </Button>
+          <SubmitButton size="lg" className="mt-2 w-full" pending={pending} pendingLabel="Sending link…">
+            Send reset link
+          </SubmitButton>
         </form>
       )}
       <p className="mt-4 text-center text-sm text-muted-foreground">

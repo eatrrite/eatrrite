@@ -12,7 +12,7 @@ export async function FounderBadge({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "inline-flex w-fit max-w-[min(calc(100%-1.5rem),17.5rem)] items-center gap-2.5 rounded-xl border border-accent/50 bg-beige py-2 pr-3 pl-2 shadow-[0_12px_28px_-14px_rgba(1,78,78,0.35)] sm:max-w-[19rem] sm:gap-3 sm:rounded-2xl sm:py-2.5 sm:pr-3.5 sm:pl-2.5",
+        "inline-flex w-fit max-w-[min(calc(100%-1.5rem),17.5rem)] items-center gap-2.5 rounded-xl border border-accent/50 bg-beige py-2 pr-3 pl-2 shadow-seal sm:max-w-[19rem] sm:gap-3 sm:rounded-2xl sm:py-2.5 sm:pr-3.5 sm:pl-2.5",
         className,
       )}
     >

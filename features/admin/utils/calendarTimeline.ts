@@ -5,7 +5,9 @@ import {
   CALENDAR_TIMELINE_EDGE_PAD_PX,
 } from "@/features/admin/constants/calendar";
 import type { BlockLayout } from "@/features/admin/types/calendar";
-import { formatTimeLabel } from "@/features/admin/utils/dates";
+import { twoDigits } from "@/utils/twoDigits";
+import { formatTime } from "@/utils/dateTime";
+
 
 // The week and day timelines: hour marks, heights and where each appointment sits.
 
@@ -22,7 +24,7 @@ export function parseTimeToMinutes(time: string): number | null {
 export function minutesToTimeValue(totalMinutes: number): string {
   const minutes = Math.max(0, totalMinutes);
   const hour = Math.floor(minutes / 60) % 24;
-  return `${String(hour).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+  return `${twoDigits(hour)}:${twoDigits(minutes % 60)}`;
 }
 
 /** When the call ends. `meetingMinutes` is the call length from the booking settings. */
@@ -34,7 +36,7 @@ export function appointmentEndTime(startTime: string, meetingMinutes: number): s
 
 /** "11:30 AM - 12:00 PM": the call itself. */
 export function formatTimeRange(startTime: string, meetingMinutes: number): string {
-  return `${formatTimeLabel(startTime)} - ${formatTimeLabel(appointmentEndTime(startTime, meetingMinutes))}`;
+  return `${formatTime(startTime)} - ${formatTime(appointmentEndTime(startTime, meetingMinutes))}`;
 }
 
 /** The hours on the gutter, first to last. */

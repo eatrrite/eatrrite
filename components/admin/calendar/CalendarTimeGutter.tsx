@@ -2,7 +2,9 @@
 
 import { CALENDAR_HOUR_HEIGHT_PX, CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/features/admin/constants/calendar";
 import { calendarHourMarks } from "@/features/admin/utils/calendarTimeline";
-import { formatTimeLabel } from "@/features/admin/utils/dates";
+import { twoDigits } from "@/utils/twoDigits";
+import { formatTime } from "@/utils/dateTime";
+
 
 export function CalendarTimeGutter() {
   const hours = calendarHourMarks();
@@ -17,7 +19,7 @@ export function CalendarTimeGutter() {
             top: CALENDAR_TIMELINE_EDGE_PAD_PX + index * CALENDAR_HOUR_HEIGHT_PX,
           }}
         >
-          {formatTimeLabel(`${String(hour).padStart(2, "0")}:00`)}
+          {formatTime(`${twoDigits(hour)}:00`)}
         </p>
       ))}
     </div>

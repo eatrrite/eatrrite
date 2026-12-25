@@ -5,7 +5,7 @@ import { db } from "@/services/database";
 import type { Todo } from "@/features/admin/types/todos";
 import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
 import { cleanText } from "@/utils/validate";
-import { isValidDate } from "@/features/appointment/utils/time";
+import { isValidDate } from "@/utils/dateTime";
 
 const MAX_LABEL = 200;
 

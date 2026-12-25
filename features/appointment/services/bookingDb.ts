@@ -2,7 +2,7 @@ import "server-only";
 import type { BookingInput } from "@/features/appointment/types/booking";
 import type { BookingSettings, OccupiedSlot, SlotSource } from "@/features/appointment/types/slots";
 import { getBookingSettings, getWeeklyHours } from "@/features/appointment/services/bookingConfig";
-import { addDays, todayIst } from "@/features/appointment/utils/time";
+import { addDays, todayIst } from "@/utils/dateTime";
 import { db } from "@/services/database";
 
 // Every step that takes a slot waits for this database lock first, so two visitors can never pass

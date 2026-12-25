@@ -1,13 +1,13 @@
 "use client";
 
-import { AppointmentChoiceQuestion, isChoiceQuestion } from "@/components/admin/appointments/AppointmentChoiceQuestion";
-import { QuestionLabel } from "@/components/admin/forms/QuestionLabel";
+import { ChoiceQuestion, isChoiceQuestion } from "@/features/appointment/components/questionnaire/ChoiceQuestion";
+import { QuestionLabel } from "@/features/appointment/components/questionnaire/QuestionLabel";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import type { QuestionnaireAnswerValue, QuestionnaireAnswers, QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireAnswerValue, QuestionnaireAnswers, QuestionnaireQuestion } from "@/types/questionnaire";
 import { answerForKey, setAnswerForKey } from "@/features/appointment/utils/questionnaire";
 
-type AppointmentQuestionFieldProps = {
+type QuestionFieldProps = {
   question: QuestionnaireQuestion;
   number: number;
   answers: QuestionnaireAnswers;
@@ -22,7 +22,7 @@ function answerList(answer: QuestionnaireAnswerValue | undefined): string[] {
 }
 
 // One numbered question: picked options, a number, long text or short text.
-export function AppointmentQuestionField({ question, number, answers, onChange }: AppointmentQuestionFieldProps) {
+export function QuestionField({ question, number, answers, onChange }: QuestionFieldProps) {
   const id = `q-${question.key}`;
   const answer = answerForKey(answers, question.key);
   const text = typeof answer === "string" ? answer : "";
@@ -30,7 +30,7 @@ export function AppointmentQuestionField({ question, number, answers, onChange }
 
   if (isChoiceQuestion(question)) {
     const label = <QuestionLabel number={number} text={question.label} required={question.required} />;
-    return <AppointmentChoiceQuestion question={question} label={label} text={text} list={answerList(answer)} onSet={set} />;
+    return <ChoiceQuestion question={question} label={label} text={text} list={answerList(answer)} onSet={set} />;
   }
 
   const label = <QuestionLabel number={number} text={question.label} required={question.required} htmlFor={id} />;

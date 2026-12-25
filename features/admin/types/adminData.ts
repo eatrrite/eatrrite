@@ -1,4 +1,4 @@
-import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireQuestion } from "@/types/questionnaire";
 import type { BookingSettings, OccupiedSlot } from "@/features/appointment/types/slots";
 import type { Profile } from "@/features/auth/types";
 import type { Todo } from "@/features/admin/types/todos";

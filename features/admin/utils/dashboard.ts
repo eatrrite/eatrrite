@@ -1,6 +1,6 @@
 import { format, parseISO } from "date-fns";
 import type { AppointmentTrendPoint, DashboardAppointment, DashboardAppointmentStatus, RecentLeadRow } from "@/features/admin/types/dashboard";
-import { addDays, displayDate } from "@/features/appointment/utils/time";
+import { addDays, formatDate } from "@/utils/dateTime";
 import type { Appointment, AppointmentStatus } from "@/types/appointment";
 import type { Lead } from "@/types/lead";
 
@@ -48,6 +48,6 @@ export function appointmentTrend(appointments: Appointment[], today: string, day
   return Array.from({ length: days }, (_, index) => {
     const date = addDays(today, index - days + 1);
     const count = appointments.filter((item) => item.date === date && item.status !== "cancelled").length;
-    return { date, label: displayDate(date).replace(/^\w+, /, ""), count };
+    return { date, label: formatDate(date).replace(/^\w+, /, ""), count };
   });
 }

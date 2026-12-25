@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { programPath } from "@/constants/routes";
+import { twoDigits } from "@/utils/twoDigits";
 
 type Program = { slug: string; short: string; image: string; imageAlt: string; summary: string };
 
@@ -13,7 +14,7 @@ export function ProgramTile({ program, index, linkLabel = "Learn More" }: { prog
         <Image src={program.image} alt={program.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <span className="text-xs text-muted-foreground tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+        <span className="text-xs text-muted-foreground tabular-nums">{twoDigits(index + 1)}</span>
         <h3 className="m-0 font-heading text-lg leading-snug font-bold text-ink">{program.short}</h3>
         <p className="m-0 flex-1 text-sm leading-relaxed text-text">{program.summary}</p>
         <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">

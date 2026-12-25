@@ -1,4 +1,4 @@
-import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireQuestion } from "@/types/questionnaire";
 import { applyLeadToQuestionnaire, isAdminQuestionnaireComplete } from "@/features/appointment/utils/questionnaire";
 import type { Appointment, AppointmentInput } from "@/types/appointment";
 import type { Lead } from "@/types/lead";

@@ -7,8 +7,8 @@ import { CalendarCheck, CalendarDays, Clock3, Leaf, Salad, Sprout } from "lucide
 import { HeroMotion } from "@/components/motion/HeroMotion";
 import { DashboardFiltersBar } from "@/components/admin/dashboard/DashboardFiltersBar";
 import { useAdminProfile } from "@/features/admin/hooks/useAdminProfile";
-import { adminNow, formatTimeLabel } from "@/features/admin/utils/dates";
-import { nowIst } from "@/features/appointment/utils/time";
+import { adminNow } from "@/features/admin/utils/dates";
+import { nowIst, formatTime, toMinutes } from "@/utils/dateTime";
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 import type { DashboardFilters } from "@/features/admin/types/dashboard";
 
@@ -23,8 +23,6 @@ function greetingForHour(hour: number) {
   return "Good Evening,";
 }
 
-const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
-
 // Today at a glance: consultations booked today and the next one still to come.
 function useToday() {
   const appointments = useAdminStore((s) => s.appointments);
@@ -35,7 +33,7 @@ function useToday() {
       .filter((item) => item.status === "upcoming" && toMinutes(item.time) >= minutes)
       .sort((a, b) => a.time.localeCompare(b.time))[0];
     const label = parseISO(`${date}T00:00:00`).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
-    return { count: today.length, next: next ? formatTimeLabel(next.time) : null, label };
+    return { count: today.length, next: next ? formatTime(next.time) : null, label };
   }, [appointments]);
 }
 
@@ -56,7 +54,7 @@ export function DashboardPageHeader({ filters, onChange }: DashboardPageHeaderPr
   return (
     <div className="space-y-5">
       <HeroMotion delay={0.05}>
-        <section className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-primary to-primary-dark px-6 py-7 text-white shadow-[0_28px_60px_-32px_rgba(1,54,54,0.85)] sm:px-9 sm:py-9">
+        <section className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-primary to-primary-dark px-6 py-7 text-white shadow-admin-hero sm:px-9 sm:py-9">
           <div aria-hidden className="absolute -top-24 -right-16 -z-10 size-72 rounded-full bg-accent/20 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 hidden sm:block">
             {DRIFT.map(({ Icon, className, rotate }, index) => (

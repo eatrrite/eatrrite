@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import type { ConfirmedBooking as Booking } from "@/features/appointment/services/questionnaireDb";
-import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireQuestion } from "@/types/questionnaire";
 import { ConfirmedSummary } from "./ConfirmedSummary";
 import { MeetStatus } from "./MeetStatus";
 import { QuestionnaireForm } from "./QuestionnaireForm";

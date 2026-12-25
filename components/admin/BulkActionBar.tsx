@@ -41,7 +41,7 @@ export function BulkActionBar({ count, noun, onClear, children }: BulkActionBarP
           animate={{ opacity: 1, y: 0, x: "-50%", scale: 1 }}
           exit={{ opacity: 0, y: 24, x: "-50%", scale: 0.97 }}
           transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.8 }}
-          className="fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-xl flex-col gap-2 rounded-2xl border border-border bg-card/95 py-2.5 pr-2.5 pl-3 text-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-3 shadow-[0_12px_40px_-12px_rgba(1,78,78,0.35)] backdrop-blur-md sm:bottom-8"
+          className="fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-xl flex-col gap-2 rounded-2xl border border-border bg-card/95 py-2.5 pr-2.5 pl-3 text-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-3 shadow-toolbar backdrop-blur-md sm:bottom-8"
         >
           <div className="flex min-w-0 items-center gap-2.5">
             <Button

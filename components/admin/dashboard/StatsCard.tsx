@@ -16,7 +16,7 @@ export function StatsCard({ card }: StatsCardProps) {
   const trendText = card.trendPercent === null ? null : `${trendUp ? "+" : ""}${card.trendPercent}%`;
 
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-border/80 bg-card p-4 shadow-[0_14px_40px_-28px_rgba(1,78,78,0.35)] transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_22px_46px_-26px_rgba(1,78,78,0.45)] sm:p-5">
+    <article className="group relative overflow-hidden rounded-2xl border border-border/80 bg-card p-4 shadow-panel transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_22px_46px_-26px_rgba(1,78,78,0.45)] sm:p-5">
       <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100" />
       <Icon aria-hidden strokeWidth={1.2} className="pointer-events-none absolute -right-4 -bottom-5 size-24 text-primary/[0.05] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
 

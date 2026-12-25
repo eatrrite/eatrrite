@@ -2,7 +2,7 @@ import "server-only";
 import { getBookingSettings, getQuestions } from "@/features/appointment/services/bookingConfig";
 import { createMeetLink } from "@/features/appointment/services/meetLink";
 import { getBookedSlot, saveAnswers } from "@/features/appointment/services/questionnaireDb";
-import type { QuestionnaireInput } from "@/features/appointment/types/questionnaire";
+import type { QuestionnaireInput } from "@/types/questionnaire";
 import { checkQuestionnaire } from "@/features/appointment/utils/questionnaire";
 import { UserError } from "@/utils/actionResult";
 import { isUuid } from "@/utils/validate";

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useHeroSlide } from "@/components/home/hero/HeroSlideContext";
 import { cn } from "cn";
+import { twoDigits } from "@/utils/twoDigits";
 
 const SWIPE_PX = 40;
 
@@ -98,10 +99,10 @@ export function HeroSlides({ slides }: { slides: HeroSlideImage[] }) {
           className="py-1 font-heading text-xs text-white/85 tabular-nums"
         >
           <span className="font-bold text-accent">
-            {String(active + 1).padStart(2, "0")}
+            {twoDigits(active + 1)}
           </span>
           <span className="mx-0.5 text-white/40">/</span>
-          {String(slides.length).padStart(2, "0")}
+          {twoDigits(slides.length)}
         </span>
         <button
           type="button"

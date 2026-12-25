@@ -1,5 +1,5 @@
 import { addTodoAction, deleteTodoAction, setTodoDoneAction, updateTodoAction } from "@/features/admin/services/todoActions";
-import { todayIst } from "@/features/appointment/utils/time";
+import { todayIst } from "@/utils/dateTime";
 import { saveOrRevert } from "@/features/admin/stores/saveOrRevert";
 import type { Todo, TodoInput } from "@/features/admin/types/todos";
 

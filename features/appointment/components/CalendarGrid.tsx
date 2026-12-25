@@ -1,10 +1,10 @@
 "use client";
 
 import { cn } from "cn";
-import { todayIst } from "@/features/appointment/utils/time";
+import { todayIst } from "@/utils/dateTime";
+import { twoDigits } from "@/utils/twoDigits";
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-const pad = (n: number) => String(n).padStart(2, "0");
 
 // One month of days. A day is enabled when it has at least one open slot.
 export function CalendarGrid({
@@ -34,7 +34,7 @@ export function CalendarGrid({
       <div className="grid grid-cols-7 gap-1.5">
         {Array.from({ length: blanks }, (_, i) => <span key={`blank-${i}`} />)}
         {Array.from({ length: days }, (_, i) => {
-          const date = `${year}-${pad(month + 1)}-${pad(i + 1)}`;
+          const date = `${year}-${twoDigits(month + 1)}-${twoDigits(i + 1)}`;
           const usable = (open[date]?.length ?? 0) > 0;
           const isSelected = date === selected;
           return (

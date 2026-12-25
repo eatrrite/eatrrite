@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { BlurIn } from "@/components/motion/BlurIn";
+import { twoDigits } from "@/utils/twoDigits";
 
 // Eyebrow, optional italic accent, title, lead and a large faded count, each
 // revealed one after another. Copies the reference design section headings. Gold from the
@@ -50,7 +51,7 @@ export function SectionIntro({
       {count ? (
         <BlurIn delay={0.2}>
           <p className="mt-5 mb-0 font-heading text-5xl leading-none font-bold text-accent/45 tabular-nums sm:text-6xl">
-            {String(count).padStart(2, "0")}
+            {twoDigits(count)}
           </p>
         </BlurIn>
       ) : null}
