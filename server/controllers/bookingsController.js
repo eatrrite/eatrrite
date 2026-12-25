@@ -107,7 +107,7 @@ export async function submitQuestionnaire(req, res) {
     return res.status(500).json({ error: "We could not create your Google Meet link. Please submit again in a moment." });
   }
 
-  const isFirstSubmit = await saveAnswers(id, profile, meetLink);
+  const isFirstSubmit = await saveAnswers(id, booking, profile, meetLink);
   if (!isFirstSubmit) {
     const saved = await getBookedAppointment(id);
     return res.json({ meetLink: saved?.meetLink ?? meetLink });
