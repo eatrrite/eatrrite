@@ -1,41 +1,65 @@
 "use client";
 
-import { useMemo } from "react";
-import { CalendarDayDetailsPanel } from "@/components/admin/calendar/CalendarDayDetailsPanel";
-import { useAdminStore } from "@/features/admin/stores/useAdminStore";
-import type { Appointment, AppointmentInput } from "@/types/appointment";
+import { format } from "date-fns";
+import { Plus } from "lucide-react";
+import { CalendarDayAppointmentCard } from "@/components/admin/calendar/CalendarDayAppointmentCard";
+import { CalendarDayHiddenSlots } from "@/components/admin/calendar/CalendarDayHiddenSlots";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { Button } from "@/components/ui/button";
+import type { BookingConfig } from "@/features/admin/types/appointments";
+import { appointmentsOnDate } from "@/features/admin/utils/calendar";
 import { toDateValue } from "@/features/admin/utils/dates";
+import type { OccupiedSlot } from "@/features/appointment/types/slots";
+import { adminSlotTimes } from "@/features/appointment/utils/appointmentSlots";
+import type { Appointment } from "@/types/appointment";
+import { plural } from "@/utils/plural";
 
 type CalendarDayDetailsProps = {
-  selectedDate: Date;
-  leadName: (leadId: string) => string;
+  date: Date;
+  appointments: Appointment[];
+  hiddenSlots: OccupiedSlot[];
+  config: BookingConfig;
   canAdd: boolean;
-  onAdd: (defaults?: Partial<AppointmentInput>) => void;
-  onOpenAppointment: (appointment: Appointment) => void;
+  onAdd: () => void;
+  onOpen: (appointment: Appointment) => void;
 };
 
-export function CalendarDayDetails({
-  selectedDate,
-  leadName,
-  canAdd,
-  onAdd,
-  onOpenAppointment,
-}: CalendarDayDetailsProps) {
-  const appointments = useAdminStore((s) => s.appointments);
-  const selectedKey = toDateValue(selectedDate);
-  const dayItems = useMemo(
-    () => appointments.filter((item) => item.date === selectedKey),
-    [appointments, selectedKey],
-  );
+// The chosen day: its website slots and its appointments in time order.
+export function CalendarDayDetails({ date, appointments, hiddenSlots, config, canAdd, onAdd, onOpen }: CalendarDayDetailsProps) {
+  const dateKey = toDateValue(date);
+  const dayItems = appointmentsOnDate(appointments, date).sort((a, b) => a.time.localeCompare(b.time));
+  const hiddenTimes = hiddenSlots.filter((slot) => slot.date === dateKey).map((slot) => slot.time);
 
   return (
-    <CalendarDayDetailsPanel
-      selectedDate={selectedDate}
-      appointments={dayItems}
-      leadName={leadName}
-      canAdd={canAdd}
-      onAdd={() => onAdd()}
-      onOpenAppointment={onOpenAppointment}
-    />
+    <div className="flex min-h-0 flex-1 flex-col">
+      {/* Teal band with the chosen day, like the website's banners. */}
+      <div className="relative -mx-4 -mt-4 flex shrink-0 items-center justify-between gap-3 overflow-hidden bg-linear-to-br from-primary to-primary-dark px-4 py-4 text-white sm:-mx-5 sm:-mt-5 sm:px-5">
+        <div aria-hidden className="absolute -top-10 -right-6 size-32 rounded-full bg-accent/20 blur-2xl" />
+        <div className="relative min-w-0">
+          <p className="m-0 type-eyebrow text-lg text-accent">{format(date, "EEEE")}</p>
+          <p className="truncate font-heading text-lg font-bold text-white">{format(date, "d MMMM yyyy")}</p>
+          <p className="mt-0.5 text-sm text-white/75">{dayItems.length === 0 ? "No appointments" : plural(dayItems.length, "appointment")}</p>
+        </div>
+        <Button type="button" variant="accent" size="sm" className="relative shrink-0 gap-1.5" disabled={!canAdd} onClick={onAdd}>
+          <Plus className="size-3.5" />
+          <span className="sm:hidden">Add</span>
+          <span className="hidden sm:inline">Add Appointment</span>
+        </Button>
+      </div>
+
+      <CalendarDayHiddenSlots date={dateKey} times={adminSlotTimes(dateKey, config.days, appointments, config.settings)} hiddenTimes={hiddenTimes} />
+
+      <div className="mt-4 flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto">
+        {dayItems.length === 0 ? (
+          <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-border bg-beige/40 px-4">
+            <EmptyState size="sm" image="appointments" title="Nothing booked this day" description="Add an appointment to get started." />
+          </div>
+        ) : (
+          dayItems.map((item) => (
+            <CalendarDayAppointmentCard key={item.id} appointment={item} meetingMinutes={config.settings.meetingMinutes} onOpen={() => onOpen(item)} />
+          ))
+        )}
+      </div>
+    </div>
   );
 }

@@ -7,7 +7,6 @@ import { cn } from "cn";
 // filtered stays visible. It pins to the top edge of the admin's scrolling <main> (-top-6 cancels
 // main's py-6) and runs edge to edge (the negative margins cancel main's side padding). The
 // frosted background shows only once it is pinned, so the page looks unchanged before scrolling.
-// useDetailsPanel reads data-sticky-toolbar to keep the details card below it.
 export function StickyToolbar({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [stuck, setStuck] = useState(false);
@@ -25,7 +24,6 @@ export function StickyToolbar({ children }: { children: React.ReactNode }) {
   return (
     <div
       ref={ref}
-      data-sticky-toolbar=""
       className={cn(
         "sticky -top-6 z-20 -mx-4 -mt-3 border-b px-4 pt-3 pb-2 transition-[background-color,border-color,box-shadow] duration-200 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8",
         stuck

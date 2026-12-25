@@ -1,5 +1,4 @@
 import "server-only";
-import type { QuestionnaireAnswers } from "@/types/questionnaire";
 import type { Appointment, AppointmentStatus, PaymentStatus } from "@/types/appointment";
 import type { Lead, LeadGender } from "@/types/lead";
 import type { Todo } from "@/features/admin/types/todos";
@@ -18,6 +17,7 @@ export type LeadRow = {
   gender: LeadGender | null;
   profession: string | null;
   address: string | null;
+  appointment_count: number;
   created_at: Date;
   updated_at: Date;
 };
@@ -31,6 +31,7 @@ export const toLead = (row: LeadRow): Lead => ({
   gender: optional(row.gender),
   profession: optional(row.profession),
   address: optional(row.address),
+  appointmentCount: row.appointment_count,
   createdAt: iso(row.created_at),
   updatedAt: iso(row.updated_at),
 });
@@ -38,6 +39,7 @@ export const toLead = (row: LeadRow): Lead => ({
 export type AppointmentRow = {
   id: string;
   lead_id: string;
+  lead_name: string;
   date: string;
   time: string;
   service: string;
@@ -47,7 +49,7 @@ export type AppointmentRow = {
   payment_id: string | null;
   payment_status: PaymentStatus;
   paid_at: Date | null;
-  questionnaire: QuestionnaireAnswers;
+  answered: boolean;
   created_at: Date;
   updated_at: Date;
 };
@@ -55,6 +57,7 @@ export type AppointmentRow = {
 export const toAppointment = (row: AppointmentRow): Appointment => ({
   id: row.id,
   leadId: row.lead_id,
+  leadName: row.lead_name,
   date: row.date,
   time: row.time,
   service: row.service,
@@ -64,7 +67,7 @@ export const toAppointment = (row: AppointmentRow): Appointment => ({
   paymentId: optional(row.payment_id),
   paymentStatus: row.payment_status,
   paidAt: row.paid_at ? iso(row.paid_at) : undefined,
-  questionnaire: row.questionnaire ?? [],
+  answered: row.answered,
   createdAt: iso(row.created_at),
   updatedAt: iso(row.updated_at),
 });

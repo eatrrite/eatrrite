@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ADMIN_ROUTES } from "@/constants/routes";
 import { ArrowRight, CalendarDays, Clock3, Link2, Users } from "lucide-react";

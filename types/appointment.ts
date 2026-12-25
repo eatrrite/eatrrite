@@ -1,6 +1,5 @@
-import type { QuestionnaireAnswers } from "@/types/questionnaire";
-
-// One consultation, as the booking flow saves it and the admin shows and edits it (er_appointments).
+// One consultation as the admin lists it (er_appointments with the lead's name). The questionnaire
+// answers are not here: they are health details, loaded only when one appointment is opened.
 
 export type AppointmentStatus = "upcoming" | "completed" | "not-attended" | "cancelled";
 
@@ -10,6 +9,7 @@ export type PaymentStatus = "paid" | "due" | "refunded";
 export type Appointment = {
   id: string;
   leadId: string;
+  leadName: string;
   date: string;
   time: string;
   service: string;
@@ -22,9 +22,11 @@ export type Appointment = {
   paymentStatus: PaymentStatus;
   /** When the fee was received (paid_at). Places revenue in the dashboard's date range. */
   paidAt?: string;
-  questionnaire: QuestionnaireAnswers;
+  /** The questionnaire is filled in. */
+  answered: boolean;
   createdAt: string;
   updatedAt: string;
 };
 
-export type AppointmentInput = Omit<Appointment, "id" | "createdAt" | "updatedAt">;
+/** What the admin's appointment form saves. */
+export type AppointmentInput = Pick<Appointment, "leadId" | "date" | "time" | "service" | "status" | "notes" | "paymentStatus">;

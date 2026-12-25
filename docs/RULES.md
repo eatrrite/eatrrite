@@ -26,7 +26,7 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `components/ui/` | shadcn components |
 | `components/shared/form/` | `TextField`, `TextAreaField`, `SelectField`, `SubmitButton`: every form uses these |
 | `components/admin/` | Admin panel, by page (`components/admin/calendar/`) |
-| `features/<feature>/` | Everything one feature needs: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `stores/`, `messages/`. Today: `appointment/`, `contact/`, `auth/`, `admin/` (all admin logic, `useAdminStore`), `blog/`, `cms/` |
+| `features/<feature>/` | Everything one feature needs: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `messages/`. Today: `appointment/`, `contact/`, `auth/`, `admin/` (all admin logic), `blog/`, `cms/` |
 | `emails/` | The shared email look; each message lives in its feature's `messages/` folder |
 | `constants/<page>/` | Copy for one page: the fallback for Cosmic |
 | `constants/` | Brand manifest, motion values, and the address maps: `routes.ts` (every page: `ROUTES`, `ADMIN_ROUTES`, `adminAppointmentPath(id)`), `api.ts` (every API route: `API_URL.slots.url`, `API_URL.slots.method`), `admin/nav.ts` (the admin sidebar) |
@@ -42,7 +42,7 @@ New feature code goes in `features/<feature>/`. Import it with `@/features/<feat
 
 ## Naming
 
-No clinic, dental or other-brand wording in names, files, comments or text. The business is Eat Rrite: it has leads, appointments and consultations. The store is `useAdminStore`.
+No clinic, dental or other-brand wording in names, files, comments or text. The business is Eat Rrite: it has leads, appointments and consultations.
 
 | Item | Style | Example |
 | --- | --- | --- |
@@ -68,6 +68,15 @@ No clinic, dental or other-brand wording in names, files, comments or text. The 
 - Brand name, contact details and links come from `constants/brand.ts`. WhatsApp links come from `constants/whatsapp.ts` (pre-filled per page, never health details).
 - Every public page sets its metadata with `pageMetadata()` (`utils/seo.ts`): brief title, description, canonical and share preview. Inner pages pass `path` to `PageBanner` for breadcrumb data.
 - Old addresses redirect only through `config/redirects.ts` (301). Link with `ROUTES` or `ADMIN_ROUTES` and call the API with `API_URL`; never type an address by hand or link an old one. Only the `proxy.ts` matcher and the old addresses in `config/redirects.ts` are written out.
+
+## Admin pages
+
+- Each page in `app/admin/(panel)/` is a server component: `requireAdmin()`, load only what it shows (`adminQueries.ts`), pass it to one page component such as `LeadsPage`.
+- That page component holds what is open (`creating`, `editing`, `deleting`) and renders the dialog only while it is open.
+- `XFormDialog` and `DeleteXDialog` call their own server action through `useAdminSave`, which shows the toasts, and close only after a real save.
+- Server actions check the session, save, then call `refresh()`, which reloads the page's data. There is no client store.
+- `DataTable` draws only the frame; `XTableRow` writes its own cells.
+- Questionnaire answers are health details: lists carry only `answered`, and `getQuestionnaireAction` loads the answers of the one appointment that is open.
 
 ## Database
 

@@ -30,9 +30,6 @@ export function formatDateLabel(value: string): string {
   return format(date, "MMMM do yyyy");
 }
 
-/** Every half hour of the day as "HH:mm", for the time pickers. */
-export const HALF_HOUR_SLOTS: string[] = Array.from({ length: 48 }, (_, index) => toTime(index * 30));
-
 /**
  * True when the day falls inside the picked range (whole days, both ends included). No range
  * picked: always true. Takes a date ("2026-11-19") or a timestamp.

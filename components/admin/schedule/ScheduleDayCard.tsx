@@ -5,28 +5,18 @@ import { ScheduleTimeSlotRow } from "@/components/admin/schedule/ScheduleTimeSlo
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { WEEKDAY_LABELS } from "@/features/admin/constants/schedule";
-import type { DaySchedule, ScheduleTimeSlot } from "@/types/schedule";
-import { slotProblems, openHours } from "@/features/admin/utils/schedule";
+import type { DaySchedule } from "@/types/schedule";
+import { addWindow, changeWindow, openHours, removeWindow, setDayOpen, slotProblems } from "@/features/admin/utils/schedule";
 import { cn } from "cn";
 
 type ScheduleDayCardProps = {
   day: DaySchedule;
-  onToggle: (isOpen: boolean) => void;
-  onAddSlot: () => void;
-  onChangeSlot: (
-    slotId: string,
-    patch: Partial<Omit<ScheduleTimeSlot, "id">>,
-  ) => void;
-  onRemoveSlot: (slotId: string) => void;
+  /** The day with one change made to it. */
+  onChange: (changed: DaySchedule) => void;
 };
 
-export function ScheduleDayCard({
-  day,
-  onToggle,
-  onAddSlot,
-  onChangeSlot,
-  onRemoveSlot,
-}: ScheduleDayCardProps) {
+// One weekday: open or closed, and its working windows.
+export function ScheduleDayCard({ day, onChange }: ScheduleDayCardProps) {
   const label = WEEKDAY_LABELS[day.day];
   const hours = day.isOpen ? openHours(day.slots) : null;
   const problems = day.isOpen ? slotProblems(day.slots) : {};
@@ -73,7 +63,7 @@ export function ScheduleDayCard({
         </div>
         <Switch
           checked={day.isOpen}
-          onCheckedChange={onToggle}
+          onCheckedChange={(isOpen) => onChange(setDayOpen(day, isOpen))}
           aria-label={`${label} open`}
         />
       </div>
@@ -84,12 +74,11 @@ export function ScheduleDayCard({
             day.slots.map((slot) => (
               <ScheduleTimeSlotRow
                 key={slot.id}
-                day={day.day}
                 slot={slot}
                 canRemove={day.slots.length > 1}
                 problem={problems[slot.id]}
-                onChange={onChangeSlot}
-                onRemove={onRemoveSlot}
+                onChange={(changes) => onChange(changeWindow(day, slot.id, changes))}
+                onRemove={() => onChange(removeWindow(day, slot.id))}
               />
             ))
           ) : (
@@ -106,7 +95,7 @@ export function ScheduleDayCard({
           size="sm"
           className="shrink-0 gap-1.5 self-start"
           disabled={!day.isOpen}
-          onClick={onAddSlot}
+          onClick={() => onChange(addWindow(day))}
         >
           <Plus className="size-3.5" />
           Add Time Slot

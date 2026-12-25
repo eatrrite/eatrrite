@@ -1,66 +1,25 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { HeroMotion } from "@/components/motion/HeroMotion";
-import { cn } from "cn";
 
 type AdminPageHeaderProps = {
-  eyebrow?: string;
-  title: ReactNode;
-  description?: ReactNode;
+  eyebrow: string;
+  title: string;
+  description: string;
+  /** An "Add …" button or a note, right of the title on wide screens. */
   children?: ReactNode;
-  /**
-   * The actions are small (a button or two): put them right of the title from md up, instead of
-   * from xl up as for wider content such as the Schedule page's note.
-   */
-  compactActions?: boolean;
 };
 
-/** Shared admin page title row; pass actions (an "Add …" button, a note) as `children`. */
-export function AdminPageHeader({
-  eyebrow,
-  title,
-  description,
-  children,
-  compactActions = false,
-}: AdminPageHeaderProps) {
+// The title row of an admin page.
+export function AdminPageHeader({ eyebrow, title, description, children }: AdminPageHeaderProps) {
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-4",
-        compactActions ? "md:flex-row md:items-end md:justify-between" : "xl:flex-row xl:items-end xl:justify-between",
-      )}
-    >
+    <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div className="min-w-0">
-        {eyebrow ? (
-          <HeroMotion delay={0.05}>
-            <p className="type-eyebrow">
-              {eyebrow}
-            </p>
-          </HeroMotion>
-        ) : null}
-        <HeroMotion delay={eyebrow ? 0.18 : 0.05}>
-          <h2 className="mt-1 font-heading text-[1.75rem] leading-tight font-bold tracking-tight text-ink sm:text-[2.15rem]">
-            {title}
-          </h2>
-        </HeroMotion>
+        <p className="type-eyebrow">{eyebrow}</p>
+        <h2 className="mt-1 font-heading text-[1.75rem] leading-tight font-bold tracking-tight text-ink sm:text-[2.15rem]">{title}</h2>
         {/* The gold rule the website and emails put under a heading. */}
-        <HeroMotion delay={eyebrow ? 0.24 : 0.1}>
-          <span aria-hidden className="mt-3 block h-[3px] w-12 rounded-full bg-accent" />
-        </HeroMotion>
-        {description ? (
-          <HeroMotion delay={0.28}>
-            <div className="mt-2 max-w-2xl text-muted-foreground">
-              {description}
-            </div>
-          </HeroMotion>
-        ) : null}
+        <span aria-hidden className="mt-3 block h-[3px] w-12 rounded-full bg-accent" />
+        <p className="mt-2 mb-0 max-w-2xl text-muted-foreground">{description}</p>
       </div>
-      {children ? (
-        <HeroMotion delay={0.28} className={cn("w-full shrink-0", compactActions ? "md:w-auto" : "xl:w-auto")}>
-          {children}
-        </HeroMotion>
-      ) : null}
+      {children ? <div className="w-full shrink-0 md:w-auto">{children}</div> : null}
     </div>
   );
 }

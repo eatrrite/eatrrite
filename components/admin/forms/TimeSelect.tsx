@@ -8,7 +8,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { HALF_HOUR_SLOTS } from "@/features/admin/utils/dates";
 import { formatTime } from "@/utils/dateTime";
 
 type TimeSelectProps = {
@@ -17,8 +16,8 @@ type TimeSelectProps = {
   disabled?: boolean;
   id?: string;
   placeholder?: string;
-  /** Times to offer. Defaults to every half hour. */
-  options?: readonly string[];
+  /** Times to offer. */
+  options: readonly string[];
 };
 
 export function TimeSelect({
@@ -27,7 +26,7 @@ export function TimeSelect({
   disabled,
   id,
   placeholder = "Select time",
-  options = HALF_HOUR_SLOTS,
+  options,
 }: TimeSelectProps) {
   return (
     <Select

@@ -1,11 +1,11 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { assertAdmin } from "@/features/auth/services/session";
 import { db } from "@/services/database";
-import type { Todo } from "@/features/admin/types/todos";
 import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
-import { cleanText } from "@/utils/validate";
-import { isValidDate } from "@/utils/dateTime";
+import { cleanText, isUuid } from "@/utils/validate";
+import { todayIst } from "@/utils/dateTime";
 
 const MAX_LABEL = 200;
 
@@ -16,13 +16,18 @@ function checkLabel(value: string): string {
   return label;
 }
 
-// The dashboard to-do list. Each action checks the session first.
-export async function addTodoAction(todo: Todo): Promise<ActionResult> {
+function checkId(id: string) {
+  if (!isUuid(id)) throw new UserError("This to-do could not be found.");
+}
+
+// The dashboard to-do list. Each action checks the session first; refresh() then reloads the page's data.
+
+// A new to-do belongs to the day it is added on (India time).
+export async function addTodoAction(label: string): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
-    const label = checkLabel(todo.label);
-    if (!isValidDate(todo.date)) throw new UserError("Choose a valid date.");
-    await db()`insert into er_todos (id, label, done, date) values (${todo.id}, ${label}, ${todo.done}, ${todo.date}::date)`;
+    await db()`insert into er_todos (label, date) values (${checkLabel(label)}, ${todayIst()}::date)`;
+    refresh();
     return {};
   }, "Could not add the to-do.");
 }
@@ -30,7 +35,9 @@ export async function addTodoAction(todo: Todo): Promise<ActionResult> {
 export async function updateTodoAction(id: string, label: string): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
+    checkId(id);
     await db()`update er_todos set label = ${checkLabel(label)} where id = ${id}`;
+    refresh();
     return {};
   }, "Could not update the to-do.");
 }
@@ -38,7 +45,9 @@ export async function updateTodoAction(id: string, label: string): Promise<Actio
 export async function setTodoDoneAction(id: string, done: boolean): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
+    checkId(id);
     await db()`update er_todos set done = ${done} where id = ${id}`;
+    refresh();
     return {};
   }, "Could not update the to-do.");
 }
@@ -46,7 +55,9 @@ export async function setTodoDoneAction(id: string, done: boolean): Promise<Acti
 export async function deleteTodoAction(id: string): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
+    checkId(id);
     await db()`delete from er_todos where id = ${id}`;
+    refresh();
     return {};
   }, "Could not delete the to-do.");
 }

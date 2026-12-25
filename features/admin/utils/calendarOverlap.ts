@@ -1,45 +1,51 @@
-import type { OverlapInput, OverlapSlot } from "@/features/admin/types/calendar";
+import type { BlockPlace, TimelineSpan } from "@/features/admin/types/calendar";
+import { timelineSpan } from "@/features/admin/utils/calendarTimeline";
+import type { Appointment } from "@/types/appointment";
 
-// Side-by-side columns for appointments that overlap on the week and day timelines.
+// Puts appointments on the week and day timelines, side by side when they overlap.
 
-type Member = { id: string; col: number };
+type Block = { appointment: Appointment; span: TimelineSpan };
+type PlacedAppointment = { appointment: Appointment; place: BlockPlace };
 
-/**
- * Side-by-side columns for blocks that overlap in time, so none covers another.
- * Blocks that touch only at an edge do not overlap. Each group of chained overlaps is split
- * into as many equal columns as it needs; a lone block keeps the full width.
- */
-export function layoutOverlaps(items: OverlapInput[]): Map<string, OverlapSlot> {
-  const sorted = [...items].sort((a, b) => a.topPx - b.topPx || b.heightPx - a.heightPx || a.id.localeCompare(b.id));
-  const result = new Map<string, OverlapSlot>();
-  let group: Member[] = [];
-  let columnEnds: number[] = [];
-  let groupEnd = -Infinity;
+const bottom = (block: Block) => block.span.topPx + block.span.heightPx;
 
-  const closeGroup = () => {
-    for (const member of group) result.set(member.id, { col: member.col, cols: columnEnds.length });
-    group = [];
-    columnEnds = [];
-    groupEnd = -Infinity;
-  };
-
-  for (const item of sorted) {
-    const end = item.topPx + item.heightPx;
-    if (group.length > 0 && item.topPx >= groupEnd) closeGroup();
-    const free = columnEnds.findIndex((columnEnd) => columnEnd <= item.topPx);
-    const col = free === -1 ? columnEnds.length : free;
-    columnEnds[col] = end;
-    group.push({ id: item.id, col });
-    groupEnd = Math.max(groupEnd, end);
+/** Blocks in chains of overlaps. Blocks that only touch at an edge are not in the same chain. */
+function groupOverlaps(blocks: Block[]): Block[][] {
+  const groups: Block[][] = [];
+  for (const block of blocks) {
+    const last = groups.at(-1);
+    const overlaps = last?.some((other) => bottom(other) > block.span.topPx);
+    if (last && overlaps) last.push(block);
+    else groups.push([block]);
   }
-  closeGroup();
-  return result;
+  return groups;
 }
 
-/** Left and width inside a lane of `padPx` side padding, with a small gap between columns. */
-export function columnStyle(slot: OverlapSlot | undefined, padPx: number): { left: string; width: string } {
-  const { col, cols } = slot ?? { col: 0, cols: 1 };
+/** Splits one chain into columns: each block takes the first column that is free by its start. */
+function placeGroup(group: Block[]): PlacedAppointment[] {
+  const columnEnds: number[] = [];
+  const columns = group.map((block) => {
+    const free = columnEnds.findIndex((end) => end <= block.span.topPx);
+    const col = free === -1 ? columnEnds.length : free;
+    columnEnds[col] = bottom(block);
+    return col;
+  });
+  return group.map(({ appointment, span }, index) => ({ appointment, place: { ...span, col: columns[index], cols: columnEnds.length } }));
+}
+
+/** One day's appointments with their places. Those outside the timeline's hours are left out. */
+export function placeAppointments(appointments: Appointment[], blockMinutes: number): PlacedAppointment[] {
+  const blocks = appointments.flatMap((appointment) => {
+    const span = timelineSpan(appointment.time, blockMinutes);
+    return span ? [{ appointment, span }] : [];
+  });
+  const byStart = blocks.sort((a, b) => a.span.topPx - b.span.topPx || a.appointment.id.localeCompare(b.appointment.id));
+  return groupOverlaps(byStart).flatMap(placeGroup);
+}
+
+/** The block's position in its day column, with `padPx` at the sides and a small gap between columns. */
+export function blockStyle({ topPx, heightPx, col, cols }: BlockPlace, padPx: number) {
   const room = `(100% - ${padPx * 2}px)`;
   const gap = cols > 1 ? 2 : 0;
-  return { left: `calc(${padPx}px + ${room} * ${col} / ${cols})`, width: `calc(${room} / ${cols} - ${gap}px)` };
+  return { top: topPx, height: heightPx, left: `calc(${padPx}px + ${room} * ${col} / ${cols})`, width: `calc(${room} / ${cols} - ${gap}px)` };
 }

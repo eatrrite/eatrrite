@@ -1,94 +1,69 @@
 "use client";
 
 import { useState } from "react";
-import { LeadFormFields } from "@/components/admin/leads/LeadFormFields";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import type { Lead, LeadInput } from "@/types/lead";
+import { FormDialog } from "@/components/admin/FormDialog";
+import { SelectField } from "@/components/shared/form/SelectField";
+import { TextField } from "@/components/shared/form/TextField";
+import { useAdminSave } from "@/features/admin/hooks/useAdminSave";
+import { saveLeadAction } from "@/features/admin/services/leadActions";
+import type { Lead, LeadGender, LeadInput } from "@/types/lead";
 
-const EMPTY: LeadInput = {
-  name: "",
-  phone: "",
-};
+const GENDERS: { value: LeadGender; label: string }[] = [
+  { value: "Female", label: "Female" },
+  { value: "Male", label: "Male" },
+];
 
-function toInput(lead?: Lead | null): LeadInput {
-  if (!lead) return EMPTY;
-  return {
-    name: lead.name,
-    phone: lead.phone,
-    age: lead.age,
-    gender: lead.gender,
-    profession: lead.profession,
-    email: lead.email,
-    address: lead.address,
-  };
-}
+export type AgeLimits = { min: number; max: number };
 
 type LeadFormDialogProps = {
-  open: boolean;
-  lead?: Lead | null;
+  /** The lead being edited; null when adding one. */
+  lead: Lead | null;
+  ages: AgeLimits;
   onClose: () => void;
-  onSave: (input: LeadInput) => void;
+  onSaved: (id: string) => void;
 };
 
-export function LeadFormDialog({
-  open,
-  lead,
-  onClose,
-  onSave,
-}: LeadFormDialogProps) {
-  return (
-    <Dialog open={open} onOpenChange={(next) => (!next ? onClose() : null)}>
-      <DialogContent className="sm:max-w-lg" showCloseButton>
-        {open ? (
-          <LeadFormBody
-            key={lead?.id ?? "new"}
-            lead={lead}
-            onClose={onClose}
-            onSave={onSave}
-          />
-        ) : null}
-      </DialogContent>
-    </Dialog>
-  );
+function startValues(lead: Lead | null): LeadInput {
+  if (!lead) return { name: "", phone: "" };
+  const { name, phone, age, gender, profession, email, address } = lead;
+  return { name, phone, age, gender, profession, email, address };
 }
 
-function LeadFormBody({
-  lead,
-  onClose,
-  onSave,
-}: Omit<LeadFormDialogProps, "open">) {
-  const [value, setValue] = useState(() => toInput(lead));
+// Add or edit a lead. Only the name and phone are required; the server checks everything again.
+export function LeadFormDialog({ lead, ages, onClose, onSaved }: LeadFormDialogProps) {
+  const [values, setValues] = useState(() => startValues(lead));
+  const { saving, save } = useAdminSave();
+
+  function change(changes: Partial<LeadInput>) {
+    setValues({ ...values, ...changes });
+  }
+
+  async function submit() {
+    const saved = await save(() => saveLeadAction(values, lead?.id), { done: "Lead saved", failed: "Lead not saved" });
+    if (!saved) return;
+    onSaved(saved.id);
+    onClose();
+  }
 
   return (
-    <>
-      <DialogHeader>
-        <DialogTitle className="font-heading text-xl font-bold">
-          {lead ? "Edit lead" : "Add lead"}
-        </DialogTitle>
-      </DialogHeader>
-      <form
-        className="space-y-4"
-        onSubmit={(event) => {
-          event.preventDefault();
-          onSave(value);
-          onClose();
-        }}
-      >
-        <LeadFormFields value={value} onChange={setValue} />
-        <DialogFooter>
-          <Button type="button" variant="outline" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit">{lead ? "Save changes" : "Create"}</Button>
-        </DialogFooter>
-      </form>
-    </>
+    <FormDialog title={lead ? "Edit lead" : "Add lead"} submitLabel={lead ? "Save changes" : "Create"} saving={saving} onSubmit={submit} onClose={onClose}>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <TextField id="lead-name" label="Full name" className="sm:col-span-2" required value={values.name} onChange={(event) => change({ name: event.target.value })} />
+        <TextField id="lead-phone" label="Phone" required value={values.phone} onChange={(event) => change({ phone: event.target.value })} />
+        <TextField
+          id="lead-age"
+          label="Age (optional)"
+          type="number"
+          min={ages.min}
+          max={ages.max}
+          value={values.age ?? ""}
+          onChange={(event) => change({ age: event.target.value ? Number(event.target.value) : undefined })}
+        />
+        <SelectField id="lead-gender" label="Gender (optional)" placeholder="Not given" options={GENDERS} value={values.gender ?? ""} onChange={(gender) => change({ gender })} />
+        <TextField id="lead-profession" label="Profession (optional)" value={values.profession ?? ""} onChange={(event) => change({ profession: event.target.value })} />
+        <TextField id="lead-email" label="Email (optional)" type="email" value={values.email ?? ""} onChange={(event) => change({ email: event.target.value })} />
+        <TextField id="lead-address" label="Address (optional)" className="sm:col-span-2" value={values.address ?? ""} onChange={(event) => change({ address: event.target.value })} />
+      </div>
+    </FormDialog>
   );
 }

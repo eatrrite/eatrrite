@@ -1,41 +1,35 @@
-"use client";
-
-import { useState } from "react";
-import { AdminMotion, AdminPage } from "@/components/admin/AdminPage";
+import { AdminPage } from "@/components/admin/AdminPage";
 import { AppointmentsChart } from "@/components/admin/dashboard/AppointmentsChart";
-import { DashboardPageHeader } from "@/components/admin/dashboard/DashboardPageHeader";
 import { DashboardStats } from "@/components/admin/dashboard/DashboardStats";
+import { DashboardWelcome } from "@/components/admin/dashboard/DashboardWelcome";
 import { RecentLeads } from "@/components/admin/dashboard/RecentLeads";
 import { TodayAppointments } from "@/components/admin/dashboard/TodayAppointments";
-import { TodayTodo } from "@/components/admin/dashboard/TodayTodo";
-import type { DashboardFilters } from "@/features/admin/types/dashboard";
+import { TodoCard } from "@/components/admin/dashboard/TodoCard";
+import { listAppointments, listRecentLeads, listTodos } from "@/features/admin/services/adminQueries";
+import { getBookingSettings } from "@/features/appointment/services/bookingConfig";
+import { ensureProfile } from "@/features/auth/services/profiles";
+import { requireAdmin } from "@/features/auth/services/session";
 
-const INITIAL_FILTERS: DashboardFilters = {
-  range: "all",
-  status: "all",
-};
-
-export default function AdminDashboardPage() {
-  const [filters, setFilters] = useState<DashboardFilters>(INITIAL_FILTERS);
+export default async function AdminDashboardPage() {
+  const admin = await requireAdmin();
+  const [profile, appointments, recentLeads, todos, settings] = await Promise.all([
+    ensureProfile(admin),
+    listAppointments(),
+    listRecentLeads(),
+    listTodos(),
+    getBookingSettings(),
+  ]);
 
   return (
     <AdminPage>
-      <AdminMotion delay={0.05}>
-        <DashboardPageHeader filters={filters} onChange={setFilters} />
-      </AdminMotion>
-
-      <AdminMotion delay={0.22}>
-        <DashboardStats filters={filters} />
-      </AdminMotion>
-
-      <AdminMotion delay={0.4}>
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0">
-          <AppointmentsChart />
-          <TodayTodo />
-          <TodayAppointments />
-          <RecentLeads />
-        </div>
-      </AdminMotion>
+      <DashboardWelcome name={profile.name} appointments={appointments} />
+      <DashboardStats appointments={appointments} feeRupees={settings.feeRupees} />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+        <AppointmentsChart appointments={appointments} />
+        <TodoCard todos={todos} />
+        <TodayAppointments appointments={appointments} />
+        <RecentLeads leads={recentLeads} />
+      </div>
     </AdminPage>
   );
 }

@@ -55,13 +55,6 @@ export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
   refunded: "Refunded",
 };
 
-// The line under the payment choice in the appointment form.
-export const PAYMENT_STATUS_HINTS: Record<PaymentStatus, string> = {
-  paid: "The ₹800 fee is received.",
-  due: "The slot is held; mark it paid once the fee is received.",
-  refunded: "The fee was given back (usually after a cancellation).",
-};
-
 /**
  * The only colours in the appointment lists come from the payment: green done, red on pink due,
  * blue refunded; grey when there is nothing to show. `text` is the line under the name, `avatar`
@@ -82,10 +75,3 @@ export const APPOINTMENT_LIST_DEFAULT_FILTERS: AppointmentListFilters = {
   payment: "all",
   sort: "updated",
 };
-
-// The three steps of the appointment form, in order.
-export const APPOINTMENT_FORM_STEPS = [
-  { label: "Booking", title: "Who and when", hint: "Choose the lead, then the date, time and service." },
-  { label: "Questionnaire", title: "Health questionnaire", hint: "Optional. Answer on the lead's behalf, or skip it and share the questionnaire link from the appointment details." },
-  { label: "Meet link", title: "Review and create the Meet link", hint: "Check the details. Generate the link now, or save and it is made when the lead sends the questionnaire." },
-] as const;

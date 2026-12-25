@@ -1,9 +1,8 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { assertAdmin } from "@/features/auth/services/session";
 import { neonAuth } from "@/features/auth/services/neonAuth";
-import { toProfile, type ProfileRow } from "@/features/auth/services/profiles";
-import type { Profile } from "@/features/auth/types";
 import { db } from "@/services/database";
 import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
 import { isPhoneNumber } from "@/utils/phone";
@@ -18,7 +17,7 @@ const optionalText = (value: string | undefined, max: number) => {
 
 // Saves the admin's own name, mobile and address. The email is the login and is not changed here
 // (it is also the ADMIN_EMAILS key); see docs/requirements.md, Admin profile.
-export async function updateProfileAction(input: ProfileInput): Promise<ActionResult<{ profile: Profile }>> {
+export async function updateProfileAction(input: ProfileInput): Promise<ActionResult> {
   return attempt(async () => {
     const admin = await assertAdmin();
     const name = (input.name ?? "").trim();
@@ -30,10 +29,11 @@ export async function updateProfileAction(input: ProfileInput): Promise<ActionRe
     const [row] = await db()`
       update er_profiles set name = ${name}, mobile = ${mobile}, address = ${address}
       where id = ${admin.id}
-      returning id, name, email, mobile, address`;
+      returning id`;
     if (!row) throw new UserError("Your profile was not found. Sign in again.");
     // Keep the sign-in account's name in step; the profile row stays the source if this fails.
     await neonAuth().updateUser({ name }).catch(() => null);
-    return { profile: toProfile(row as ProfileRow) };
+    refresh();
+    return {};
   }, "Could not save your profile.");
 }

@@ -11,7 +11,7 @@ export function AdminCard({ children, className }: AdminCardProps) {
   return (
     <section
       className={cn(
-        "relative flex h-full min-w-0 flex-col rounded-2xl border border-border/80 bg-card p-4 shadow-panel transition-[border-color,box-shadow] duration-300 hover:border-primary/20 hover:shadow-[0_20px_44px_-26px_rgba(1,78,78,0.4)] sm:p-5",
+        "relative flex h-full min-w-0 flex-col rounded-2xl border border-border/80 bg-card p-4 shadow-panel transition-[border-color,box-shadow] duration-300 hover:border-primary/20 hover:shadow-panel-hover sm:p-5",
         className,
       )}
     >

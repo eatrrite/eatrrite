@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { ADMIN_ROUTES } from "@/constants/routes";
@@ -8,14 +9,15 @@ import { neonAuth } from "@/features/auth/services/neonAuth";
 import { UserError } from "@/utils/actionResult";
 
 // The signed-in admin, or null when nobody is signed in or the email is not an admin email.
-// Sessions are per request, so this never runs while pages are prerendered at build time.
-async function currentAdmin(): Promise<AdminUser | null> {
+// Sessions are per request, so this never runs while pages are prerendered at build time. `cache`
+// asks Neon Auth once per request, although the layout and the page both check.
+const currentAdmin = cache(async (): Promise<AdminUser | null> => {
   await connection();
   const { data } = await neonAuth().getSession();
   const user = data?.user;
   if (!user?.email || !isAdminEmail(user.email)) return null;
   return { id: user.id, email: user.email, name: user.name ?? "" };
-}
+});
 
 // For admin pages: the admin, or a redirect to the login page.
 export async function requireAdmin(): Promise<AdminUser> {

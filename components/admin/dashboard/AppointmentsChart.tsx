@@ -1,27 +1,24 @@
 "use client";
 
-import { EmptyState } from "@/components/shared/EmptyState";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AdminCard, AdminCardHeader } from "@/components/admin/AdminCard";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { todayIst } from "@/utils/dateTime";
-import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { FilterSelect } from "@/components/admin/forms/FilterSelect";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { appointmentTrend } from "@/features/admin/utils/dashboard";
+import type { Appointment } from "@/types/appointment";
+import { todayIst } from "@/utils/dateTime";
 
-const RANGES = { "7d": 7, "14d": 14, "30d": 30 } as const;
-type Range = keyof typeof RANGES;
+const DAYS_OPTIONS = [
+  { value: "7", label: "Last 7 days" },
+  { value: "14", label: "Last 14 days" },
+  { value: "30", label: "Last 30 days" },
+] as const;
 
-function ChartTooltip({
-  active,
-  payload,
-  label,
-}: {
-  active?: boolean;
-  payload?: { value: number }[];
-  label?: string;
-}) {
+type ChartTooltipProps = { active?: boolean; payload?: { value: number }[]; label?: string };
+
+function ChartTooltip({ active, payload, label }: ChartTooltipProps) {
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border border-border bg-popover px-3 py-2 text-xs shadow-md">
@@ -33,29 +30,18 @@ function ChartTooltip({
   );
 }
 
-export function AppointmentsChart() {
-  const appointments = useAdminStore((s) => s.appointments);
-  const [range, setRange] = useState<Range>("7d");
-  const data = useMemo(() => appointmentTrend(appointments, todayIst(), RANGES[range]), [appointments, range]);
+export function AppointmentsChart({ appointments }: { appointments: Appointment[] }) {
+  const [days, setDays] = useState<(typeof DAYS_OPTIONS)[number]["value"]>("7");
+  const data = appointmentTrend(appointments, todayIst(), Number(days));
+
   return (
     <AdminCard>
       <AdminCardHeader
         icon={<CalendarDays className="size-4" />}
         tone="gold"
         title="Appointments"
-        subtitle={`Daily appointments for the last ${RANGES[range]} days`}
-        action={
-          <Select value={range} onValueChange={(next) => next && setRange(next as Range)}>
-            <SelectTrigger size="sm" className="w-[6.5rem] sm:w-[8.5rem]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent alignItemWithTrigger={false} align="end">
-              <SelectItem value="7d">Last 7 days</SelectItem>
-              <SelectItem value="14d">Last 14 days</SelectItem>
-              <SelectItem value="30d">Last 30 days</SelectItem>
-            </SelectContent>
-          </Select>
-        }
+        subtitle={`Daily appointments for the last ${days} days`}
+        action={<FilterSelect label="Period" value={days} options={DAYS_OPTIONS} onChange={setDays} />}
       />
       {data.every((point) => point.count === 0) ? (
         <EmptyState size="sm" image="chart" title="No appointments in this period" description="The chart fills in as consultations are booked." className="min-h-60" />

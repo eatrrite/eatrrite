@@ -1,10 +1,11 @@
 import "server-only";
+import { cache } from "react";
 import type { AdminUser, Profile } from "@/features/auth/types";
 import { db } from "@/services/database";
 
-export type ProfileRow = { id: string; name: string; email: string; mobile: string | null; address: string | null };
+type ProfileRow = { id: string; name: string; email: string; mobile: string | null; address: string | null };
 
-export const toProfile = (row: ProfileRow): Profile => ({
+const toProfile = (row: ProfileRow): Profile => ({
   id: row.id,
   name: row.name,
   email: row.email,
@@ -14,8 +15,8 @@ export const toProfile = (row: ProfileRow): Profile => ({
 
 // Makes the profile row for a user the first time they sign in, and returns it. Never overwrites
 // an existing one. One statement, so one trip to Neon: the new row if it was just made, else the
-// existing row.
-export async function ensureProfile(user: AdminUser): Promise<Profile> {
+// existing row. `cache` runs it once per request, although the layout and a page both ask.
+export const ensureProfile = cache(async (user: AdminUser): Promise<Profile> => {
   const rows = await db()`
     with made as (
       insert into er_profiles (id, name, email)
@@ -28,4 +29,4 @@ export async function ensureProfile(user: AdminUser): Promise<Profile> {
     select id, name, email, mobile, address from er_profiles
     where id = ${user.id} and not exists (select 1 from made)`;
   return toProfile(rows[0] as ProfileRow);
-}
+});

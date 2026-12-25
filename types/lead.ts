@@ -12,8 +12,10 @@ export type Lead = {
   profession?: string;
   email?: string;
   address?: string;
+  /** How many appointments go with the lead when it is deleted. */
+  appointmentCount: number;
   createdAt: string;
   updatedAt: string;
 };
 
-export type LeadInput = Omit<Lead, "id" | "createdAt" | "updatedAt">;
+export type LeadInput = Omit<Lead, "id" | "appointmentCount" | "createdAt" | "updatedAt">;

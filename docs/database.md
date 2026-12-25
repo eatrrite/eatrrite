@@ -41,5 +41,5 @@ If old sample bookings are dated in the future, run: `update er_appointments set
 ## In the code
 
 - `db()` in `services/database.ts` is the only database client.
-- The admin layout loads the data into `useAdminStore`. A change shows at once, saves through a server action, and is undone with a toast if saving fails.
+- Each admin page loads its own data on the server (`features/admin/services/adminQueries.ts`). A change saves through a server action, and the page then shows the saved data.
 - `proxy.ts` sends signed-out visitors to `/admin/login`; the admin layout and every admin action check `ADMIN_EMAILS` again.

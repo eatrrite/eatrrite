@@ -1,27 +1,21 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
+import { AdminLayout } from "@/components/admin/AdminLayout";
 import { LoadingState } from "@/components/shared/LoadingState";
-import { AdminShell } from "@/components/admin/AdminShell";
 import { Toaster } from "@/components/ui/sonner";
-import { AdminDataProvider } from "@/features/admin/components/AdminDataProvider";
-import { loadAdminData } from "@/features/admin/services/adminData";
+import { ensureProfile } from "@/features/auth/services/profiles";
 import { requireAdmin } from "@/features/auth/services/session";
 
-// Checks the session, loads the admin data from Neon, then renders the panel.
-async function AdminGate({ children }: { children: React.ReactNode }) {
-  const admin = await requireAdmin();
-  const data = await loadAdminData(admin);
-  return (
-    <AdminDataProvider data={data}>
-      <AdminShell>{children}</AdminShell>
-    </AdminDataProvider>
-  );
+// Checks the session, then shows the panel. Each page checks it again and loads its own data.
+async function SignedInLayout({ children }: { children: ReactNode }) {
+  const profile = await ensureProfile(await requireAdmin());
+  return <AdminLayout profile={profile}>{children}</AdminLayout>;
 }
 
-export default function AdminPanelLayout({ children }: { children: React.ReactNode }) {
+export default function AdminPanelLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <Suspense fallback={<LoadingState label="Loading the admin…" className="admin-shell h-dvh bg-background" />}>
-        <AdminGate>{children}</AdminGate>
+        <SignedInLayout>{children}</SignedInLayout>
       </Suspense>
       <Toaster />
     </>

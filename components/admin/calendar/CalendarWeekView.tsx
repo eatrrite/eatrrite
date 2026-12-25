@@ -1,103 +1,49 @@
 "use client";
 
-import { useMemo } from "react";
+import { isSameDay } from "date-fns";
+import { CalendarDayColumn } from "@/components/admin/calendar/CalendarDayColumn";
+import { CalendarTimeline } from "@/components/admin/calendar/CalendarTimeline";
+import { CalendarWeekDayButton } from "@/components/admin/calendar/CalendarWeekDayButton";
+import type { BookingConfig } from "@/features/admin/types/appointments";
+import { weekDays } from "@/features/admin/utils/calendar";
 import type { Appointment } from "@/types/appointment";
-import { CalendarHourLines } from "@/components/admin/calendar/CalendarHourLines";
-import { CalendarTimeGutter } from "@/components/admin/calendar/CalendarTimeGutter";
-import { CalendarWeekDayColumn } from "@/components/admin/calendar/CalendarWeekDayColumn";
-import { CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/features/admin/constants/calendar";
-import { appointmentsOnDate, groupAppointmentsByDate, buildWeekDays } from "@/features/admin/utils/calendar";
-import { calendarGridHeightPx, calendarTimelineOuterHeightPx } from "@/features/admin/utils/calendarTimeline";
 import { cn } from "cn";
 
 type CalendarWeekViewProps = {
-  cursor: Date;
-  selected: Date;
-  today: Date;
+  date: Date;
   appointments: Appointment[];
-  leadName: (leadId: string) => string;
+  config: BookingConfig;
+  canAdd: boolean;
   onSelectDate: (date: Date) => void;
-  onSelectAppointment: (appointment: Appointment) => void;
-  onEmptySlot: (date: Date, time: string) => void;
+  onOpen: (appointment: Appointment) => void;
+  onAddAt: (date: Date, time: string) => void;
 };
 
-export function CalendarWeekView({
-  cursor,
-  selected,
-  today,
-  appointments,
-  leadName,
-  onSelectDate,
-  onSelectAppointment,
-  onEmptySlot,
-}: CalendarWeekViewProps) {
-  const days = useMemo(
-    () => buildWeekDays(cursor, selected, today),
-    [cursor, selected, today],
-  );
-  const byDate = useMemo(
-    () => groupAppointmentsByDate(appointments),
-    [appointments],
-  );
-  const gridHeight = calendarGridHeightPx();
-  const outerHeight = calendarTimelineOuterHeightPx();
+export function CalendarWeekView({ date, onSelectDate, ...column }: CalendarWeekViewProps) {
+  const days = weekDays(date);
 
   return (
-    <div className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden">
-      {/* Day names and the timeline scroll sideways together, so columns stay lined up on phones. */}
-      <div className="min-h-0 flex-1 overflow-auto">
-        <div className="min-w-[32rem] sm:min-w-[36rem]">
-          <div className="sticky top-0 z-10 grid grid-cols-[3.5rem_repeat(7,minmax(0,1fr))] gap-0 bg-card sm:grid-cols-[4rem_repeat(7,minmax(0,1fr))]">
-            <div />
-            {days.map((day) => (
-              <button
-                key={day.dateKey}
-                type="button"
-                onClick={() => onSelectDate(day.date)}
-                className="flex flex-col items-center gap-1 pb-2"
-              >
-                <span className="text-[10px] font-medium text-muted-foreground sm:text-xs">
-                  {day.weekdayShort}
-                </span>
-                <span
-                  className={cn(
-                    "inline-flex size-7 items-center justify-center rounded-full text-sm font-medium sm:size-8",
-                    day.isSelected && "bg-primary text-primary-foreground",
-                    !day.isSelected && day.isToday && "ring-1 ring-primary/40",
-                    !day.isSelected && "text-foreground",
-                  )}
-                >
-                  {day.dayNumber}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <div className="flex" style={{ height: outerHeight }}>
-            <CalendarTimeGutter />
-            <div
-              className="relative grid flex-1 grid-cols-7"
-              style={{
-                marginTop: CALENDAR_TIMELINE_EDGE_PAD_PX,
-                marginBottom: CALENDAR_TIMELINE_EDGE_PAD_PX,
-                height: gridHeight,
-              }}
-            >
-              <CalendarHourLines />
-              {days.map((day) => (
-                <CalendarWeekDayColumn
-                  key={day.dateKey}
-                  isSelected={day.isSelected}
-                  appointments={appointmentsOnDate(byDate, day.dateKey)}
-                  leadName={leadName}
-                  onSelectDate={() => onSelectDate(day.date)}
-                  onSelectAppointment={onSelectAppointment}
-                  onEmptySlot={(time) => onEmptySlot(day.date, time)}
-                />
-              ))}
-            </div>
-          </div>
+    // Day names and the timeline scroll sideways together, so columns stay lined up on phones.
+    <div className="mt-4 min-h-0 flex-1 overflow-auto">
+      <div className="min-w-[32rem] sm:min-w-[36rem]">
+        <div className="sticky top-0 z-10 grid grid-cols-[3.5rem_repeat(7,minmax(0,1fr))] bg-card sm:grid-cols-[4rem_repeat(7,minmax(0,1fr))]">
+          <div />
+          {days.map((day) => (
+            <CalendarWeekDayButton key={day.toISOString()} day={day} isSelected={isSameDay(day, date)} onSelect={() => onSelectDate(day)} />
+          ))}
         </div>
+        <CalendarTimeline className="grid grid-cols-7">
+          {days.map((day) => (
+            <div
+              key={day.toISOString()}
+              role="presentation"
+              onClick={() => onSelectDate(day)}
+              className={cn("relative min-h-0 cursor-pointer border-l border-border/60 first:border-l-0", isSameDay(day, date) && "bg-primary/[0.04]")}
+            >
+              <CalendarDayColumn date={day} {...column} />
+            </div>
+          ))}
+        </CalendarTimeline>
       </div>
     </div>
   );

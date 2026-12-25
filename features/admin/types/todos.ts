@@ -8,9 +8,6 @@ export type Todo = {
   date: string;
 };
 
-export type TodoInput = {
-  label: string;
-};
 
 type TodoDayFilter = "today" | "yesterday" | "date" | "all";
 type TodoStatusFilter = "all" | "pending" | "completed";

@@ -1,10 +1,17 @@
 "use client";
 
+import { format } from "date-fns";
 import { CalendarDays, Check } from "lucide-react";
 import type { DateRange } from "react-day-picker";
-import { rangeLabel } from "@/components/shared/DateRangePicker";
 
 export type DateFilterPreset<T extends string> = { value: T; label: string };
+
+/** "Dec 1, 2026 - Dec 7, 2026", for picked dates. */
+export function rangeLabel(range?: DateRange): string {
+  if (!range?.from) return "Select date range";
+  if (!range.to) return format(range.from, "LLL d, yyyy");
+  return `${format(range.from, "LLL d, yyyy")} - ${format(range.to, "LLL d, yyyy")}`;
+}
 
 // One row of the date filter's menu.
 export const DATE_FILTER_ITEM_CLASS =

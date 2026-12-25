@@ -1,5 +1,4 @@
 import { APPOINTMENT_STATUSES, PAYMENT_STATUSES } from "@/features/admin/constants/appointments";
-import { isAnswerList } from "@/features/appointment/utils/questionnaire";
 import { isValidDate } from "@/utils/dateTime";
 import type { AppointmentInput } from "@/types/appointment";
 import { isUuid } from "@/utils/validate";
@@ -15,7 +14,5 @@ export function appointmentMistake(input: AppointmentInput, services: string[]):
   if (!APPOINTMENT_STATUSES.includes(input.status)) return "Choose a status.";
   if (!PAYMENT_STATUSES.includes(input.paymentStatus)) return "Choose a payment status.";
   if ((input.notes ?? "").length > MAX_NOTES) return `Keep the notes under ${MAX_NOTES} characters.`;
-  if (input.meetLink && !input.meetLink.startsWith("https://")) return "The Meet link must start with https://.";
-  if (!isAnswerList(input.questionnaire)) return "The questionnaire answers could not be read.";
   return null;
 }

@@ -1,81 +1,48 @@
 "use client";
 
-import { EmptyState } from "@/components/shared/EmptyState";
-import { useMemo } from "react";
-import { ListPagination } from "@/components/admin/ListPagination";
-import { usePagination } from "@/features/admin/hooks/usePagination";
-import Link from "next/link";
-import { ADMIN_ROUTES, adminAppointmentPath } from "@/constants/routes";
 import { CalendarDays } from "lucide-react";
+import Link from "next/link";
+import { AdminCard, AdminCardHeader } from "@/components/admin/AdminCard";
+import { AppointmentStatusBadge } from "@/components/admin/appointments/AppointmentStatusBadge";
+import { ViewAllLink } from "@/components/admin/dashboard/ViewAllLink";
+import { ListPagination } from "@/components/admin/ListPagination";
 import { Avatar } from "@/components/shared/Avatar";
-import {
-  AdminCard,
-  AdminCardHeader,
-} from "@/components/admin/AdminCard";
-import { DashboardStatusBadge } from "@/components/admin/dashboard/DashboardStatusBadge";
-import { buttonVariants } from "@/components/ui/button";
-import { todayIst, formatTime } from "@/utils/dateTime";
-import { useAdminStore } from "@/features/admin/stores/useAdminStore";
-import { buildTodayAppointments } from "@/features/admin/utils/dashboard";
-import { cn } from "cn";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { ADMIN_ROUTES, adminAppointmentPath } from "@/constants/routes";
+import { usePagination } from "@/features/admin/hooks/usePagination";
+import { dayAgenda } from "@/features/admin/utils/dashboard";
+import type { Appointment } from "@/types/appointment";
+import { formatTime, todayIst } from "@/utils/dateTime";
 
-export function TodayAppointments() {
-  const appointments = useAdminStore((s) => s.appointments);
-  const getLead = useAdminStore((s) => s.getLead);
-  const rows = useMemo(
-    () =>
-      buildTodayAppointments(
-        appointments,
-        (id) => getLead(id)?.name ?? "Unknown",
-        todayIst(),
-      ),
-    [appointments, getLead],
-  );
-  const { page, pageCount, pageItems, setPage } = usePagination(rows, 5);
+const PAGE_SIZE = 5;
+
+export function TodayAppointments({ appointments }: { appointments: Appointment[] }) {
+  const rows = dayAgenda(appointments, todayIst());
+  const { page, pageCount, pageItems, setPage } = usePagination(rows, PAGE_SIZE);
 
   return (
     <AdminCard>
-      <AdminCardHeader
-        icon={<CalendarDays className="size-4" />}
-        title="Today's Appointments"
-        action={
-          <Link
-            href={ADMIN_ROUTES.appointments}
-            className={cn(
-              buttonVariants({ variant: "outline", size: "sm" }),
-              "rounded-full",
-            )}
-          >
-            View all
-          </Link>
-        }
-      />
+      <AdminCardHeader icon={<CalendarDays className="size-4" />} title="Today's Appointments" action={<ViewAllLink href={ADMIN_ROUTES.appointments} />} />
       {rows.length === 0 ? (
         <EmptyState size="sm" image="today" title="Nothing booked today" description="Today's consultations will be listed here." />
       ) : null}
       <ul className="divide-y divide-border">
-        {pageItems.map((appointment) => (
-          <li key={appointment.id}>
+        {pageItems.map((item) => (
+          <li key={item.id}>
             <Link
-              href={adminAppointmentPath(appointment.id)}
-              className="flex items-center gap-2.5 py-3 -mx-2 rounded-xl px-2 transition-[background-color,translate] duration-300 hover:translate-x-0.5 hover:bg-background sm:gap-3"
+              href={adminAppointmentPath(item.id)}
+              className="-mx-2 flex items-center gap-2.5 rounded-xl px-2 py-3 transition-[background-color,translate] duration-300 hover:translate-x-0.5 hover:bg-background sm:gap-3"
             >
-              <span className="w-[4.25rem] shrink-0 text-sm sm:w-20 text-muted-foreground tabular-nums">
-                {formatTime(appointment.time)}
-              </span>
+              <span className="w-[4.25rem] shrink-0 text-sm text-muted-foreground tabular-nums sm:w-20">{formatTime(item.time)}</span>
               {/* No room for the avatar on phones: the name matters more. */}
               <span className="hidden sm:block">
-                <Avatar name={appointment.leadName} />
+                <Avatar name={item.leadName} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-foreground">
-                  {appointment.leadName}
-                </p>
-                <p className="truncate text-sm text-muted-foreground">
-                  {appointment.service}
-                </p>
+                <p className="truncate text-sm font-semibold text-foreground">{item.leadName}</p>
+                <p className="truncate text-sm text-muted-foreground">{item.service}</p>
               </div>
-              <DashboardStatusBadge status={appointment.status} />
+              <AppointmentStatusBadge status={item.status} />
             </Link>
           </li>
         ))}

@@ -1,0 +1,44 @@
+"use client";
+
+import { CalendarAppointmentBlock } from "@/components/admin/calendar/CalendarAppointmentBlock";
+import { CalendarOpenTimes } from "@/components/admin/calendar/CalendarOpenTimes";
+import type { BookingConfig } from "@/features/admin/types/appointments";
+import { appointmentsOnDate } from "@/features/admin/utils/calendar";
+import { placeAppointments } from "@/features/admin/utils/calendarOverlap";
+import { toDateValue } from "@/features/admin/utils/dates";
+import { adminSlotTimes } from "@/features/appointment/utils/appointmentSlots";
+import type { Appointment } from "@/types/appointment";
+
+type CalendarDayColumnProps = {
+  date: Date;
+  appointments: Appointment[];
+  config: BookingConfig;
+  canAdd: boolean;
+  /** Day view: one wide column with more detail in each block. */
+  wide?: boolean;
+  onOpen: (appointment: Appointment) => void;
+  onAddAt: (date: Date, time: string) => void;
+};
+
+// One day on the timeline: its appointments, over the free times that can be clicked to add one.
+export function CalendarDayColumn({ date, appointments, config, canAdd, wide = false, onOpen, onAddAt }: CalendarDayColumnProps) {
+  const { days, settings } = config;
+  const openTimes = canAdd ? adminSlotTimes(toDateValue(date), days, appointments, settings) : [];
+  const placed = placeAppointments(appointmentsOnDate(appointments, date), settings.blockMinutes);
+
+  return (
+    <>
+      <CalendarOpenTimes times={openTimes} stepMinutes={settings.startStepMinutes} onAdd={(time) => onAddAt(date, time)} />
+      {placed.map(({ appointment, place }) => (
+        <CalendarAppointmentBlock
+          key={appointment.id}
+          appointment={appointment}
+          place={place}
+          meetingMinutes={settings.meetingMinutes}
+          wide={wide}
+          onOpen={() => onOpen(appointment)}
+        />
+      ))}
+    </>
+  );
+}

@@ -1,5 +1,9 @@
 import type { DateRange } from "react-day-picker";
+import type { BookingSettings } from "@/features/appointment/types/slots";
 import type { AppointmentStatus, PaymentStatus } from "@/types/appointment";
+import type { Lead } from "@/types/lead";
+import type { QuestionnaireAnswers, QuestionnaireQuestion } from "@/types/questionnaire";
+import type { DaySchedule } from "@/types/schedule";
 
 // The Appointments list: its filters and order, and what a payment means on screen.
 
@@ -27,3 +31,13 @@ export type AppointmentListFilters = {
  * - "refunded": given back
  */
 export type PaymentState = "due" | "done" | "refunded";
+
+/** What the appointment form follows: working hours, booking rules and the services to choose from. */
+export type BookingConfig = { days: DaySchedule[]; settings: BookingSettings; services: string[] };
+
+/** One appointment's questionnaire, loaded when the appointment is opened. */
+export type AppointmentQuestionnaire = {
+  person: Pick<Lead, "name" | "phone" | "age" | "gender">;
+  questions: QuestionnaireQuestion[];
+  answers: QuestionnaireAnswers;
+};

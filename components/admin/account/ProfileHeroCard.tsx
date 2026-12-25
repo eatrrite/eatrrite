@@ -2,66 +2,55 @@
 
 import { useState } from "react";
 import { KeyRound, Mail, MapPin, Pencil, Phone } from "lucide-react";
-import { AdminCard } from "@/components/admin/AdminCard";
 import { ProfileFormDialog } from "@/components/admin/account/ProfileFormDialog";
+import { CardBand } from "@/components/admin/CardBand";
+import { ContactLine } from "@/components/admin/ContactLine";
 import { Button } from "@/components/ui/button";
+import { useAdminSave } from "@/features/admin/hooks/useAdminSave";
 import { sendMyResetLinkAction } from "@/features/auth/services/passwordActions";
-import { useAdminProfile } from "@/features/admin/hooks/useAdminProfile";
-import { showToast } from "@/utils/showToast";
+import type { Profile } from "@/features/auth/types";
+import { getInitials } from "@/utils/name";
 
 // The admin's own card: details, Edit profile, and a password reset link sent to their email.
-export function ProfileHeroCard() {
-  const profile = useAdminProfile();
+export function ProfileHeroCard({ profile }: { profile: Profile }) {
   const [editing, setEditing] = useState(false);
-  const [sending, setSending] = useState(false);
+  const { saving, save } = useAdminSave();
 
-  const sendResetLink = async () => {
-    setSending(true);
-    const id = showToast("pending", "Sending the reset link…");
-    const result = await sendMyResetLinkAction();
-    setSending(false);
-    if (!result.ok) return showToast("error", "Link not sent", { id, description: result.error });
-    showToast("success", "Reset link sent", { id, description: `Check ${result.email} for a link to set a new password.` });
-  };
+  function sendResetLink() {
+    save(sendMyResetLinkAction, {
+      pending: "Sending the reset link…",
+      done: `Reset link sent. Check ${profile.email} to set a new password.`,
+      failed: "Link not sent",
+    });
+  }
 
   return (
-    <AdminCard>
-      {/* Teal band with the admin's initials and name, like the lead and appointment cards. */}
-      <div className="relative -mx-4 -mt-4 mb-5 flex items-center gap-4 overflow-hidden rounded-t-2xl bg-linear-to-br from-primary to-primary-dark px-5 py-6 text-white sm:-mx-5 sm:-mt-5">
-        <div aria-hidden className="absolute -top-12 -right-10 size-40 rounded-full bg-accent/20 blur-2xl" />
+    <section className="overflow-hidden rounded-2xl border border-border/80 bg-card p-5 shadow-panel">
+      <CardBand>
         <span className="relative inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-accent font-heading text-base font-bold text-ink ring-4 ring-white/15">
-          {profile.initials}
+          {getInitials(profile.name)}
         </span>
         <div className="relative min-w-0">
           <p className="m-0 type-eyebrow text-lg text-accent">Admin</p>
           <p className="truncate font-heading text-2xl font-bold text-white">{profile.name}</p>
         </div>
-      </div>
-      <div className="space-y-2.5 rounded-xl border border-border bg-background px-3.5 py-3">
-        <p className="flex items-center gap-2.5 text-sm text-foreground">
-          <Mail className="size-3.5 shrink-0 text-primary" />
-          {profile.email}
-        </p>
-        <p className="flex items-center gap-2.5 text-sm text-foreground">
-          <Phone className="size-3.5 shrink-0 text-primary" />
-          {profile.mobile ?? "Mobile not added"}
-        </p>
-        <p className="flex items-start gap-2.5 text-sm text-foreground">
-          <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary" />
-          {profile.address ?? "Address not added"}
-        </p>
+      </CardBand>
+      <div className="mt-5 space-y-2.5 rounded-xl border border-border bg-background px-3.5 py-3">
+        <ContactLine icon={Mail} value={profile.email} />
+        <ContactLine icon={Phone} value={profile.mobile} missing="Mobile not added" />
+        <ContactLine icon={MapPin} value={profile.address} missing="Address not added" />
       </div>
       <div className="mt-5 flex flex-wrap gap-2.5">
         <Button type="button" onClick={() => setEditing(true)}>
           <Pencil data-icon="inline-start" />
           Edit profile
         </Button>
-        <Button type="button" variant="outline" disabled={sending} onClick={() => void sendResetLink()}>
+        <Button type="button" variant="outline" disabled={saving} onClick={sendResetLink}>
           <KeyRound data-icon="inline-start" />
-          {sending ? "Sending…" : "Reset password"}
+          Reset password
         </Button>
       </div>
-      <ProfileFormDialog open={editing} onClose={() => setEditing(false)} />
-    </AdminCard>
+      {editing ? <ProfileFormDialog profile={profile} onClose={() => setEditing(false)} /> : null}
+    </section>
   );
 }

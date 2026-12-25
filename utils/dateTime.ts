@@ -92,3 +92,8 @@ export function formatTime(time: string): string {
   const suffix = hour < 12 ? "AM" : "PM";
   return `${hour % 12 || 12}:${twoDigits(minute)} ${suffix}`;
 }
+
+// The India date of a stored timestamp ("2026-11-09T20:00:00Z" is 2026-11-10 in India).
+export function istDateOf(timestamp: string): string {
+  return new Date(new Date(timestamp).getTime() + IST_SHIFT_MS).toISOString().slice(0, 10);
+}

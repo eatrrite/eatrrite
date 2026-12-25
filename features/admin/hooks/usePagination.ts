@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+/** Rows per page of the Leads and Appointments lists. */
+export const LIST_PAGE_SIZE = 20;
+
 // Splits a list into pages of `pageSize`. The page goes back to 1 whenever `resetKey` changes
 // (for example a new filter), and never points past the last page when items are removed.
 export function usePagination<T>(items: T[], pageSize: number, resetKey = "") {

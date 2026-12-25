@@ -3,7 +3,6 @@ import { PAYMENT_TONES } from "@/features/admin/constants/appointments";
 import type { AppointmentListFilters, PaymentState } from "@/features/admin/types/appointments";
 import { adminNow, isInDateRange, matchesDatePreset } from "@/features/admin/utils/dates";
 import type { Appointment, AppointmentStatus } from "@/types/appointment";
-import type { Lead } from "@/types/lead";
 
 // The Appointments list: what bulk actions may change, payment state, filtering and order.
 
@@ -20,10 +19,6 @@ export function paymentState(item: PaymentFields): PaymentState | null {
   if (item.paymentStatus === "paid") return "done";
   if (item.status === "cancelled") return null;
   return "due";
-}
-
-export function needsPaymentAction(item: PaymentFields): boolean {
-  return paymentState(item) === "due";
 }
 
 /** The initials circle colour, from the payment. */
@@ -45,22 +40,21 @@ function sortAppointments(items: Appointment[], sort: AppointmentListFilters["so
 }
 
 // True when the search text is in the lead's name, the service or the date.
-function matchesQuery(item: Appointment, leadName: string, query: string): boolean {
+function matchesQuery(item: Appointment, query: string): boolean {
   if (!query) return true;
-  return leadName.includes(query) || item.service.toLowerCase().includes(query) || item.date.includes(query);
+  return item.leadName.toLowerCase().includes(query) || item.service.toLowerCase().includes(query) || item.date.includes(query);
 }
 
-export function filterAppointments(appointments: Appointment[], leads: Lead[], filters: AppointmentListFilters): Appointment[] {
+export function filterAppointments(appointments: Appointment[], filters: AppointmentListFilters): Appointment[] {
   const query = filters.query.trim().toLowerCase();
   const reference = parseISO(adminNow());
-  const names = new Map(leads.map((lead) => [lead.id, lead.name.toLowerCase()]));
 
   const shown = appointments.filter((item) => {
     if (filters.status !== "all" && item.status !== filters.status) return false;
     if (!matchesDatePreset(item.date, filters.date, reference)) return false;
     if (!isInDateRange(item.date, filters.dateRange)) return false;
     if (filters.payment !== "all" && item.paymentStatus !== filters.payment) return false;
-    return matchesQuery(item, names.get(item.leadId) ?? "", query);
+    return matchesQuery(item, query);
   });
   return sortAppointments(shown, filters.sort);
 }

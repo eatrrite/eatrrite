@@ -90,7 +90,7 @@ function isAnswer(item: unknown): boolean {
   return typeof answer === "string" || (Array.isArray(answer) && answer.every((option) => typeof option === "string"));
 }
 
-export function isAnswerList(value: unknown): value is QuestionnaireAnswers {
+function isAnswerList(value: unknown): value is QuestionnaireAnswers {
   return Array.isArray(value) && value.every(isAnswer);
 }
 

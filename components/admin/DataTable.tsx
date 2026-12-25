@@ -1,114 +1,59 @@
-"use client";
-
-import { DataTableHead } from "@/components/admin/DataTableHead";
-import { DataTableRow } from "@/components/admin/DataTableRow";
-import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
-import type { DataTableColumn, TableSelection } from "@/features/admin/types/dataTable";
-import { normalizeColumnWidths } from "@/features/admin/utils/display";
-import { ListPagination } from "@/components/admin/ListPagination";
-import { usePagination } from "@/features/admin/hooks/usePagination";
-import { EmptyState } from "@/components/shared/EmptyState";
-import { SELECT_COLUMN_WIDTH, SelectAllHead } from "@/components/admin/DataTableSelect";
-import { ROW_ACTIONS_WIDTH, RowActionsHead, type RowActions } from "@/components/admin/DataTableRowActions";
+import type { ReactNode } from "react";
+import { SELECT_COLUMN_WIDTH } from "@/components/admin/DataTableSelect";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "cn";
 
-type DataTableProps<T> = {
-  columns: DataTableColumn<T>[];
-  rows: T[];
-  getRowId: (row: T) => string;
+/** Width of the ⋮ column at the end of each row. */
+const ACTIONS_COLUMN_WIDTH = "3.5rem";
+
+type DataTableProps = {
+  columns: { label: string; /** Such as "40%". */ width: string }[];
+  /** The tick box that selects the whole page (SelectAllHead). */
+  selectAll: ReactNode;
+  isEmpty: boolean;
   /** What shows when there are no rows: an EmptyState. */
-  empty?: React.ReactNode;
-  className?: string;
-  selectedRowId?: string | null;
-  onRowSelect?: (row: T) => void;
-  /** Rows per page (default 20). The pager shows bottom right when there is more than one page. */
-  pageSize?: number;
-  /** Change it (for example to the current filters) to go back to page 1. */
-  resetKey?: string;
-  /** Tick boxes for bulk actions, with a header box for the current page. */
-  selection?: TableSelection;
-  /** How a row is read out by screen readers next to its tick box. */
-  rowLabel?: (row: T) => string;
+  empty: ReactNode;
   /** Below lg the table keeps this width and scrolls sideways instead of squashing. */
   minWidthClass?: string;
-  /** Edit and Delete for a row, shown in a ⋮ menu at the end of it. */
-  rowActions?: (row: T) => RowActions;
+  /** The pager (ListPagination), under the rows. */
+  footer: ReactNode;
+  /** The rows: one <XTableRow> each, which writes its own cells. */
+  children: ReactNode;
 };
 
-export function DataTable<T>({
-  columns,
-  rows,
-  getRowId,
-  empty = <EmptyState image="search" title="Nothing found" description="Try a different search or filter." />,
-  className,
-  selectedRowId,
-  onRowSelect,
-  pageSize = 20,
-  resetKey,
-  selection,
-  rowLabel,
-  minWidthClass = "min-w-[28rem]",
-  rowActions,
-}: DataTableProps<T>) {
-  const { page, pageCount, pageItems, setPage } = usePagination(rows, pageSize, resetKey);
-  const widths = normalizeColumnWidths(columns.map((column) => column.width));
-  const pageIds = pageItems.map(getRowId);
-
+// The frame of an admin list: header, rows, pager and empty view. The first column is the tick box
+// and the last is the ⋮ menu.
+export function DataTable({ columns, selectAll, isEmpty, empty, minWidthClass = "min-w-[28rem]", footer, children }: DataTableProps) {
   return (
-    <div
-      className={cn(
-        "h-fit self-start overflow-hidden rounded-2xl border border-border/80 bg-card shadow-panel",
-        className,
-      )}
-    >
+    <div className="h-fit self-start overflow-hidden rounded-2xl border border-border/80 bg-card shadow-panel">
       <Table className={cn("table-fixed text-sm sm:text-base lg:min-w-0", minWidthClass)}>
         <colgroup>
-          {selection ? <col style={{ width: SELECT_COLUMN_WIDTH }} /> : null}
-          {widths.map((width, index) => <col key={columns[index]?.key ?? index} style={{ width: `${width}%` }} />)}
-          {rowActions ? <col style={{ width: ROW_ACTIONS_WIDTH }} /> : null}
+          <col style={{ width: SELECT_COLUMN_WIDTH }} />
+          {columns.map((column) => <col key={column.label} style={{ width: column.width }} />)}
+          <col style={{ width: ACTIONS_COLUMN_WIDTH }} />
         </colgroup>
-        <DataTableHead
-          columns={columns}
-          widths={widths}
-          leading={selection ? <SelectAllHead selection={selection} pageIds={pageIds} /> : null}
-          trailing={rowActions ? <RowActionsHead /> : null}
-        />
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
+            {selectAll}
+            {columns.map((column) => (
+              <TableHead key={column.label} className="h-10 truncate px-3 text-left text-[11px] font-semibold tracking-[0.08em] text-primary/70 uppercase sm:h-12 sm:px-6 sm:text-xs">
+                {column.label}
+              </TableHead>
+            ))}
+            <TableHead className="h-10 px-2 sm:h-12">
+              <span className="sr-only">Actions</span>
+            </TableHead>
+          </TableRow>
+        </TableHeader>
         <TableBody>
-          {rows.length === 0 ? (
+          {isEmpty ? (
             <TableRow>
-              <TableCell
-                colSpan={columns.length + (selection ? 1 : 0) + (rowActions ? 1 : 0)}
-                className="px-6 text-center whitespace-normal"
-              >
-                {empty}
-              </TableCell>
+              <TableCell colSpan={columns.length + 2} className="px-6 text-center whitespace-normal">{empty}</TableCell>
             </TableRow>
-          ) : (
-            pageItems.map((row) => {
-              const id = getRowId(row);
-              return (
-                <DataTableRow
-                  key={id}
-                  row={row}
-                  id={id}
-                  columns={columns}
-                  widths={widths}
-                  active={selectedRowId === id}
-                  onOpen={onRowSelect ? () => onRowSelect(row) : undefined}
-                  selection={selection}
-                  label={rowLabel?.(row) ?? "row"}
-                  actions={rowActions?.(row)}
-                />
-              );
-            })
-          )}
+          ) : children}
         </TableBody>
       </Table>
-      {pageCount > 1 ? (
-        <div className="border-t border-border px-4 py-3">
-          <ListPagination page={page} pageCount={pageCount} onPageChange={setPage} />
-        </div>
-      ) : null}
+      {footer}
     </div>
   );
 }

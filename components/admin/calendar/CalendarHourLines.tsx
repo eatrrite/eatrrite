@@ -1,5 +1,3 @@
-"use client";
-
 import { CALENDAR_HOUR_HEIGHT_PX } from "@/features/admin/constants/calendar";
 import { calendarHourMarks } from "@/features/admin/utils/calendarTimeline";
 

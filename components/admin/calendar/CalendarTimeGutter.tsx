@@ -1,10 +1,6 @@
-"use client";
-
 import { CALENDAR_HOUR_HEIGHT_PX, CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/features/admin/constants/calendar";
 import { calendarHourMarks } from "@/features/admin/utils/calendarTimeline";
-import { twoDigits } from "@/utils/twoDigits";
-import { formatTime } from "@/utils/dateTime";
-
+import { formatTime, toTime } from "@/utils/dateTime";
 
 export function CalendarTimeGutter() {
   const hours = calendarHourMarks();
@@ -19,7 +15,7 @@ export function CalendarTimeGutter() {
             top: CALENDAR_TIMELINE_EDGE_PAD_PX + index * CALENDAR_HOUR_HEIGHT_PX,
           }}
         >
-          {formatTime(`${twoDigits(hour)}:00`)}
+          {formatTime(toTime(hour * 60))}
         </p>
       ))}
     </div>

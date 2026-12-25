@@ -1,41 +1,43 @@
 "use client";
 
-import type { CalendarMonthCell as MonthCell } from "@/features/admin/types/calendar";
+import { isSameDay, isSameMonth } from "date-fns";
+import { toDateValue } from "@/features/admin/utils/dates";
+import { todayIst } from "@/utils/dateTime";
 import { cn } from "cn";
 
 const MAX_DOTS = 8;
 
 type CalendarMonthCellProps = {
-  cell: MonthCell;
+  day: Date;
+  /** The chosen date; its month is the one on screen. */
+  selected: Date;
   dots: string[];
-  onSelect: (date: Date) => void;
+  onSelect: () => void;
 };
 
-export function CalendarMonthCell({
-  cell,
-  dots,
-  onSelect,
-}: CalendarMonthCellProps) {
+export function CalendarMonthCell({ day, selected, dots, onSelect }: CalendarMonthCellProps) {
+  const isSelected = isSameDay(day, selected);
+  const inMonth = isSameMonth(day, selected);
+  const isToday = toDateValue(day) === todayIst();
+
   return (
     <button
       type="button"
-      onClick={() => onSelect(cell.date)}
+      onClick={onSelect}
       className={cn(
         "flex h-full min-h-0 flex-col items-center gap-1 rounded-xl border border-transparent p-1 transition-colors sm:gap-1.5 sm:p-1.5",
-        cell.isSelected && "bg-primary/5",
-        !cell.isSelected && "hover:bg-beige",
+        isSelected ? "bg-primary/5" : "hover:bg-beige",
       )}
     >
       <span
         className={cn(
           "inline-flex size-6 items-center justify-center rounded-full text-xs font-medium sm:size-8 sm:text-sm",
-          !cell.inCurrentMonth && "text-muted-foreground/45",
-          cell.inCurrentMonth && !cell.isSelected && "text-foreground",
-          cell.isSelected && "bg-primary text-primary-foreground",
-          cell.isToday && !cell.isSelected && "ring-1 ring-primary/40",
+          inMonth ? "text-foreground" : "text-muted-foreground/45",
+          isToday && "ring-1 ring-primary/40",
+          isSelected && "bg-primary text-primary-foreground ring-0",
         )}
       >
-        {cell.dayNumber}
+        {day.getDate()}
       </span>
       {/* One dot per appointment, up to two rows of four: a full day (7 under the booking
           rules) shows every dot. The two-row space is always kept, so all cells line up. */}

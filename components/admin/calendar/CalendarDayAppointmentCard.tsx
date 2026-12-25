@@ -1,28 +1,27 @@
 "use client";
 
 import { ChevronRight, FileText } from "lucide-react";
-import { PaymentActionBadge } from "@/components/admin/appointments/AppointmentPaymentRow";
+import { PaymentDueBadge } from "@/components/admin/appointments/PaymentDueBadge";
 import { AppointmentStatusBadge } from "@/components/admin/appointments/AppointmentStatusBadge";
-import { paymentAvatarTone } from "@/features/admin/utils/appointments";
+import { paymentAvatarTone, paymentState } from "@/features/admin/utils/appointments";
 import { Avatar } from "@/components/shared/Avatar";
 import type { Appointment } from "@/types/appointment";
-import { appointmentEndTime } from "@/features/admin/utils/calendarTimeline";
-import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { callEnd } from "@/features/admin/utils/calendarTimeline";
 import { formatTime } from "@/utils/dateTime";
-
 
 type CalendarDayAppointmentCardProps = {
   appointment: Appointment;
-  leadName: string;
+  meetingMinutes: number;
   onOpen: () => void;
 };
 
 export function CalendarDayAppointmentCard({
   appointment,
-  leadName,
+  meetingMinutes,
   onOpen,
 }: CalendarDayAppointmentCardProps) {
-  const { meetingMinutes } = useAdminStore((s) => s.settings);
+  const { leadName } = appointment;
+
   return (
     <button
       type="button"
@@ -35,7 +34,7 @@ export function CalendarDayAppointmentCard({
         <p className="font-heading font-bold text-primary">
           {formatTime(appointment.time)}
         </p>
-        <p>{formatTime(appointmentEndTime(appointment.time, meetingMinutes))}</p>
+        <p>{formatTime(callEnd(appointment.time, meetingMinutes))}</p>
       </div>
 
       <div className="min-w-0 flex-1">
@@ -53,7 +52,7 @@ export function CalendarDayAppointmentCard({
               </div>
               <span className="flex shrink-0 flex-col items-end gap-1">
                 <AppointmentStatusBadge status={appointment.status} />
-                <PaymentActionBadge appointment={appointment} />
+                {paymentState(appointment) === "due" ? <PaymentDueBadge /> : null}
               </span>
             </div>
             <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">

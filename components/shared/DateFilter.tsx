@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { CalendarDays, ChevronDown, ChevronLeft, X } from "lucide-react";
 import type { DateRange } from "react-day-picker";
-import { DATE_FILTER_ITEM_CLASS, DateFilterPresets, type DateFilterPreset } from "@/components/shared/DateFilterPresets";
+import { DATE_FILTER_ITEM_CLASS, DateFilterPresets, rangeLabel, type DateFilterPreset } from "@/components/shared/DateFilterPresets";
 import { RangeCalendar } from "@/components/shared/RangeCalendar";
-import { rangeLabel } from "@/components/shared/DateRangePicker";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "cn";
 

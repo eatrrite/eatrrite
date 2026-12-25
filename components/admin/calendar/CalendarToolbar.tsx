@@ -9,17 +9,11 @@ type CalendarToolbarProps = {
   title: string;
   view: CalendarView;
   onViewChange: (view: CalendarView) => void;
-  onPrevious: () => void;
-  onNext: () => void;
+  /** Back (-1) or forward (1) by one month, week or day. */
+  onMove: (step: -1 | 1) => void;
 };
 
-export function CalendarToolbar({
-  title,
-  view,
-  onViewChange,
-  onPrevious,
-  onNext,
-}: CalendarToolbarProps) {
+export function CalendarToolbar({ title, view, onViewChange, onMove }: CalendarToolbarProps) {
   return (
     <div className="grid shrink-0 grid-cols-[1fr_auto] items-center gap-x-2 gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
       <div className="col-start-1 row-start-2 flex items-center gap-1 sm:row-start-1">
@@ -28,7 +22,7 @@ export function CalendarToolbar({
           variant="secondary"
           size="icon"
           aria-label="Previous"
-          onClick={onPrevious}
+          onClick={() => onMove(-1)}
         >
           <ChevronLeft className="size-4" />
         </Button>
@@ -37,7 +31,7 @@ export function CalendarToolbar({
           variant="secondary"
           size="icon"
           aria-label="Next"
-          onClick={onNext}
+          onClick={() => onMove(1)}
         >
           <ChevronRight className="size-4" />
         </Button>

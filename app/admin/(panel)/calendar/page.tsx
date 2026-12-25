@@ -1,24 +1,9 @@
-"use client";
+import { CalendarPage } from "@/components/admin/calendar/CalendarPage";
+import { getBookingConfig, listAppointments, listHiddenSlots, listLeads } from "@/features/admin/services/adminQueries";
+import { requireAdmin } from "@/features/auth/services/session";
 
-import { Suspense } from "react";
-import { AdminMotion, AdminPage } from "@/components/admin/AdminPage";
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import { CalendarWorkspace } from "@/components/admin/calendar/CalendarWorkspace";
-
-export default function AdminCalendarPage() {
-  return (
-    <AdminPage>
-      <AdminPageHeader
-        eyebrow="Calendar"
-        title="Appointments Calendar"
-        description="View and manage all consultations by date."
-      />
-      <AdminMotion>
-        {/* The workspace reads ?view= from the address, which needs a Suspense boundary. */}
-        <Suspense fallback={null}>
-          <CalendarWorkspace />
-        </Suspense>
-      </AdminMotion>
-    </AdminPage>
-  );
+export default async function AdminCalendarPage() {
+  await requireAdmin();
+  const [appointments, leads, hiddenSlots, config] = await Promise.all([listAppointments(), listLeads(), listHiddenSlots(), getBookingConfig()]);
+  return <CalendarPage appointments={appointments} leads={leads} hiddenSlots={hiddenSlots} config={config} />;
 }

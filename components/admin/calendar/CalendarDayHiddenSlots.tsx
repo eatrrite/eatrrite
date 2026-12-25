@@ -1,29 +1,31 @@
 "use client";
 
-import { useMemo } from "react";
 import { EyeOff, Globe } from "lucide-react";
-import { scheduleToWeekly } from "@/features/appointment/utils/hours";
-import { availableTimes } from "@/features/appointment/utils/slots";
-import { todayIst, formatTime } from "@/utils/dateTime";
-import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { useAdminSave } from "@/features/admin/hooks/useAdminSave";
+import { setSlotHiddenAction } from "@/features/admin/services/scheduleActions";
+import { formatDate, formatTime, todayIst } from "@/utils/dateTime";
 import { cn } from "cn";
 
-// The website's start times for one day. Tap a time to hide it from customers or show it again
-// Booked times are not listed: they are already taken.
-export function CalendarDayHiddenSlots({ date }: { date: string }) {
-  const days = useAdminStore((s) => s.days);
-  const settings = useAdminStore((s) => s.settings);
-  const appointments = useAdminStore((s) => s.appointments);
-  const hiddenSlots = useAdminStore((s) => s.hiddenSlots);
-  const toggle = useAdminStore((s) => s.toggleSlotHidden);
+type CalendarDayHiddenSlotsProps = {
+  date: string;
+  /** Start times still free on this day. Booked ones are left out: they are already taken. */
+  times: string[];
+  hiddenTimes: string[];
+};
 
-  const times = useMemo(() => {
-    const occupied = appointments.filter((item) => item.status !== "cancelled");
-    return availableTimes(date, { weekly: scheduleToWeekly(days), settings, occupied });
-  }, [date, days, settings, appointments]);
-
+// The website's start times for one day. Tap a time to hide it from customers or show it again.
+export function CalendarDayHiddenSlots({ date, times, hiddenTimes }: CalendarDayHiddenSlotsProps) {
+  const { saving, save } = useAdminSave();
   if (date < todayIst() || times.length === 0) return null;
-  const isHidden = (time: string) => hiddenSlots.some((slot) => slot.date === date && slot.time === time);
+
+  function toggle(time: string) {
+    const hide = !hiddenTimes.includes(time);
+    const slot = `${formatDate(date)}, ${formatTime(time)}`;
+    save(() => setSlotHiddenAction(date, time, hide), {
+      done: hide ? `${slot} is hidden from the website` : `${slot} shows on the website again`,
+      failed: "Slot not changed",
+    });
+  }
 
   return (
     <section aria-label="Website slots" className="mt-4 shrink-0 rounded-xl border border-border/70 bg-beige/60 p-3">
@@ -31,14 +33,15 @@ export function CalendarDayHiddenSlots({ date }: { date: string }) {
       <p className="mt-0.5 mb-2.5 text-xs text-muted-foreground">Tap a time to hide it from the booking page.</p>
       <div className="flex flex-wrap gap-1.5">
         {times.map((time) => {
-          const hidden = isHidden(time);
+          const hidden = hiddenTimes.includes(time);
           return (
             <button
               key={time}
               type="button"
               aria-pressed={hidden}
+              disabled={saving}
               title={hidden ? "Hidden: tap to show on the website" : "Shown: tap to hide from the website"}
-              onClick={() => toggle(date, time)}
+              onClick={() => toggle(time)}
               className={cn(
                 "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs tabular-nums transition-colors",
                 hidden ? "border-dashed border-border bg-muted text-muted-foreground line-through" : "border-primary/30 bg-card text-primary hover:border-primary hover:bg-primary hover:text-white",
