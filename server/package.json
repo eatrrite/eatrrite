@@ -1,0 +1,19 @@
+{
+  "name": "eatrrite-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch index.js",
+    "start": "bun index.js",
+    "test": "bun --env-file=.env.example test ./test",
+    "db:migrate": "bun scripts/migrate.js",
+    "whatsapp:templates": "bun scripts/whatsapp-copy-templates.js"
+  },
+  "dependencies": {
+    "@cosmicjs/sdk": "^2.5.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "pg": "^8.23.1"
+  }
+}

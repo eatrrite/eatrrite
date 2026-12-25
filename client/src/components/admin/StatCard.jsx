@@ -1,0 +1,42 @@
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ICON_TONES } from "@/constants/admin/styles";
+import { cn } from "cn";
+
+function TrendChip({ percent }) {
+  const up = percent >= 0;
+  const Arrow = up ? ArrowUpRight : ArrowDownRight;
+
+  return (
+    <span className={cn("inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold", up ? "bg-primary/10 text-primary" : "bg-alert-bg text-alert-text")}>
+      <Arrow className="size-3.5" />
+      {up ? "+" : ""}
+      {percent}%
+    </span>
+  );
+}
+
+// One number: tinted icon tile, a faint oversized icon behind, and a teal line drawing across the
+// top on hover (as on the website's cards).
+export function StatCard({ label, value, icon: Icon, tone, note, trendPercent = null, className }) {
+  return (
+    <article className={cn("group relative overflow-hidden rounded-2xl border border-border/80 bg-card p-4 shadow-panel transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-panel-hover sm:p-5", className)}>
+      <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100" />
+      <Icon aria-hidden strokeWidth={1.2} className="pointer-events-none absolute -right-4 -bottom-5 size-24 text-primary/[0.05] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
+
+      <div className="relative flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <div className={cn("inline-flex size-11 shrink-0 items-center justify-center rounded-2xl ring-1 ring-black/5 ring-inset", ICON_TONES[tone])}>
+          <Icon className="size-5" />
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm text-muted-foreground">{label}</p>
+          <p className="mt-0.5 font-heading text-[1.6rem] leading-tight font-bold tracking-tight text-ink sm:text-[2rem]">{value}</p>
+        </div>
+      </div>
+
+      <p className="relative mt-3 flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground sm:mt-4">
+        {trendPercent === null ? null : <TrendChip percent={trendPercent} />}
+        {note}
+      </p>
+    </article>
+  );
+}

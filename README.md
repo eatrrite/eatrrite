@@ -1,14 +1,20 @@
 # Eat Rrite
 
-Next.js site and admin for www.eatrrite.com. What is left to do: `docs/tasks.md`.
+Website and admin for www.eatrrite.com. What is left to do: `docs/tasks.md`.
+
+| Folder | What it is | Runs on |
+| --- | --- | --- |
+| `client/` | Next.js website and admin, port 3000 | Vercel |
+| `server/` | Express API, port 4000. The only part that talks to the database, Razorpay, WhatsApp, Google Meet and Cosmic | Render |
 
 ## Setup
 
-1. `bun install`
-2. Copy `.env.example` to `.env.local` and fill it in. The notes for each name are in that file.
-3. `bun run dev`
+In two terminals:
 
-Checks: `bun run lint`, `bun test`, `bun run build`.
+1. `cd server`, `bun install`, copy `.env.example` to `.env` and fill it in, `bun run dev`
+2. `cd client`, `bun install`, copy `.env.example` to `.env` and fill it in, `bun run dev`
+
+Checks: `bun run lint`, `bun test` and `bun run build` in `client/`; `bun run test` in `server/`.
 
 **Test a booking** (Razorpay test keys only): open `/book`, pay with Visa `4100 2800 0000 1007`, any future expiry, any CVV, any 4 to 10 digit OTP, then answer the questionnaire.
 
@@ -16,37 +22,42 @@ Checks: `bun run lint`, `bun test`, `bun run build`.
 
 | Part | Choice |
 | --- | --- |
-| App | Next.js 16 (App Router, `cacheComponents`), TypeScript, Bun, on Vercel |
+| Client | Next.js 16 (App Router, `cacheComponents`), JavaScript, axios, TanStack Query |
 | UI | Tailwind CSS 4, shadcn (Base UI), Framer Motion; Font Awesome on the site, Lucide in the admin |
+| Server | Express 5 on Bun, JavaScript, plain SQL with `pg` |
 | Database, admin sign-in | Neon Postgres, Neon Auth |
 | Payments | Razorpay Standard Checkout and webhook |
-| Meet links | Google Apps Script (`apps-script/Code.gs`) |
-| Messages | nodemailer over Gmail SMTP; WhatsApp through Kapso (`docs/whatsapp.md`) |
+| Meet links | Google Apps Script (`server/apps-script/Code.gs`) |
+| Messages | Email: written by the server, sent by the client's `/api/send-email` with nodemailer over Gmail SMTP; WhatsApp through Kapso (`docs/whatsapp.md`) |
 | Copy and blog | Cosmic CMS |
 
 ## Accounts
 
-Mukta's account for everything is marketing.eatrrite@gmail.com: admin login, Cosmic (bucket `eatrrite-production`), email sender and Google tools. Keys are only in `.env.local` and Vercel. The Apps Script still runs on Farhan's Google account.
+Mukta's account for everything is marketing.eatrrite@gmail.com: admin login, Cosmic (bucket `eatrrite-production`), email sender and Google tools. Keys are only in `server/.env` and on Render. The Apps Script still runs on Farhan's Google account.
 
-**Move the Apps Script:** new project on the marketing account, paste `apps-script/Code.gs`, add the Google Calendar API service and the Script Property `SECRET`, deploy as a web app (execute as me, anyone can access). Put the new `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` in Vercel and `.env.local`, test one Meet link, then remove the old deployment.
+**Move the Apps Script:** new project on the marketing account, paste `server/apps-script/Code.gs`, add the Google Calendar API service and the Script Property `SECRET`, deploy as a web app (execute as me, anyone can access). Put the new `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` on Render and in `server/.env`, test one Meet link, then remove the old deployment.
 
 **Change the admin email:** add the new one to `ADMIN_EMAILS`, sign up at `/admin/signup`, then remove the old one.
 
 ## Environment
 
-- Set the names in `.env.example` on Vercel (Production) too, then redeploy.
-- Never on Vercel: `COSMIC_WRITE_KEY` and `WHATSAPP_TOKEN`. Only scripts use them.
+First deployment, step by step: `docs/tasks.md`. After that, every push to `main` deploys both parts.
+
+- **Vercel** has the names in `client/.env.example`: `NEXT_PUBLIC_API_URL` (the server's address without a slash at the end), and `EMAIL_SECRET`, `SMTP_` and `MAIL_` for the email route. Redeploy after changing one.
+- `EMAIL_SECRET` has the same value on Vercel and Render.
+- **Render** has every name in `server/.env.example` except the "Script only" one. Never set `PORT` there.
+- `CLIENT_ORIGIN` lists the website addresses that may call the server. The first one is used in email links, and Neon Auth must trust it.
 - Google Search Console is verified by the `google-site-verification` TXT record in DNS. Never delete that record.
-- Questionnaire reminders are off by default. To turn them on, set `CRON_SECRET` and have a scheduler call `GET /api/cron/questionnaire-reminders` every 15 minutes with `Authorization: Bearer <CRON_SECRET>`.
-- Razorpay webhook: `/api/payments/webhook`, events `payment.captured` and `order.paid`.
-- Cosmic webhook: `/api/cms/revalidate`, header `x-webhook-secret`, resource `objects`, events created, edited and deleted, payload off.
+- Questionnaire reminders are off by default. To turn them on, set `CRON_SECRET` and have a scheduler call `GET <server>/reminders/questionnaire` every 15 minutes with `Authorization: Bearer <CRON_SECRET>`.
+- Razorpay webhook: `<server>/payments/webhook`, events `payment.captured` and `order.paid`.
+- Uptime check: `<server>/health`.
 
 ## Database
 
-New database: enable Auth in the Neon Console, set `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` and `ADMIN_EMAILS`, run `bun run db:migrate`, then sign up at `/admin/signup`. Password reset also needs the site as a trusted domain and an email provider in Neon Auth.
+New database: enable Auth in the Neon Console, set `DATABASE_URL`, `NEON_AUTH_BASE_URL` and `ADMIN_EMAILS`, run `bun run db:migrate` in `server/`, then sign up at `/admin/signup`. Password reset also needs the site as a trusted domain and an email provider in Neon Auth.
 
 - `001_initial.sql` builds everything. `002_dashboard_seed.sql` is sample data: **never run it on the live database**. `003` and `004` are only for a database made before `payment_status` existed.
-- Run one file: `bun run db:migrate db/migrations/<file>`. Do not paste the files into the Neon SQL Editor.
+- Run one file: `bun run db:migrate scripts/migrations/<file>`. Do not paste the files into the Neon SQL Editor.
 
 | Table | Holds |
 | --- | --- |

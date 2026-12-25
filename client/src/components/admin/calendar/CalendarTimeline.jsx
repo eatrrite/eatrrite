@@ -1,0 +1,20 @@
+import { CalendarHourLines } from "@/components/admin/calendar/CalendarHourLines";
+import { CalendarTimeGutter } from "@/components/admin/calendar/CalendarTimeGutter";
+import { CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/constants/admin/calendar";
+import { calendarGridHeightPx } from "@/utils/admin/calendarTimeline";
+import { cn } from "cn";
+
+// The hours down the left with a line for each. The children are the day columns.
+export function CalendarTimeline({ className, children }) {
+  const gridHeight = calendarGridHeightPx();
+
+  return (
+    <div className="flex" style={{ height: gridHeight + CALENDAR_TIMELINE_EDGE_PAD_PX * 2 }}>
+      <CalendarTimeGutter />
+      <div className={cn("relative min-w-0 flex-1", className)} style={{ marginTop: CALENDAR_TIMELINE_EDGE_PAD_PX, height: gridHeight }}>
+        <CalendarHourLines />
+        {children}
+      </div>
+    </div>
+  );
+}

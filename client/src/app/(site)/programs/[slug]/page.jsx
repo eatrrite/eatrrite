@@ -1,0 +1,53 @@
+import { pageMetadata } from "@/utils/shared/seo";
+import { programPath, ROUTES } from "@/constants/routes/routes";
+import { redirect } from "next/navigation";
+import { PageBanner } from "@/components/layout/PageBanner";
+import { ClosingBlock } from "@/components/shared/ClosingBlock";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { serviceData } from "@/utils/shared/structuredData";
+import { ProgramAbout } from "@/components/programs/ProgramAbout";
+import { ProgramBenefits } from "@/components/programs/ProgramBenefits";
+import { PackageCards } from "@/components/shared/PackageCards";
+import { PageSection } from "@/components/shared/section/PageSection";
+import { SectionIntro } from "@/components/shared/section/SectionIntro";
+import { pageFood } from "@/constants/home/floatingFood";
+import { getCollection, getPage } from "@/services/cms/cmsContent";
+
+// All four slugs are prerendered by generateStaticParams, so no loading state is needed.
+export const instant = false;
+
+async function findProgram(slug) {
+  const programs = await getCollection("programs");
+  return programs.find((p) => p.slug === slug);
+}
+
+export async function generateStaticParams() {
+  const programs = await getCollection("programs");
+  return programs.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const program = await findProgram((await params).slug);
+  if (!program) return {};
+  return pageMetadata({ title: program.seoTitle, description: program.seoDescription ?? program.summary, path: programPath(program.slug) });
+}
+
+// One program. An unknown slug goes to /programs.
+export default async function ProgramPage({ params }) {
+  const program = await findProgram((await params).slug);
+  if (!program) redirect(ROUTES.programs);
+  const copy = (await getPage("programs-page")).detail;
+  return (
+    <>
+      <JsonLd data={serviceData(program.name, program.seoDescription ?? program.summary, programPath(program.slug))} />
+      <PageBanner title={program.short} crumb="Programs" path={programPath(program.slug)} parent={{ name: "Programs", path: ROUTES.programs }} />
+      <ProgramAbout program={program} pill={copy.aboutPill} />
+      <ProgramBenefits program={program} benefitsTitle={copy.benefitsTitle} idealTitle={copy.idealTitle} />
+      <PageSection tone="white" food={pageFood(7)}>
+        <SectionIntro eyebrow={copy.packagesPill} title={copy.packagesTitle} lead={copy.packagesLead} center eyebrowHeading />
+        <PackageCards />
+      </PageSection>
+      <ClosingBlock pathname={programPath(program.slug)} />
+    </>
+  );
+}

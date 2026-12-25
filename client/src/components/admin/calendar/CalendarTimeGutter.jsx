@@ -1,0 +1,23 @@
+import { CALENDAR_HOUR_HEIGHT_PX, CALENDAR_TIMELINE_EDGE_PAD_PX } from "@/constants/admin/calendar";
+import { calendarHourMarks } from "@/utils/admin/calendarTimeline";
+import { formatTime, toTime } from "@/utils/shared/dateTime";
+
+export function CalendarTimeGutter() {
+  const hours = calendarHourMarks();
+
+  return (
+    <div className="relative w-14 shrink-0 sm:w-16">
+      {hours.map((hour, index) => (
+        <p
+          key={hour}
+          className="absolute right-2 -translate-y-1/2 text-[10px] text-muted-foreground sm:text-xs"
+          style={{
+            top: CALENDAR_TIMELINE_EDGE_PAD_PX + index * CALENDAR_HOUR_HEIGHT_PX,
+          }}
+        >
+          {formatTime(toTime(hour * 60))}
+        </p>
+      ))}
+    </div>
+  );
+}

@@ -1,10 +1,11 @@
 # Eat Rrite
 
-Next.js site and admin for www.eatrrite.com, the nutrition practice of Mukta Patil. Client work: fixes, SEO, speed and automation, not a redesign.
+Website and admin for www.eatrrite.com, the nutrition practice of Mukta Patil: `client/` (Next.js, port 3000) and `server/` (Express, port 4000). Client work: fixes, SEO, speed and automation, not a redesign.
 
 ## Commands
 
-`bun run dev` · `bun run lint` · `bun test` · `bun run build`
+`client/`: `bun run dev` · `bun run lint` · `bun test` · `bun run build`
+`server/`: `bun run dev` · `bun run test`
 
 ## Client rules
 
@@ -14,7 +15,7 @@ Next.js site and admin for www.eatrrite.com, the nutrition practice of Mukta Pat
 - No health information or personal data in URLs, logs or tracking events.
 - Eat Rrite is online, pan-India and abroad. Pages show only `BRAND.headOperations`, never a street address.
 - The GitHub repo is public: no passwords, keys or private phone numbers in code or docs.
-- `.env.local` may point at the live database: never run tests, seeds or write queries against it.
+- `server/.env` may point at the live database: never run tests, seeds or write queries against it. In `server/` use `bun run test`, not `bun test`, which would load that file.
 - Show Mukta before going live. Mukta owns every account.
 
 ## Docs
@@ -26,7 +27,7 @@ Read the one you need before you change that part, and update it in the same com
 
 | File | Read it for |
 | --- | --- |
-| `README.md` | Setup, stack, accounts, environment, database |
+| `README.md` | Setup, stack, accounts, environment, deployment, database |
 | `docs/features.md` | How booking, questionnaire, contact, admin, copy and SEO work, with every edge case |
 | `docs/whatsapp.md` | Message templates (exact wording), WhatsApp setup, error codes |
 | `docs/tasks.md` | What is left; tick items off as they are done |
@@ -35,5 +36,5 @@ Read the one you need before you change that part, and update it in the same com
 
 Do not add a doc when a section in one of these will do. No plan files.
 
-Next.js version notes:
-@AGENTS.md
+Next.js version notes (for `client/`):
+@client/AGENTS.md

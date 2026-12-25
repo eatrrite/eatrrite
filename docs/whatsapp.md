@@ -2,7 +2,7 @@
 
 The site sends templates through Kapso; it has no inbox or webhook of its own. Who gets what, and when: `features.md`, Messages. Progress: `tasks.md`.
 
-Booking or contact form → `services/whatsapp.ts` → Kapso → Meta → customer or team. Mukta replies in the WhatsApp Business app or at inbox.kapso.ai.
+Booking or contact form → `server/lib/whatsapp.js` → Kapso → Meta → customer or team. Mukta replies in the WhatsApp Business app or at inbox.kapso.ai.
 
 ## Connect the live number
 
@@ -15,8 +15,8 @@ The live sender is +91 96398 77483 (`BRAND.phone`). It stays on the WhatsApp Bus
 3. Kapso → Phone numbers → Connect new number → **WhatsApp Business App**. Sign in with a Facebook account that can open the portfolio.
 4. Scan the QR code from the app on Mukta's phone. If Meta asks for an SMS or voice code instead, **stop**: that is the wrong path ([help](https://docs.kapso.ai/docs/how-to/whatsapp/coexistence-troubleshooting)).
 5. Choose whether to share old chats. This cannot be changed later.
-6. Set `KAPSO_API_KEY`, `WHATSAPP_PHONE_NUMBER_ID` and `WHATSAPP_ADMIN_NUMBERS` in `.env.local` and Vercel.
-7. Copy the templates: `bun run whatsapp:templates 29573576805570734 <live Messaging account ID>` (the first is the test account). `WHATSAPP_TOKEN` belongs to the Meta system user `eatrrite-api`, which needs access to the live account. Wait until all 6 are Active.
+6. Set `KAPSO_API_KEY`, `WHATSAPP_PHONE_NUMBER_ID` and `WHATSAPP_ADMIN_NUMBERS` in `server/.env` and on Render.
+7. Copy the templates, in `server/`: `bun run whatsapp:templates 29573576805570734 <live Messaging account ID>` (the first is the test account). `WHATSAPP_TOKEN` belongs to the Meta system user `eatrrite-api`, which needs access to the live account. Wait until all 6 are Active.
 8. Redeploy, and invite Mukta in Kapso as `human_agent`.
 
 Cost: Kapso is free up to 2,000 messages a month. Meta charges about ₹0.14 per message to India (third-party figure).
