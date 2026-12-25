@@ -1,12 +1,12 @@
 "use client";
 
 import { Coffee, Plus } from "lucide-react";
-import { ScheduleTimeSlotRow } from "@/components/admin/schedule/ScheduleTimeSlotRow";
+import { ScheduleWindowRow } from "@/components/admin/schedule/ScheduleWindowRow";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { WEEKDAY_LABELS } from "@/features/admin/constants/schedule";
 import type { DaySchedule } from "@/types/schedule";
-import { addWindow, changeWindow, openHours, removeWindow, setDayOpen, slotProblems } from "@/features/admin/utils/schedule";
+import { addWindow, changeWindow, openHours, removeWindow, setDayOpen, windowProblems } from "@/features/admin/utils/schedule";
 import { cn } from "cn";
 
 type ScheduleDayCardProps = {
@@ -18,8 +18,8 @@ type ScheduleDayCardProps = {
 // One weekday: open or closed, and its working windows.
 export function ScheduleDayCard({ day, onChange }: ScheduleDayCardProps) {
   const label = WEEKDAY_LABELS[day.day];
-  const hours = day.isOpen ? openHours(day.slots) : null;
-  const problems = day.isOpen ? slotProblems(day.slots) : {};
+  const hours = day.isOpen ? openHours(day.windows) : null;
+  const problems = day.isOpen ? windowProblems(day.windows) : {};
 
   return (
     <article
@@ -71,14 +71,14 @@ export function ScheduleDayCard({ day, onChange }: ScheduleDayCardProps) {
       <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1 space-y-2.5">
           {day.isOpen ? (
-            day.slots.map((slot) => (
-              <ScheduleTimeSlotRow
-                key={slot.id}
-                slot={slot}
-                canRemove={day.slots.length > 1}
-                problem={problems[slot.id]}
-                onChange={(changes) => onChange(changeWindow(day, slot.id, changes))}
-                onRemove={() => onChange(removeWindow(day, slot.id))}
+            day.windows.map((window) => (
+              <ScheduleWindowRow
+                key={window.id}
+                window={window}
+                canRemove={day.windows.length > 1}
+                problem={problems[window.id]}
+                onChange={(changes) => onChange(changeWindow(day, window.id, changes))}
+                onRemove={() => onChange(removeWindow(day, window.id))}
               />
             ))
           ) : (

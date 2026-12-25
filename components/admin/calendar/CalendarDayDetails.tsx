@@ -9,15 +9,16 @@ import { Button } from "@/components/ui/button";
 import type { BookingConfig } from "@/features/admin/types/appointments";
 import { appointmentsOnDate } from "@/features/admin/utils/calendar";
 import { toDateValue } from "@/features/admin/utils/dates";
-import type { OccupiedSlot } from "@/features/appointment/types/slots";
-import { adminSlotTimes } from "@/features/appointment/utils/appointmentSlots";
+import type { Slot } from "@/features/appointment/types/slots";
+import { adminSlotSource } from "@/features/admin/utils/appointmentSlots";
+import { openTimes } from "@/features/appointment/utils/slots";
 import type { Appointment } from "@/types/appointment";
 import { plural } from "@/utils/plural";
 
 type CalendarDayDetailsProps = {
   date: Date;
   appointments: Appointment[];
-  hiddenSlots: OccupiedSlot[];
+  hiddenSlots: Slot[];
   config: BookingConfig;
   canAdd: boolean;
   onAdd: () => void;
@@ -29,6 +30,7 @@ export function CalendarDayDetails({ date, appointments, hiddenSlots, config, ca
   const dateKey = toDateValue(date);
   const dayItems = appointmentsOnDate(appointments, date).sort((a, b) => a.time.localeCompare(b.time));
   const hiddenTimes = hiddenSlots.filter((slot) => slot.date === dateKey).map((slot) => slot.time);
+  const freeTimes = openTimes(dateKey, adminSlotSource(config, appointments), { isAdmin: true });
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -47,7 +49,7 @@ export function CalendarDayDetails({ date, appointments, hiddenSlots, config, ca
         </Button>
       </div>
 
-      <CalendarDayHiddenSlots date={dateKey} times={adminSlotTimes(dateKey, config.days, appointments, config.settings)} hiddenTimes={hiddenTimes} />
+      <CalendarDayHiddenSlots date={dateKey} times={freeTimes} hiddenTimes={hiddenTimes} />
 
       <div className="mt-4 flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto">
         {dayItems.length === 0 ? (

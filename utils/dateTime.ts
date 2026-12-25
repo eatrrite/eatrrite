@@ -4,9 +4,8 @@ import { twoDigits } from "@/utils/twoDigits";
 
 const IST_OFFSET_MINUTES = 330;
 const IST_SHIFT_MS = IST_OFFSET_MINUTES * 60 * 1000;
-const CLOCK = /^\s*(\d{1,2}):([0-5]\d)(?::[0-5]\d)?\s*([ap]m)?\s*$/i;
 
-// "HH:mm" to minutes since midnight. Pass times that are already normalized.
+// "HH:mm" to minutes since midnight.
 export function toMinutes(time: string): number {
   const [hour, minute] = time.split(":").map(Number);
   return hour * 60 + minute;
@@ -15,23 +14,6 @@ export function toMinutes(time: string): number {
 // Minutes since midnight to "HH:mm".
 export function toTime(minutes: number): string {
   return `${twoDigits(Math.floor(minutes / 60))}:${twoDigits(minutes % 60)}`;
-}
-
-// A 12-hour clock hour to a 24-hour one. Null when the hour cannot be on a 12-hour clock.
-function to24Hour(hour: number, meridiem: string | undefined): number | null {
-  if (!meridiem) return hour;
-  if (hour < 1 || hour > 12) return null;
-  if (meridiem === "pm") return hour === 12 ? 12 : hour + 12;
-  return hour === 12 ? 0 : hour;
-}
-
-// Normalizes "9:05", "09:05", "09:05:30" and "9:05 pm" to "HH:mm". Null when it is not a time.
-export function parseClock(input: string): string | null {
-  const match = CLOCK.exec(input);
-  if (!match) return null;
-  const hour = to24Hour(Number(match[1]), match[3]?.toLowerCase());
-  if (hour === null || hour > 23) return null;
-  return toTime(hour * 60 + Number(match[2]));
 }
 
 // The current date and minute of day in India.

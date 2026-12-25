@@ -1,7 +1,6 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { env } from "@/config/env";
-import { APPOINTMENT_SETTINGS } from "@/features/appointment/constants/appointment-settings";
 
 // Everything the server does with Razorpay: create the order, and check the two signatures.
 // The browser checkout is in razorpayCheckout.ts.
@@ -21,7 +20,7 @@ export async function createOrder(feeRupees: number, receipt: string, notes: Rec
     method: "POST",
     headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/json" },
     signal: AbortSignal.timeout(TIMEOUT_MS),
-    body: JSON.stringify({ amount: feeRupees * 100, currency: APPOINTMENT_SETTINGS.currency, receipt, notes }),
+    body: JSON.stringify({ amount: feeRupees * 100, currency: "INR", receipt, notes }),
   });
   const data: OrderResponse = await response.json();
   if (!response.ok || !data.id || !data.amount || !data.currency) {

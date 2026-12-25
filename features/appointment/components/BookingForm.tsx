@@ -5,7 +5,7 @@ import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 import { SelectField } from "@/components/shared/form/SelectField";
 import { SubmitButton } from "@/components/shared/form/SubmitButton";
 import { TextField } from "@/components/shared/form/TextField";
-import { validateBooking } from "@/features/appointment/utils/bookingRules";
+import { validateBooking } from "@/features/appointment/utils/validateBooking";
 import { useBooking } from "@/features/appointment/hooks/useBooking";
 import { showToast } from "@/utils/showToast";
 import { toOptions } from "@/utils/toOptions";

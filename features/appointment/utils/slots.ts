@@ -1,94 +1,71 @@
-import { DEFAULT_BOOKING_SETTINGS } from "@/features/appointment/constants/appointment-settings";
-import { EATRRITE_AVAILABLE_TIMES } from "@/features/appointment/constants/eatrrite-available-times";
-import type { Block, BookingSettings, IstNow, OccupiedSlot, SlotContext, SlotWindow, WeeklyHours } from "@/features/appointment/types/slots";
-import { windowsFor } from "@/features/appointment/utils/hours";
-import { nowIst, parseClock, toMinutes, toTime } from "@/utils/dateTime";
+import type { Slot, SlotError, SlotOptions, SlotSource } from "@/features/appointment/types/slots";
+import { weekdayName } from "@/features/appointment/utils/hours";
+import { addDays, isValidDate, nowIst, toMinutes, toTime } from "@/utils/dateTime";
 
-// Start times: what the working hours offer on a date, minus taken blocks, hidden slots and the past.
+// The booking rules (docs/appointment-rules.md), for the website and the admin. slotError() holds
+// every rule; openTimes() lists the start times it accepts.
 
-// The span one booking occupies: its start plus the call and prep time.
-function blockOf(time: string, blockMinutes: number): Block {
-  const start = toMinutes(time);
-  return [start, start + blockMinutes];
-}
+export const SLOT_TAKEN = "That slot was just booked. Please pick another time.";
 
-// Touching blocks do not overlap: one may end at the minute the next begins.
-function blocksOverlap(a: Block, b: Block): boolean {
-  return a[0] < b[1] && b[0] < a[1];
-}
-
-// Two start times clash when their blocks overlap.
-export function timesOverlap(timeA: string, timeB: string, blockMinutes: number): boolean {
-  return blocksOverlap(blockOf(timeA, blockMinutes), blockOf(timeB, blockMinutes));
-}
-
-// Sorts blocks and joins any that overlap or touch.
-export function mergeBlocks(blocks: Block[]): Block[] {
-  const sorted = [...blocks].sort((a, b) => a[0] - b[0]);
-  const merged: Block[] = [];
-  for (const block of sorted) {
-    const last = merged[merged.length - 1];
-    if (last && block[0] <= last[1]) last[1] = Math.max(last[1], block[1]);
-    else merged.push([block[0], block[1]]);
+// Every start time the working hours offer on a date, whether or not it is free.
+function startTimes(date: string, { days, settings }: SlotSource): string[] {
+  const windows = days.find((item) => item.day === weekdayName(date))?.windows ?? [];
+  const times: string[] = [];
+  for (const window of windows) {
+    const lastStart = toMinutes(window.closeTime) - settings.meetingMinutes;
+    for (let start = toMinutes(window.openTime); start <= lastStart; start += settings.startStepMinutes) times.push(toTime(start));
   }
-  return merged;
+  return times;
 }
 
-// The blocks already taken on one date. Rows with an unreadable time are ignored.
-function occupiedBlocks(date: string, occupied: OccupiedSlot[], blockMinutes: number): Block[] {
-  const blocks: Block[] = [];
-  for (const row of occupied) {
-    if (row.date !== date) continue;
-    const time = parseClock(row.time);
-    if (time) blocks.push(blockOf(time, blockMinutes));
+// True when a booking is too close to this one. Bookings may touch but not overlap.
+export function isTaken({ date, time }: Slot, { taken, settings }: SlotSource): boolean {
+  return taken.some((other) => other.date === date && Math.abs(toMinutes(other.time) - toMinutes(time)) < settings.blockMinutes);
+}
+
+function isHidden({ date, time }: Slot, { hidden }: SlotSource): boolean {
+  return hidden.some((other) => other.date === date && other.time === time);
+}
+
+// The rules only customers must follow: hidden slots, the booking window and past times.
+function customerError(slot: Slot, source: SlotSource, now: { date: string; minutes: number }): SlotError | null {
+  const { date, time } = slot;
+  const { bookingDaysAhead } = source.settings;
+  if (isHidden(slot, source)) return { code: "not-offered", message: "That time slot is not offered." };
+  if (date < now.date || date > addDays(now.date, bookingDaysAhead)) {
+    return { code: "out-of-window", message: `Please choose a date within the next ${bookingDaysAhead} days.` };
   }
-  return mergeBlocks(blocks);
-}
-
-// Start times of one window: every step from opening to the latest start,
-// where the whole block fits before closing plus prep and clears the taken blocks.
-function startsInWindow(window: SlotWindow, taken: Block[], settings: BookingSettings): number[] {
-  const starts: number[] = [];
-  for (let start = window.start; start <= window.latestStart; start += settings.startStepMinutes) {
-    const block = blockOf(toTime(start), settings.blockMinutes);
-    const fits = block[1] <= window.capacityEnd;
-    const free = !taken.some((other) => blocksOverlap(block, other));
-    if (fits && free) starts.push(start);
+  if (date === now.date && toMinutes(time) <= now.minutes) {
+    return { code: "past", message: "That time has already passed. Pick another slot." };
   }
-  return starts;
+  return null;
 }
 
-export function isPastSlot(date: string, time: string, now: IstNow = nowIst()): boolean {
-  if (date < now.date) return true;
-  return date === now.date && toMinutes(time) <= now.minutes;
+// Why a slot cannot be booked, or null when it can.
+export function slotError(slot: Slot, source: SlotSource, { isAdmin = false, now = nowIst() }: SlotOptions = {}): SlotError | null {
+  if (!isValidDate(slot.date)) return { code: "invalid-date", message: "Choose a valid appointment date." };
+  if (!startTimes(slot.date, source).includes(slot.time)) return { code: "not-offered", message: "That time slot is not offered." };
+  if (!isAdmin) {
+    const problem = customerError(slot, source, now);
+    if (problem) return problem;
+  }
+  if (isTaken(slot, source)) return { code: "taken", message: SLOT_TAKEN };
+  return null;
 }
 
-// A slot hidden by the admin. Times compare after normalizing, so "9:00" matches "09:00".
-export function isDisabledSlot(date: string, time: string, disabled: OccupiedSlot[] = []): boolean {
-  const wanted = parseClock(time) ?? time;
-  return disabled.some((slot) => slot.date === date && (parseClock(slot.time) ?? slot.time) === wanted);
+// The start times that can be booked on a date.
+export function openTimes(date: string, source: SlotSource, options: SlotOptions = {}): string[] {
+  if (!isValidDate(date)) return [];
+  return startTimes(date, source).filter((time) => slotError({ date, time }, source, options) === null);
 }
 
-// The times that can be picked on a date: offered, free, not hidden and (unless hidePast is false) not past.
-export function availableTimes(date: string, context: SlotContext = {}): string[] {
-  const {
-    weekly = EATRRITE_AVAILABLE_TIMES,
-    settings = DEFAULT_BOOKING_SETTINGS,
-    occupied = [],
-    disabled = [],
-    now = nowIst(),
-    hidePast = true,
-  } = context;
-  const taken = occupiedBlocks(date, occupied, settings.blockMinutes);
-  const starts = new Set(windowsFor(date, weekly, settings).flatMap((window) => startsInWindow(window, taken, settings)));
-  const times = [...starts].sort((a, b) => a - b).map(toTime);
-  return times.filter((time) => {
-    if (hidePast && isPastSlot(date, time, now)) return false;
-    return !isDisabledSlot(date, time, disabled);
-  });
-}
-
-// Every start time the working hours offer on a date, ignoring bookings.
-export function offeredTimes(date: string, weekly: WeeklyHours = EATRRITE_AVAILABLE_TIMES, settings: BookingSettings = DEFAULT_BOOKING_SETTINGS): string[] {
-  return availableTimes(date, { weekly, settings, hidePast: false });
+// Open times for every day a customer can book, keyed by date. Days with none are left out.
+export function openDays(source: SlotSource, now = nowIst()): Record<string, string[]> {
+  const openByDate: Record<string, string[]> = {};
+  for (let ahead = 0; ahead <= source.settings.bookingDaysAhead; ahead += 1) {
+    const date = addDays(now.date, ahead);
+    const times = openTimes(date, source, { now });
+    if (times.length > 0) openByDate[date] = times;
+  }
+  return openByDate;
 }

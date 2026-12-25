@@ -7,7 +7,7 @@ import { useAdminSave } from "@/features/admin/hooks/useAdminSave";
 import { saveAppointmentAction } from "@/features/admin/services/appointmentActions";
 import type { BookingConfig } from "@/features/admin/types/appointments";
 import { missingBasics, startValues, timeChoices } from "@/features/admin/utils/appointmentForm";
-import { adminSlotError } from "@/features/appointment/utils/appointmentSlots";
+import { appointmentTimeError } from "@/features/admin/utils/appointmentSlots";
 import type { Appointment, AppointmentInput } from "@/types/appointment";
 import type { Lead } from "@/types/lead";
 
@@ -30,7 +30,7 @@ export function AppointmentFormDialog({ appointment, defaults, appointments, lea
   const { saving, save } = useAdminSave();
 
   const missing = missingBasics(values);
-  const slotError = missing.length === 0 ? adminSlotError(values, config.days, appointments, config.settings, appointment) : null;
+  const slotError = missing.length === 0 ? appointmentTimeError(values, config, appointments, appointment) : null;
   const times = timeChoices(values.date, config, appointments, appointment);
 
   // A new day has its own hours, so a time that no longer fits is cleared.

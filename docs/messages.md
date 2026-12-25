@@ -204,7 +204,7 @@ To add a message: write it here, create the template in Meta, add it to `WHATSAP
 | Reminder: one channel fails | The hour is recorded (the other sent it). Both fail: retried next run |
 | Reminder email permanently failing | Reminders stay on the first unsent hour, so the WhatsApp reminders (3 and 24 h) wait too; fix SMTP |
 | Contact form filled by a bot (hidden `website` field) | Told it worked, nothing sent, log line |
-| Contact form message is a sales pitch (`isPromotionalMessage`) | Nothing sent; error toast with the phone number, log line without the message. If a new pitch gets through, add it to `scripts/check-enquiry-spam.ts`, add a phrase or word, and run `bun run check:enquiry` |
+| Contact form message is a sales pitch (`isPromotionalMessage`) | Nothing sent; error toast with the phone number, log line without the message. If a new pitch gets through, add it to `tests/enquirySpam.test.ts`, add a phrase or word, and run `bun test` |
 | Contact form: team email and WhatsApp both fail | Error toast with the phone number; no acknowledgement to the visitor |
 | Admin opens "View appointment" signed out | Sign-in page, then that appointment's details (`?next=`) |
 | Meet button in testing | Templates hold `www.eatrrite.com`, so test buttons open the live site; the questionnaire link only works there if that deployment uses the same database |

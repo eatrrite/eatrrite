@@ -1,5 +1,5 @@
 // Two checks for sales pitches: a whole sales phrase, or several different sales words.
-// After changing a list or a limit, run `bun run check:enquiry`.
+// After changing a list or a limit, run `bun test`.
 
 // One match is enough to block, so each pattern is a whole phrase, never a lone word.
 const SALES_PHRASES = [

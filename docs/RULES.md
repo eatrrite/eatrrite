@@ -36,7 +36,8 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `config/` | Server environment variables |
 | `types/` | Shared types, including the records the booking and admin features both use: `appointment.ts`, `questionnaire.ts`, `lead.ts`, `schedule.ts` |
 | `db/migrations/` | SQL to run in Neon, numbered in order |
-| `scripts/` | Run with `bun run`: checks, `db:migrate`, the one-time Cosmic imports, `whatsapp:templates` |
+| `tests/` | Everything `bun test` runs, with its made-up data |
+| `scripts/` | Run with `bun run`: `db:migrate`, the one-time Cosmic imports, `whatsapp:templates` |
 
 New feature code goes in `features/<feature>/`. Import it with `@/features/<feature>/...`. A feature never imports another feature's internals, with one exception: the admin uses the booking rules and questionnaire helpers from `features/appointment/` (never the other way round). Shared code (`components/ui`, `utils/apiResponse`, `services/database`) never imports from a feature.
 
@@ -107,6 +108,6 @@ No clinic, dental or other-brand wording in names, files, comments or text. The 
 ## Done means
 
 - The client rules in `CLAUDE.md` still hold (₹800 fee, no program fees, "PMOS", no product line, consent for client stories).
-- Lint, type check and build pass.
+- Lint, `bun test` and build pass.
 - The change is tested in the browser.
 - `docs/tasks.md` and `README.md` match the code.

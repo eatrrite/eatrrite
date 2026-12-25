@@ -4,27 +4,27 @@ import { Trash2 } from "lucide-react";
 import { TimeSelect } from "@/components/admin/forms/TimeSelect";
 import { Button } from "@/components/ui/button";
 import { HALF_HOUR_TIMES } from "@/features/admin/constants/schedule";
-import type { ScheduleTimeSlot } from "@/types/schedule";
+import type { WorkingWindow } from "@/types/schedule";
 
-type ScheduleTimeSlotRowProps = {
-  slot: ScheduleTimeSlot;
+type ScheduleWindowRowProps = {
+  window: WorkingWindow;
   canRemove: boolean;
   /** What is wrong with this window; it is not saved until fixed. */
   problem?: string;
-  onChange: (changes: Partial<ScheduleTimeSlot>) => void;
+  onChange: (changes: Partial<WorkingWindow>) => void;
   onRemove: () => void;
 };
 
 // One working window: from, to, and a button to remove it.
-export function ScheduleTimeSlotRow({ slot, canRemove, problem, onChange, onRemove }: ScheduleTimeSlotRowProps) {
+export function ScheduleWindowRow({ window, canRemove, problem, onChange, onRemove }: ScheduleWindowRowProps) {
   return (
     <div>
       <div className="flex items-center gap-1.5 sm:gap-3">
         <div className="min-w-0 flex-1 sm:max-w-[11rem]">
           <TimeSelect
             options={HALF_HOUR_TIMES}
-            id={`window-${slot.id}-open`}
-            value={slot.openTime}
+            id={`window-${window.id}-open`}
+            value={window.openTime}
             onChange={(openTime) => onChange({ openTime })}
           />
         </div>
@@ -32,8 +32,8 @@ export function ScheduleTimeSlotRow({ slot, canRemove, problem, onChange, onRemo
         <div className="min-w-0 flex-1 sm:max-w-[11rem]">
           <TimeSelect
             options={HALF_HOUR_TIMES}
-            id={`window-${slot.id}-close`}
-            value={slot.closeTime}
+            id={`window-${window.id}-close`}
+            value={window.closeTime}
             onChange={(closeTime) => onChange({ closeTime })}
           />
         </div>

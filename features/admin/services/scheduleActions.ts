@@ -20,9 +20,9 @@ export async function saveScheduleAction(days: DaySchedule[]): Promise<ActionRes
     const sql = db();
     const openDays = days.filter((day) => day.isOpen);
     const inserts = openDays.flatMap((day) =>
-      day.slots.map((slot) => sql`
+      day.windows.map((window) => sql`
         insert into er_schedule_slots (id, weekday, start_time, end_time)
-        values (${isUuid(slot.id) ? slot.id : crypto.randomUUID()}, ${day.day}, ${slot.openTime}, ${slot.closeTime})`),
+        values (${isUuid(window.id) ? window.id : crypto.randomUUID()}, ${day.day}, ${window.openTime}, ${window.closeTime})`),
     );
     await sql.transaction([sql`delete from er_schedule_slots`, ...inserts]);
     updateTag(BOOKING_CONFIG_TAG);

@@ -1,6 +1,7 @@
+import { expect, test } from "bun:test";
 import { isPromotionalMessage } from "@/features/contact/utils/isPromotionalMessage";
 
-// Checks the contact form's sales-pitch filter. Run with `bun run check:enquiry`. Sends nothing.
+// The contact form's sales-pitch filter.
 // When a new pitch gets through, add its text to PITCHES first, then a phrase that catches it.
 
 const PITCHES = [
@@ -37,11 +38,10 @@ const GENUINE = [
   "Can you boost my energy and gut health? Your website looks good.",
 ];
 
-const missed = PITCHES.filter((message) => !isPromotionalMessage(message));
-const wronglyBlocked = GENUINE.filter((message) => isPromotionalMessage(message));
+test.each(PITCHES)("blocks the pitch: %s", (message) => {
+  expect(isPromotionalMessage(message)).toBe(true);
+});
 
-missed.forEach((message) => console.error(`FAIL: pitch got through: ${message}`));
-wronglyBlocked.forEach((message) => console.error(`FAIL: genuine enquiry blocked: ${message}`));
-
-if (missed.length > 0 || wronglyBlocked.length > 0) process.exit(1);
-console.log(`Enquiry filter OK: ${PITCHES.length} pitches blocked, ${GENUINE.length} genuine enquiries allowed.`);
+test.each(GENUINE)("lets the enquiry through: %s", (message) => {
+  expect(isPromotionalMessage(message)).toBe(false);
+});

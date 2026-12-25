@@ -15,12 +15,12 @@ import { CalendarViewSwitch } from "@/components/admin/calendar/CalendarViewSwit
 import type { BookingConfig } from "@/features/admin/types/appointments";
 import { calendarTitle, moveDate, viewFromAddress } from "@/features/admin/utils/calendar";
 import { toDateValue } from "@/features/admin/utils/dates";
-import type { OccupiedSlot } from "@/features/appointment/types/slots";
+import type { Slot } from "@/features/appointment/types/slots";
 import type { Appointment } from "@/types/appointment";
 import type { Lead } from "@/types/lead";
 import { todayIst } from "@/utils/dateTime";
 
-type CalendarPageProps = { appointments: Appointment[]; leads: Lead[]; hiddenSlots: OccupiedSlot[]; config: BookingConfig };
+type CalendarPageProps = { appointments: Appointment[]; leads: Lead[]; hiddenSlots: Slot[]; config: BookingConfig };
 
 // The calendar beside the chosen day, with the appointment sheet and dialogs. The month, week or
 // day on screen always follows from the one chosen date.

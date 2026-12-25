@@ -9,7 +9,7 @@ import { SectionIntro } from "@/components/shared/section/SectionIntro";
 import { Suspense } from "react";
 import { LoadingState } from "@/components/shared/LoadingState";
 import { connection } from "next/server";
-import { getBookingSettings, getServices, getWeeklyHours } from "@/features/appointment/services/bookingConfig";
+import { getBookingSettings, getScheduleDays, getServices } from "@/features/appointment/services/bookingConfig";
 import { hoursNote } from "@/features/appointment/utils/hours";
 import { getPage } from "@/features/cms/services/cmsContent";
 import { pageFood } from "@/constants/home/floatingFood";
@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
 // The fee, call length, hours and services come from the database, read per request.
 async function BookingSection() {
   await connection();
-  const [settings, services, weekly, copy] = await Promise.all([getBookingSettings(), getServices(), getWeeklyHours(), getPage("booking-page")]);
+  const [settings, services, days, copy] = await Promise.all([getBookingSettings(), getServices(), getScheduleDays(), getPage("booking-page")]);
   const fee = settings.feeRupees;
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[2fr_3fr] lg:gap-12">
@@ -32,7 +32,7 @@ async function BookingSection() {
         <div className="rounded-xl border border-beige-deep bg-beige-light p-6 md:p-8">
           <p className="m-0 type-eyebrow text-accent-deep">Reserve your slot</p>
           <h3 className="mt-2 mb-6 font-heading text-xl font-bold text-ink">Consultation booking</h3>
-          <BookingForm feeRupees={fee} meetingMinutes={settings.meetingMinutes} hours={hoursNote(weekly)} services={services} />
+          <BookingForm feeRupees={fee} meetingMinutes={settings.meetingMinutes} hours={hoursNote(days)} services={services} />
         </div>
       </BlurIn>
     </div>

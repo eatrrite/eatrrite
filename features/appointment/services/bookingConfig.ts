@@ -1,16 +1,16 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { QuestionnaireQuestion, QuestionnaireQuestionType } from "@/types/questionnaire";
-import type { BookingSettings, WeeklyHours } from "@/features/appointment/types/slots";
+import type { BookingSettings } from "@/features/appointment/types/slots";
 import { WEEKDAYS } from "@/features/appointment/utils/hours";
-import type { DaySchedule, Weekday } from "@/types/schedule";
+import type { DaySchedule, Weekday, WorkingWindow } from "@/types/schedule";
 import { db } from "@/services/database";
 
 // Settings, working hours, services and questions change rarely, so they are cached.
 // Every admin change to them calls updateTag(BOOKING_CONFIG_TAG), so the next read is fresh.
 export const BOOKING_CONFIG_TAG = "booking-config";
 
-type ScheduleRow = { id: string; weekday: Weekday; start: string; end: string };
+type ScheduleRow = WorkingWindow & { weekday: Weekday };
 
 export async function getBookingSettings(): Promise<BookingSettings> {
   "use cache";
@@ -30,30 +30,17 @@ export async function getBookingSettings(): Promise<BookingSettings> {
   };
 }
 
-async function getScheduleRows(): Promise<ScheduleRow[]> {
+// The working hours, one entry per weekday. A weekday with no rows is closed.
+export async function getScheduleDays(): Promise<DaySchedule[]> {
   "use cache";
   cacheTag(BOOKING_CONFIG_TAG);
   cacheLife("hours");
-  const rows = await db()`
-    select id, weekday, to_char(start_time, 'HH24:MI') as start, to_char(end_time, 'HH24:MI') as end
-    from er_schedule_slots order by start_time`;
-  return rows as ScheduleRow[];
-}
-
-// The working hours as the slot rules read them. A weekday with no rows is closed.
-export async function getWeeklyHours(): Promise<WeeklyHours> {
-  const rows = await getScheduleRows();
-  return Object.fromEntries(
-    WEEKDAYS.map((day) => [day, rows.filter((row) => row.weekday === day).map(({ start, end }) => ({ start, end }))]),
-  ) as WeeklyHours;
-}
-
-// The same rows as the admin Schedule page edits them: one card per day, windows with ids.
-export async function getScheduleDays(): Promise<DaySchedule[]> {
-  const rows = await getScheduleRows();
+  const rows = (await db()`
+    select id, weekday, to_char(start_time, 'HH24:MI') as "openTime", to_char(end_time, 'HH24:MI') as "closeTime"
+    from er_schedule_slots order by start_time`) as ScheduleRow[];
   return WEEKDAYS.map((day) => {
-    const slots = rows.filter((row) => row.weekday === day).map((row) => ({ id: row.id, openTime: row.start, closeTime: row.end }));
-    return { day, isOpen: slots.length > 0, slots };
+    const windows = rows.filter((row) => row.weekday === day).map(({ id, openTime, closeTime }) => ({ id, openTime, closeTime }));
+    return { day, isOpen: windows.length > 0, windows };
   });
 }
 

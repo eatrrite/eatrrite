@@ -3,7 +3,7 @@ import { toAppointment, toLead, toTodo, type AppointmentRow, type LeadRow, type 
 import type { RecentLead } from "@/features/admin/types/dashboard";
 import type { BookingConfig } from "@/features/admin/types/appointments";
 import { getBookingSettings, getScheduleDays, getServices } from "@/features/appointment/services/bookingConfig";
-import type { OccupiedSlot } from "@/features/appointment/types/slots";
+import type { Slot } from "@/features/appointment/types/slots";
 import { db } from "@/services/database";
 
 // What the admin pages read. Every page checks the session (requireAdmin) before calling these.
@@ -43,7 +43,7 @@ export async function listHiddenSlots() {
   const rows = await db()`
     select to_char(date, 'YYYY-MM-DD') as date, to_char(time, 'HH24:MI') as time
     from er_hidden_slots where date >= (now() at time zone 'Asia/Kolkata')::date order by date, time`;
-  return rows as OccupiedSlot[];
+  return rows as Slot[];
 }
 
 // The three numbers on the Account page.

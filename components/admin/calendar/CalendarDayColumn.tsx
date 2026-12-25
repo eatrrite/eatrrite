@@ -6,7 +6,8 @@ import type { BookingConfig } from "@/features/admin/types/appointments";
 import { appointmentsOnDate } from "@/features/admin/utils/calendar";
 import { placeAppointments } from "@/features/admin/utils/calendarOverlap";
 import { toDateValue } from "@/features/admin/utils/dates";
-import { adminSlotTimes } from "@/features/appointment/utils/appointmentSlots";
+import { adminSlotSource } from "@/features/admin/utils/appointmentSlots";
+import { openTimes } from "@/features/appointment/utils/slots";
 import type { Appointment } from "@/types/appointment";
 
 type CalendarDayColumnProps = {
@@ -22,13 +23,13 @@ type CalendarDayColumnProps = {
 
 // One day on the timeline: its appointments, over the free times that can be clicked to add one.
 export function CalendarDayColumn({ date, appointments, config, canAdd, wide = false, onOpen, onAddAt }: CalendarDayColumnProps) {
-  const { days, settings } = config;
-  const openTimes = canAdd ? adminSlotTimes(toDateValue(date), days, appointments, settings) : [];
+  const { settings } = config;
+  const freeTimes = canAdd ? openTimes(toDateValue(date), adminSlotSource(config, appointments), { isAdmin: true }) : [];
   const placed = placeAppointments(appointmentsOnDate(appointments, date), settings.blockMinutes);
 
   return (
     <>
-      <CalendarOpenTimes times={openTimes} stepMinutes={settings.startStepMinutes} onAdd={(time) => onAddAt(date, time)} />
+      <CalendarOpenTimes times={freeTimes} stepMinutes={settings.startStepMinutes} onAdd={(time) => onAddAt(date, time)} />
       {placed.map(({ appointment, place }) => (
         <CalendarAppointmentBlock
           key={appointment.id}

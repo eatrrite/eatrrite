@@ -6,7 +6,7 @@ import { isUuid } from "@/utils/validate";
 const MAX_NOTES = 5000;
 
 // What is wrong with an appointment form, or null. Whether the time is free is checked separately
-// (adminSlotError).
+// (appointmentTimeError).
 export function appointmentMistake(input: AppointmentInput, services: string[]): string | null {
   if (!isUuid(input.leadId)) return "Choose a lead.";
   if (!isValidDate(input.date) || !/^\d{2}:\d{2}$/.test(input.time)) return "Choose a date and time.";

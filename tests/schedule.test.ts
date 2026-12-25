@@ -1,20 +1,20 @@
 import { expect, test } from "bun:test";
-import { addWindow, changeWindow, closingChange, removeWindow, setDayOpen, slotProblems, weekHasProblems } from "@/features/admin/utils/schedule";
+import { addWindow, changeWindow, closingChange, removeWindow, setDayOpen, windowProblems, weekHasProblems } from "@/features/admin/utils/schedule";
 import type { DaySchedule } from "@/types/schedule";
 
 const day: DaySchedule = {
   day: "monday",
   isOpen: true,
-  slots: [{ id: "a", openTime: "11:30", closeTime: "14:00" }, { id: "b", openTime: "15:30", closeTime: "17:30" }],
+  windows: [{ id: "a", openTime: "11:30", closeTime: "14:00" }, { id: "b", openTime: "15:30", closeTime: "17:30" }],
 };
 
 test("moving a start past its end carries the end along", () => {
-  expect(changeWindow(day, "a", { openTime: "14:30" }).slots[0]).toEqual({ id: "a", openTime: "14:30", closeTime: "15:30" });
+  expect(changeWindow(day, "a", { openTime: "14:30" }).windows[0]).toEqual({ id: "a", openTime: "14:30", closeTime: "15:30" });
 });
 
 test("an end before its start is a problem, and so is an overlap", () => {
-  expect(slotProblems(changeWindow(day, "a", { closeTime: "11:00" }).slots)).toEqual({ a: "The end time must be after the start time." });
-  expect(slotProblems(changeWindow(day, "a", { closeTime: "16:00" }).slots)).toEqual({ b: "This window overlaps the one before it." });
+  expect(windowProblems(changeWindow(day, "a", { closeTime: "11:00" }).windows)).toEqual({ a: "The end time must be after the start time." });
+  expect(windowProblems(changeWindow(day, "a", { closeTime: "16:00" }).windows)).toEqual({ b: "This window overlaps the one before it." });
 });
 
 test("a closed day never has problems", () => {
@@ -30,5 +30,5 @@ test("only closing a day or removing a window asks first", () => {
 });
 
 test("a day opened for the first time gets one window", () => {
-  expect(setDayOpen({ day: "friday", isOpen: false, slots: [] }, true).slots).toHaveLength(1);
+  expect(setDayOpen({ day: "friday", isOpen: false, windows: [] }, true).windows).toHaveLength(1);
 });

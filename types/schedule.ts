@@ -1,8 +1,9 @@
-// The weekly working hours as the Schedule page edits them (er_schedule_slots).
+// The weekly working hours (er_schedule_slots): one entry per weekday, Monday first.
 
 export type Weekday = "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
 
-export type ScheduleTimeSlot = {
+/** One stretch of working hours, as "HH:mm" strings. */
+export type WorkingWindow = {
   id: string;
   openTime: string;
   closeTime: string;
@@ -11,5 +12,5 @@ export type ScheduleTimeSlot = {
 export type DaySchedule = {
   day: Weekday;
   isOpen: boolean;
-  slots: ScheduleTimeSlot[];
+  windows: WorkingWindow[];
 };

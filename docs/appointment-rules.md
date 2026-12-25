@@ -1,6 +1,6 @@
 # Appointment Rules
 
-How booking times work. Settings, hours, services and questions live in Neon; the logic is in `features/appointment/utils/`. Never copy these numbers into other code.
+How booking times work. Settings, hours, services and questions live in Neon; the rules are in `features/appointment/utils/slots.ts` (`slotError` and `openTimes`, for the website and the admin). Never copy these numbers into other code.
 
 ## Settings (`er_settings`)
 
@@ -28,7 +28,7 @@ How booking times work. Settings, hours, services and questions live in Neon; th
 2. Blocks may touch but not overlap: after a 12:00 booking, 12:45 is free and 12:30 is not.
 3. Confirmed, finalizing and completed bookings take a slot, and so does a live hold. Cancelled and expired ones free it.
 4. Past times, hidden slots and dates outside the window cannot be booked.
-5. The API checks again at payment, so an old screen cannot double-book. `bookingError` returns `invalid-date`, `not-offered`, `out-of-window`, `past` or `taken` (409; the rest are 400).
+5. The API checks again at payment, so an old screen cannot double-book. `slotError` returns `invalid-date`, `not-offered`, `out-of-window`, `past` or `taken` (409; the rest are 400).
 6. The admin follows the same rules but may record past appointments. An edit that keeps its own date and time always saves.
 
 ## Booking steps in code
@@ -51,6 +51,6 @@ How booking times work. Settings, hours, services and questions live in Neon; th
 | Meet link fails | Nothing saved; the customer can submit again |
 | `APPS_SCRIPT_URL` not set | Placeholder Meet link |
 
-Checks: `bun run check:rules`, `bun run check:booking`, and `bun test` for payments.
+Checks: `bun test` (`tests/slots.test.ts` holds these rules).
 
 Not built: admin screens for the settings, services and questions (edit them in Neon).

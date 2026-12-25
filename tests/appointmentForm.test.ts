@@ -1,5 +1,7 @@
 import { expect, test } from "bun:test";
+import { appointmentTimeError } from "@/features/admin/utils/appointmentSlots";
 import { missingBasics, startValues, timeChoices } from "@/features/admin/utils/appointmentForm";
+import type { AppointmentStatus } from "@/types/appointment";
 import { anAppointment, CONFIG, FRIDAY, MONDAY } from "./adminRecords";
 
 const LEAD = { id: "l1", name: "Asha", phone: "9876543210", appointmentCount: 0, createdAt: "", updatedAt: "" };
@@ -26,11 +28,27 @@ test("times taken by other appointments are not offered", () => {
 });
 
 test("an edit keeps its own time, even one the hours no longer offer", () => {
-  const old = anAppointment({ time: "17:00" });
-  expect(timeChoices(MONDAY, CONFIG, [old], old)).toContain("17:00");
-  expect(timeChoices("2026-12-14", CONFIG, [old], old)).not.toContain("17:00");
+  const old = anAppointment({ time: "18:00" });
+  expect(timeChoices(MONDAY, CONFIG, [old], old)).toContain("18:00");
+  expect(timeChoices("2026-12-14", CONFIG, [old], old)).not.toContain("18:00");
 });
 
 test("a closed day offers no times", () => {
   expect(timeChoices(FRIDAY, CONFIG, [], null)).toEqual([]);
+});
+
+test("an appointment cannot overlap another, and a cancelled one frees its time", () => {
+  const others = [anAppointment({ id: "b" }), anAppointment({ id: "c", time: "15:30", status: "cancelled" })];
+  const problem = (time: string, status: AppointmentStatus = "upcoming") => appointmentTimeError(anAppointment({ time, status }), CONFIG, others);
+  expect(problem("12:30")).toContain("already uses this time");
+  expect(problem("12:45")).toBeNull();
+  expect(problem("15:30")).toBeNull();
+  expect(problem("10:00")).toContain("working hours");
+  expect(problem("12:30", "cancelled")).toBeNull();
+});
+
+test("an edit may keep an old time outside the hours, unless someone else has it now", () => {
+  const old = anAppointment({ time: "10:00" });
+  expect(appointmentTimeError(old, CONFIG, [old], old)).toBeNull();
+  expect(appointmentTimeError(old, CONFIG, [old, anAppointment({ id: "b", time: "10:00" })], old)).toContain("already uses this time");
 });

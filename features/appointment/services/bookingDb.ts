@@ -1,7 +1,7 @@
 import "server-only";
 import type { BookingInput } from "@/features/appointment/types/booking";
-import type { BookingSettings, OccupiedSlot, SlotSource } from "@/features/appointment/types/slots";
-import { getBookingSettings, getWeeklyHours } from "@/features/appointment/services/bookingConfig";
+import type { BookingSettings, Slot, SlotSource } from "@/features/appointment/types/slots";
+import { getBookingSettings, getScheduleDays } from "@/features/appointment/services/bookingConfig";
 import { addDays, todayIst } from "@/utils/dateTime";
 import { db } from "@/services/database";
 
@@ -11,31 +11,31 @@ export const BOOKING_LOCK = 7301;
 
 // Slots taken from today to the end of the booking window: booked appointments
 // (not cancelled) and payment holds that have not run out.
-async function occupiedSlots(days: number): Promise<OccupiedSlot[]> {
+async function takenSlots(daysAhead: number): Promise<Slot[]> {
   const from = todayIst();
-  const to = addDays(from, days);
+  const to = addDays(from, daysAhead);
   const rows = await db()`
     select to_char(date, 'YYYY-MM-DD') as date, to_char(time, 'HH24:MI') as time
     from er_appointments where status <> 'cancelled' and date between ${from}::date and ${to}::date
     union all
     select to_char(date, 'YYYY-MM-DD') as date, to_char(time, 'HH24:MI') as time
     from er_slot_holds where expires_at > now() and date between ${from}::date and ${to}::date`;
-  return rows as OccupiedSlot[];
+  return rows as Slot[];
 }
 
-// Everything the customer-side slot rules need, fresh from the database.
+// Everything the slot rules need, fresh from the database.
 export async function slotSource(): Promise<SlotSource> {
-  const [weekly, settings] = await Promise.all([getWeeklyHours(), getBookingSettings()]);
-  const [occupied, hidden] = await Promise.all([occupiedSlots(settings.bookingDaysAhead), hiddenSlots()]);
-  return { weekly, settings, occupied, hidden };
+  const [days, settings] = await Promise.all([getScheduleDays(), getBookingSettings()]);
+  const [taken, hidden] = await Promise.all([takenSlots(settings.bookingDaysAhead), hiddenSlots()]);
+  return { days, settings, taken, hidden };
 }
 
 // Start times the admin hid, from today on.
-async function hiddenSlots(): Promise<OccupiedSlot[]> {
+async function hiddenSlots(): Promise<Slot[]> {
   const rows = await db()`
     select to_char(date, 'YYYY-MM-DD') as date, to_char(time, 'HH24:MI') as time
     from er_hidden_slots where date >= ${todayIst()}::date`;
-  return rows as OccupiedSlot[];
+  return rows as Slot[];
 }
 
 // Holds the slot while the customer pays. Null when a booking or another hold already uses it.

@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { PAYMENT_STATUSES } from "@/features/admin/constants/appointments";
 import { getBookingConfig, listAppointments } from "@/features/admin/services/adminQueries";
 import { appointmentMistake } from "@/features/admin/utils/checkAppointment";
-import { adminSlotError } from "@/features/appointment/utils/appointmentSlots";
+import { appointmentTimeError } from "@/features/admin/utils/appointmentSlots";
 import { assertAdmin } from "@/features/auth/services/session";
 import { db } from "@/services/database";
 import type { AppointmentInput, PaymentStatus } from "@/types/appointment";
@@ -16,13 +16,13 @@ import { cleanIds } from "@/features/admin/utils/cleanIds";
 // Throws when the form is wrong or the time breaks a booking rule. It reads the database, not
 // what the browser had on screen.
 async function checkAppointment(input: AppointmentInput, id?: string) {
-  const [{ days, settings, services }, appointments] = await Promise.all([getBookingConfig(), listAppointments()]);
+  const [config, appointments] = await Promise.all([getBookingConfig(), listAppointments()]);
   const original = appointments.find((item) => item.id === id);
   if (id && !original) throw new UserError("This appointment could not be found.");
   // A renamed service stays valid on the appointments that already have it.
-  const mistake = appointmentMistake(input, original ? [...services, original.service] : services);
+  const mistake = appointmentMistake(input, original ? [...config.services, original.service] : config.services);
   if (mistake) throw new UserError(mistake);
-  const problem = adminSlotError(input, days, appointments, settings, original);
+  const problem = appointmentTimeError(input, config, appointments, original);
   if (problem) throw new UserError(problem);
 }
 

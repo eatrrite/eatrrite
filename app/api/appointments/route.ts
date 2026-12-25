@@ -5,7 +5,8 @@ import { attachOrder, createHold, releaseHold, slotSource } from "@/features/app
 import { createOrder } from "@/features/appointment/services/razorpay";
 import type { BookingInput } from "@/features/appointment/types/booking";
 import type { BookingSettings } from "@/features/appointment/types/slots";
-import { customerSlotError, SLOT_TAKEN, validateBooking } from "@/features/appointment/utils/bookingRules";
+import { SLOT_TAKEN, slotError } from "@/features/appointment/utils/slots";
+import { validateBooking } from "@/features/appointment/utils/validateBooking";
 import { fail, ok, readJson } from "@/utils/apiResponse";
 
 // Creates the Razorpay order for a held slot. If that fails the slot is freed again.
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
     const booking = checked.data;
 
     const source = await slotSource();
-    const problem = customerSlotError(booking.date, booking.time, source);
+    const problem = slotError(booking, source);
     if (problem) return fail(problem.message, problem.code === "taken" ? 409 : 400);
 
     const holdId = await createHold(booking.date, booking.time, source.settings);

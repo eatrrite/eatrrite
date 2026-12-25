@@ -41,7 +41,7 @@ A post with an empty required field is left out, with a log line. Images, tables
 
 - **New field:** add it to the JSON and add a metafield with the **same key** in Cosmic.
 - `COSMIC_WRITE_KEY` is only for the import scripts (`cms:import`, `cms:import-posts`). Both already ran; they stop if the content exists.
-- `bun run check:cms` checks that the copy survives the trip into Cosmic and back.
+- `bun test` checks that the copy survives the trip into Cosmic and back.
 - A list item without an image gets the previous item's image, so send `null` for empty fields.
 - Delete objects before their type; deleting a type leaves its objects behind.
 - Free plan: 10,000 uncached requests a month, 1,000 objects.

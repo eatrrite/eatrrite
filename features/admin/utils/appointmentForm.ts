@@ -1,5 +1,6 @@
 import type { BookingConfig } from "@/features/admin/types/appointments";
-import { adminSlotTimes } from "@/features/appointment/utils/appointmentSlots";
+import { adminSlotSource } from "@/features/admin/utils/appointmentSlots";
+import { openTimes } from "@/features/appointment/utils/slots";
 import type { Appointment, AppointmentInput, PaymentStatus } from "@/types/appointment";
 import type { Lead } from "@/types/lead";
 
@@ -17,7 +18,7 @@ export function startValues(appointment: Appointment | null, leads: Lead[], defa
 
 /** Start times to pick on a date. An edit keeps its saved time even if the hours changed since. */
 export function timeChoices(date: string, config: BookingConfig, appointments: Appointment[], editing: Appointment | null): string[] {
-  const open = adminSlotTimes(date, config.days, appointments, config.settings, editing?.id);
+  const open = openTimes(date, adminSlotSource(config, appointments, editing?.id), { isAdmin: true });
   if (editing?.date !== date || open.includes(editing.time)) return open;
   return [...open, editing.time].sort();
 }
