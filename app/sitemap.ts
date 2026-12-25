@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts();
   const pages = [
     ROUTES.home, ROUTES.about, ROUTES.doctors, ROUTES.programs, ROUTES.pricing,
-    ROUTES.blog, ROUTES.contact, ROUTES.appointment, ROUTES.cohort, ROUTES.media, ROUTES.privacy,
+    ROUTES.blog, ROUTES.contact, ROUTES.book, ROUTES.cohort, ROUTES.media, ROUTES.privacy,
     ...programs.map((program) => programPath(program.slug)),
     ...posts.map((post) => blogPath(post.slug)),
   ];

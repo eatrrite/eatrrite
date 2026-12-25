@@ -22,7 +22,7 @@ export async function ClosingBlock({ pathname }: { pathname: string }) {
           <p className="mt-3 mb-0 text-sm text-text">{cite}</p>
         </BlurIn>
         <BlurIn delay={0.15} className="flex flex-wrap justify-center gap-3">
-          <LinkButton href={ROUTES.appointment} size="xl">Book a Consultation</LinkButton>
+          <LinkButton href={ROUTES.book} size="xl">Book a Consultation</LinkButton>
           <Button size="xl" variant="outline" nativeButton={false} render={<a href={whatsappLink(whatsappMessageFor(pathname, programs))} target="_blank" rel="noopener" />}>
             <Icon icon={faWhatsapp} className="text-whatsapp" />
             WhatsApp

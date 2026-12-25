@@ -14,7 +14,7 @@ export function CohortCta({ copy, id, food }: { copy: CtaCopy; id?: string; food
       <div className="flex flex-col items-center gap-8 rounded-xl border border-border bg-white px-6 py-12 text-center sm:px-12">
         <SectionIntro eyebrow={copy.pill} title={copy.title} lead={copy.text} center />
         <BlurIn delay={0.2}>
-          <LinkButton href={ROUTES.appointment} size="xl">{copy.cta}</LinkButton>
+          <LinkButton href={ROUTES.book} size="xl">{copy.cta}</LinkButton>
         </BlurIn>
       </div>
     </PageSection>

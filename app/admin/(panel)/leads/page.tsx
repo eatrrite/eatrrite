@@ -1,4 +1,4 @@
-import { LeadsPage } from "@/components/admin/leads/LeadsPage";
+import { LeadsPage } from "@/features/admin/components/leads/LeadsPage";
 import { listLeads } from "@/features/admin/services/adminQueries";
 import { getQuestions } from "@/features/appointment/services/bookingConfig";
 import { ageLimits } from "@/features/appointment/utils/questionnaire";

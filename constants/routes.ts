@@ -11,7 +11,7 @@ export const ROUTES = {
   pricing: "/pricing",
   blog: "/blog",
   contact: "/contact",
-  appointment: "/book",
+  book: "/book",
   media: "/media",
   privacy: "/privacy-policy",
   appointmentConfirmed: "/appointment-confirmed",
@@ -50,7 +50,7 @@ export const adminAppointmentPath = (appointmentId: string) => `${ADMIN_ROUTES.a
 export const adminLeadPath = (leadId: string) => `${ADMIN_ROUTES.leads}?id=${leadId}`;
 
 // Site header menu.
-type NavLink = { label: string; href: string; children?: { label: string; href: string }[] };
+export type NavLink = { label: string; href: string; children?: NavLink[] };
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: ROUTES.home },
@@ -75,6 +75,6 @@ export const FOOTER_LINKS = [
   { label: "Programs", href: ROUTES.programs },
   { label: "Pricing", href: ROUTES.pricing },
   { label: "Blog", href: ROUTES.blog },
-  { label: "Appointment", href: ROUTES.appointment },
+  { label: "Appointment", href: ROUTES.book },
   { label: "Contact", href: ROUTES.contact },
 ];

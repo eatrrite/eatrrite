@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { cn } from "cn";
 
-// Menu and close icons crossfade with a blur, as in the Pico header.
+// Menu and close icons crossfade with a blur.
 export function MenuToggle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const icon = "absolute size-6 transition-all duration-300";
   return (

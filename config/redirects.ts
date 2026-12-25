@@ -22,17 +22,17 @@ const PAGES: [string, string][] = [
   ["/pricing.php", ROUTES.pricing],
   ["/blog.php", ROUTES.blog],
   ["/contact.php", ROUTES.contact],
-  ["/appointment.php", ROUTES.appointment],
-  ["/appointment", ROUTES.appointment],
+  ["/appointment.php", ROUTES.book],
+  ["/appointment", ROUTES.book],
   ["/cohort.php", ROUTES.cohort],
-  ["/appointment-thank-you.php", ROUTES.appointment],
+  ["/appointment-thank-you.php", ROUTES.book],
   ["/appointment-confirmed.php", ROUTES.appointmentConfirmed],
   // Old site pages found in Google (brief §3). More are added once Search Console lists them.
   ["/nutricare-for-mom-to-be.php", programPath("female-hormone-health")],
   // Old PHP pages with no page of their own now: send them home or to the closest page.
   ["/snackbar.php", ROUTES.home],
   ["/cohort-form/:path*", ROUTES.cohort],
-  ["/appointment-form/:path*", ROUTES.appointment],
+  ["/appointment-form/:path*", ROUTES.book],
   ["/snackbar-form/:path*", ROUTES.home],
 ];
 

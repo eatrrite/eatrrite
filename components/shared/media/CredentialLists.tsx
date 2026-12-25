@@ -1,5 +1,5 @@
 import { Mic, Newspaper, Sparkles, type LucideIcon } from "lucide-react";
-import { BlurInItem } from "@/components/motion/BlurIn";
+import { BlurIn } from "@/components/motion/BlurIn";
 import { getPage } from "@/features/cms/services/cmsContent";
 
 // "Featured in" and "Spoken at" (brief §5.2) as two cards of name chips. Publication names are
@@ -13,7 +13,7 @@ export async function CredentialLists() {
       {credentials.rows.slice(1).map((row, index) => {
         const Icon = ICONS[row.label] ?? Sparkles;
         return (
-          <BlurInItem key={row.label} delay={0.05 + index * 0.08} className="h-full list-none">
+          <BlurIn as="li" key={row.label} delay={0.05 + index * 0.08} className="h-full list-none">
             <div className="relative h-full overflow-hidden rounded-lg border border-border bg-white p-6">
               <div className="flex items-center gap-3">
                 <span className="inline-flex size-10 items-center justify-center rounded-full bg-primary text-white">
@@ -27,7 +27,7 @@ export async function CredentialLists() {
                 ))}
               </ul>
             </div>
-          </BlurInItem>
+          </BlurIn>
         );
       })}
     </ul>

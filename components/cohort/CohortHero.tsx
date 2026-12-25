@@ -22,7 +22,7 @@ export async function CohortHero() {
             <p className="mt-5 mb-0 max-w-2xl text-text">{hero.text}</p>
           </BlurIn>
           <BlurIn delay={0.2} className="mt-8">
-            <LinkButton href={ROUTES.appointment} size="xl">{hero.cta}</LinkButton>
+            <LinkButton href={ROUTES.book} size="xl">{hero.cta}</LinkButton>
           </BlurIn>
           <BlurIn delay={0.26}>
             <ul className="mt-10 mb-0 flex flex-wrap gap-8 p-0">

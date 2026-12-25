@@ -4,7 +4,7 @@ import { twoDigits } from "@/utils/twoDigits";
 
 type Stat = { value: string; label: string; href?: string };
 
-// Timeline of stats with numbered rows, as in the reference design AboutStats.
+// Timeline of stats with numbered rows.
 export async function FounderStats() {
   const home = await getPage("home-page");
   return (

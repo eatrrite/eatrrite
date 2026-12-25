@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/utils/seo";
 import { ROUTES } from "@/constants/routes";
-import { ContactAside } from "@/components/contact/ContactAside";
-import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactAside } from "@/features/contact/components/ContactAside";
+import { ContactForm } from "@/features/contact/components/ContactForm";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { BlurIn } from "@/components/motion/BlurIn";
 import { PageSection } from "@/components/shared/section/PageSection";

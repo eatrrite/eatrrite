@@ -1,26 +1,7 @@
-// Every reveal starts once the element's top edge has risen a quarter of the screen above the
-// bottom, so the visitor sees it animate after scrolling it into view (8% and 15% fired while it
-// was still near the edge, so it looked already done). amount 0: a share of a tall block
-// left it blank for a long scroll. One shared viewport for Reveal and BlurIn.
-const viewMargin = "0px 0px -25% 0px";
-export const revealViewport = { once: true, amount: 0, margin: viewMargin } as const;
+// How far into the screen an element must be before BlurIn shows it.
 
-// The footer sits at the end of the page, where its last items can never rise a quarter up a phone
-// screen, so it uses a smaller margin to always reveal.
-export const footerViewport = { once: true, amount: 0, margin: "0px 0px -4% 0px" } as const;
+// A quarter of the screen up from the bottom, so the visitor sees it move.
+export const REVEAL_MARGIN = "0px 0px -25% 0px";
 
-export const revealPresets = {
-  default: { y: 48, duration: 0.85 },
-  label: { y: 24, duration: 0.7 },
-  card: { y: 56, duration: 0.9 },
-  illustration: { y: 40, duration: 0.95 },
-  photos: { y: 40, duration: 0.95 },
-  copy: { y: 28, duration: 0.8 },
-  cta: { y: 48, duration: 0.95 },
-  footer: { y: 28, duration: 0.8 },
-  grid: { y: 36, duration: 0.85 },
-  banner: { y: 30, duration: 0.8 },
-  hero: { y: 28, duration: 0.8 },
-} as const;
-
-export type RevealPreset = keyof typeof revealPresets;
+// The footer's last lines can never rise that far on a phone.
+export const FOOTER_REVEAL_MARGIN = "0px 0px -4% 0px";

@@ -40,7 +40,7 @@ export function FloatActions({ programs }: { programs: readonly ProgramLink[] })
             size="lg"
             className="w-full min-w-0"
             nativeButton={false}
-            render={<Link prefetch={false} href={ROUTES.appointment} />}
+            render={<Link prefetch={false} href={ROUTES.book} />}
           >
             <CalendarDays />
             Book Appointment
@@ -54,7 +54,7 @@ export function FloatActions({ programs }: { programs: readonly ProgramLink[] })
       >
         <Link
           prefetch={false}
-          href={ROUTES.appointment}
+          href={ROUTES.book}
           aria-label="Book Appointment"
           className={`${floatBtn} bg-primary text-white`}
         >

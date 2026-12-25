@@ -20,7 +20,7 @@ type Props = { searchParams: Promise<{ appointmentId?: string }> };
 async function Confirmed({ searchParams }: Props) {
   const { appointmentId = "" } = await searchParams;
   const booking = isUuid(appointmentId) ? await getConfirmedBooking(appointmentId) : null;
-  if (!booking) redirect(ROUTES.appointment);
+  if (!booking) redirect(ROUTES.book);
   const questions = booking.meetLink ? [] : await getQuestions();
   return <ConfirmedBooking booking={booking} questions={questions} />;
 }

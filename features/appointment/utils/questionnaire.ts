@@ -64,7 +64,7 @@ export function unansweredRequiredCount(answers: QuestionnaireAnswers, questions
 }
 
 /** True when the lead has a name, age and gender and every required question has an answer. */
-export function isAdminQuestionnaireComplete(
+function isComplete(
   answers: QuestionnaireAnswers,
   lead: QuestionnaireProfile | undefined,
   questions: QuestionnaireQuestion[],
@@ -108,6 +108,6 @@ export function checkQuestionnaire(input: QuestionnaireInput, questions: Questio
   const profile = { name, age, gender };
   const known = input.answers.filter((item) => questions.some((question) => question.key === item.key));
   const answers = applyLeadToQuestionnaire(known, profile);
-  if (!isAdminQuestionnaireComplete(answers, profile, questions)) return { ok: false, error: "Please answer every required question." };
+  if (!isComplete(answers, profile, questions)) return { ok: false, error: "Please answer every required question." };
   return { ok: true, data: { ...profile, answers } };
 }

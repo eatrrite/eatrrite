@@ -31,7 +31,7 @@ export const organizationData = () => ({
   url: BRAND.url,
   logo: absolute(BRAND.logo),
   image: absolute(BRAND.shareImage),
-  telephone: "+919639877483",
+  telephone: BRAND.phoneHref.replace("tel:", ""),
   email: BRAND.email,
   founder: { "@id": PERSON_ID },
   foundingDate: "2018",

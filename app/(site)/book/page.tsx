@@ -17,7 +17,7 @@ import { pageFood } from "@/constants/home/floatingFood";
 export const metadata: Metadata = pageMetadata({
   title: "Book an Online Nutrition Consultation | Eat Rrite",
   description: "Book a consultation with Eat Rrite. Confirm your slot with a small fee, complete the questionnaire, then receive your Google Meet link.",
-  path: ROUTES.appointment,
+  path: ROUTES.book,
 });
 
 // The fee, call length, hours and services come from the database, read per request.
@@ -42,7 +42,7 @@ async function BookingSection() {
 export default function AppointmentPage() {
   return (
     <>
-      <PageBanner title="Book Appointment" path={ROUTES.appointment} />
+      <PageBanner title="Book Appointment" path={ROUTES.book} />
       <PageSection tone="white" food={pageFood(8)}>
         <Suspense fallback={<LoadingState label="Loading booking details…" className="min-h-96" />}>
           <BookingSection />

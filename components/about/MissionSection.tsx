@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BlurInItem } from "@/components/motion/BlurIn";
+import { BlurIn } from "@/components/motion/BlurIn";
 import { PageSection } from "@/components/shared/section/PageSection";
 import { SectionIntro } from "@/components/shared/section/SectionIntro";
 import { getPage } from "@/features/cms/services/cmsContent";
@@ -15,7 +15,7 @@ export async function MissionSection() {
       <SectionIntro eyebrow={mission.pill} title={mission.title} count={mission.cards.length} eyebrowHeading />
       <ol className="mt-10 mb-0 grid gap-5 p-0 md:grid-cols-3">
         {mission.cards.map((card, index) => (
-          <BlurInItem key={card.title} delay={0.1 + index * 0.08} className="group rounded-lg border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-beige-deep/40">
+          <BlurIn as="li" key={card.title} delay={0.1 + index * 0.08} className="group rounded-lg border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-beige-deep/40">
             <div className="flex items-center gap-3">
               <Image
                 src={card.image}
@@ -31,7 +31,7 @@ export async function MissionSection() {
             </div>
             {/* Each line break is doubled for a wider gap between paragraphs. */}
             <p className="mt-4 mb-0 text-sm leading-relaxed whitespace-pre-line text-text">{card.text.replaceAll("\n", "\n\n")}</p>
-          </BlurInItem>
+          </BlurIn>
         ))}
       </ol>
     </PageSection>

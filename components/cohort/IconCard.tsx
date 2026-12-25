@@ -1,5 +1,5 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-common-types";
-import { BlurInItem } from "@/components/motion/BlurIn";
+import { BlurIn } from "@/components/motion/BlurIn";
 import { Icon } from "@/components/shared/Icon";
 import { cn } from "cn";
 
@@ -16,7 +16,7 @@ export function IconCard({
   children?: React.ReactNode;
 }) {
   return (
-    <BlurInItem delay={delay} className={cn("group h-full rounded-lg border p-6 transition-all duration-300 hover:-translate-y-0.5", brand ? "border-accent/60 bg-beige" : "border-border bg-white hover:border-accent/50 hover:bg-beige-deep/40")}>
+    <BlurIn as="li" delay={delay} className={cn("group h-full rounded-lg border p-6 transition-all duration-300 hover:-translate-y-0.5", brand ? "border-accent/60 bg-beige" : "border-border bg-white hover:border-accent/50 hover:bg-beige-deep/40")}>
       <div className="flex items-center justify-between">
         <span className="flex size-12 items-center justify-center rounded-full bg-accent/20 text-lg text-primary transition-colors group-hover:bg-primary group-hover:text-white">
           <Icon icon={icon} />
@@ -26,6 +26,6 @@ export function IconCard({
       <h3 className="mt-5 mb-0 font-heading text-lg font-bold text-ink">{title}</h3>
       {text ? <p className="mt-2 mb-0 text-sm leading-relaxed text-text">{text}</p> : null}
       {children}
-    </BlurInItem>
+    </BlurIn>
   );
 }

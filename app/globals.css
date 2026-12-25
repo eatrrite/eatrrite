@@ -81,7 +81,7 @@
   --border: var(--er-color-border);
   --input: var(--er-color-input-border);
   --ring: var(--er-color-primary);
-  --radius: 0.875rem; /* reference design control radius (buttons, fields) */
+  --radius: 0.875rem; /* buttons and fields */
 
   --chart-1: var(--er-color-primary);
   --chart-2: var(--er-color-accent);
@@ -223,7 +223,7 @@
   --text-xl--line-height: 1.7;
 }
 
-/* Admin base type, same as the reference design base layer. */
+/* Admin base type. */
 /* Public site: the page and form fields are white (they sit on beige cards); the admin's page
    background is beige. */
 
@@ -394,7 +394,7 @@
   text-transform: uppercase;
 }
 
-/* ---- Admin surfaces and buttons, ported from reference design globals.css ---- */
+/* ---- Admin surfaces and buttons ---- */
 /* Shared 3D elevated button shell — color comes from each variant utility */
 @utility btn-elevated {
   border-radius: var(--radius);
@@ -732,11 +732,11 @@
 
 /* Hero headline: each letter slides up, fades in and sharpens, one after another (HeroTitle sets
    each letter's delay). Letters rest fully visible, so the outgoing headline simply fades out. */
-/* Page-load entrances in plain CSS (HeroMotion, Reveal immediate): rise, fade, clear the blur. */
+/* Page-load entrances in plain CSS (HeroMotion, PageBanner): rise, fade, clear the blur. */
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(var(--rise-y, 20px));
+    transform: translateY(20px);
     filter: blur(6px);
   }
   to {
@@ -751,7 +751,7 @@
 @keyframes reveal-rise {
   from {
     opacity: 0;
-    transform: translateY(var(--rise-y, 28px));
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -760,6 +760,12 @@
 }
 .reveal-rise {
   animation: reveal-rise 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+/* BlurIn: the look before and after is set on the element. */
+.appear {
+  transition-property: opacity, transform, filter;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,

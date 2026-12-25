@@ -45,7 +45,7 @@ export async function StorySection() {
             <FounderStats />
           </BlurIn>
           <BlurIn delay={0.24} className="mt-8">
-            <LinkButton href={ROUTES.appointment} size="xl">Get Consultation</LinkButton>
+            <LinkButton href={ROUTES.book} size="xl">Get Consultation</LinkButton>
           </BlurIn>
         </div>
       </div>

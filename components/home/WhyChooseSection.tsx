@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { BlurIn, BlurInItem } from "@/components/motion/BlurIn";
+import { BlurIn } from "@/components/motion/BlurIn";
 import { FLOATING_FOOD } from "@/constants/home/floatingFood";
 import { getPage } from "@/features/cms/services/cmsContent";
 import { PageSection } from "@/components/shared/section/PageSection";
 import { SectionIntro } from "@/components/shared/section/SectionIntro";
 
-// Why choose us in the reference design layout: round image left, numbered reasons right.
+// Why choose us: round image left, numbered reasons right.
 export async function WhyChooseSection() {
   const home = await getPage("home-page");
   const { why } = home;
@@ -23,13 +23,13 @@ export async function WhyChooseSection() {
           <SectionIntro eyebrow={why.pill} title={why.title} />
           <ul className="mt-8 mb-0 grid gap-6 p-0 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-7">
             {why.items.map((item, index) => (
-              <BlurInItem key={item.num} delay={0.1 + index * 0.06} className="group flex gap-4 border-t border-border pt-5 first:border-t-0 first:pt-0 sm:gap-5 sm:[&:nth-child(-n+2)]:border-t-0 sm:[&:nth-child(-n+2)]:pt-0">
+              <BlurIn as="li" key={item.num} delay={0.1 + index * 0.06} className="group flex gap-4 border-t border-border pt-5 first:border-t-0 first:pt-0 sm:gap-5 sm:[&:nth-child(-n+2)]:border-t-0 sm:[&:nth-child(-n+2)]:pt-0">
                   <span aria-hidden className="font-heading text-2xl font-bold text-accent/60 tabular-nums transition-colors group-hover:text-accent-deep sm:text-3xl">{item.num}</span>
                   <div className="min-w-0">
                     {"title" in item && item.title ? <h3 className="m-0 font-heading text-lg font-bold text-ink sm:text-xl">{item.title}</h3> : null}
                     <p className={"title" in item && item.title ? "mt-1.5 mb-0 text-sm leading-relaxed text-text" : "m-0 text-sm leading-relaxed text-text"}>{item.text}</p>
                   </div>
-              </BlurInItem>
+              </BlurIn>
             ))}
           </ul>
         </div>

@@ -1,6 +1,6 @@
 import { Sparkles } from "lucide-react";
 
-// reference design hero eyebrow, adapted for the dark hero overlay.
+// The small pill above the hero headline.
 export function HeroEyebrow({ text }: { text: string }) {
   return (
     <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/12 px-2.5 py-1.5 shadow-xs backdrop-blur-sm">

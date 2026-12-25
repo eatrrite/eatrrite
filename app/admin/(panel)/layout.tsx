@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import { AdminLayout } from "@/components/admin/AdminLayout";
+import { AdminLayout } from "@/features/admin/components/AdminLayout";
 import { LoadingState } from "@/components/shared/LoadingState";
 import { Toaster } from "@/components/ui/sonner";
 import { ensureProfile } from "@/features/auth/services/profiles";

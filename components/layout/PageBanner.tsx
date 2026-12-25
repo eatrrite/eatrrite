@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { breadcrumbData, type Crumb } from "@/utils/structuredData";
 
-// Copies .page-banner--photo from pages.css, with the brand's gold rule under the title.
-// Timings are from main.js.
+// The photo band at the top of every inner page, with the gold rule under the title.
 // `path` adds BreadcrumbList data for Google; `parent` is the level between Home and this page.
 export function PageBanner({ title, crumb, path, parent }: { title: string; crumb?: string; path: string; parent?: Crumb }) {
   return (
@@ -22,7 +20,7 @@ export function PageBanner({ title, crumb, path, parent }: { title: string; crum
       />
       <div aria-hidden className="absolute inset-0 bg-primary/80" />
       <div className="er-container relative z-2">
-        <Reveal preset="banner" immediate>
+        <div className="reveal-rise">
           <nav
             aria-label="Breadcrumb"
             className="mb-3 flex justify-center gap-2 text-[13px] tracking-[0.12em] text-white/75 uppercase"
@@ -31,12 +29,12 @@ export function PageBanner({ title, crumb, path, parent }: { title: string; crum
             <span aria-hidden>/</span>
             <span>{crumb ?? title}</span>
           </nav>
-        </Reveal>
-        <Reveal preset="banner" immediate delay={0.1}>
+        </div>
+        <div className="reveal-rise [animation-delay:0.1s]">
           <h1 className="type-banner mb-3 text-white">{title}</h1>
           {/* The gold rule every section heading has. */}
           <span aria-hidden className="mx-auto block h-[3px] w-14 rounded-full bg-accent" />
-        </Reveal>
+        </div>
       </div>
     </section>
   );

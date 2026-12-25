@@ -3,9 +3,7 @@ import { BlurIn } from "@/components/motion/BlurIn";
 import { twoDigits } from "@/utils/twoDigits";
 
 // Eyebrow, optional italic accent, title, lead and a large faded count, each
-// revealed one after another. Copies the reference design section headings. Gold from the
-// brand palette marks every section the same way: the eyebrow, a short rule under the title
-// and the faded count.
+// revealed one after another.
 export function SectionIntro({
   eyebrow,
   accent,

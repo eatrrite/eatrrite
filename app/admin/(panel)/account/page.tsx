@@ -1,9 +1,9 @@
 import { CalendarDays, ListTodo, Users } from "lucide-react";
-import { ProfileHeroCard } from "@/components/admin/account/ProfileHeroCard";
-import { ProfileQuickLinks } from "@/components/admin/account/ProfileQuickLinks";
-import { AdminPage } from "@/components/admin/AdminPage";
-import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import { StatCard } from "@/components/admin/StatCard";
+import { ProfileHeroCard } from "@/features/admin/components/account/ProfileHeroCard";
+import { ProfileQuickLinks } from "@/features/admin/components/account/ProfileQuickLinks";
+import { AdminPage } from "@/features/admin/components/AdminPage";
+import { AdminPageHeader } from "@/features/admin/components/AdminPageHeader";
+import { StatCard } from "@/features/admin/components/StatCard";
 import { countRecords } from "@/features/admin/services/adminQueries";
 import { ensureProfile } from "@/features/auth/services/profiles";
 import { requireAdmin } from "@/features/auth/services/session";

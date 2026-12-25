@@ -31,7 +31,7 @@ export async function CohortConsult() {
       </ol>
       <p className="mx-auto mt-8 mb-0 max-w-2xl text-center text-sm text-text">{steps.note}</p>
       <BlurIn delay={0.1} className="mt-8 flex justify-center">
-        <LinkButton href={ROUTES.appointment} size="xl">{steps.cta}</LinkButton>
+        <LinkButton href={ROUTES.book} size="xl">{steps.cta}</LinkButton>
       </BlurIn>
     </PageSection>
   );

@@ -1,4 +1,4 @@
-import { AppointmentsPage } from "@/components/admin/appointments/AppointmentsPage";
+import { AppointmentsPage } from "@/features/admin/components/appointments/AppointmentsPage";
 import { getBookingConfig, listAppointments, listLeads } from "@/features/admin/services/adminQueries";
 import { requireAdmin } from "@/features/auth/services/session";
 

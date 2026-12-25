@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { BlurIn, BlurInItem } from "@/components/motion/BlurIn";
+import { BlurIn } from "@/components/motion/BlurIn";
 import { PageSection } from "@/components/shared/section/PageSection";
 import { pageFood } from "@/constants/home/floatingFood";
 
@@ -21,12 +21,12 @@ export function ProgramBenefits({ program, benefitsTitle, idealTitle }: { progra
           </BlurIn>
           <ul className="mt-6 mb-0 grid gap-3 p-0">
             {program.benefits.map((benefit, index) => (
-              <BlurInItem key={benefit} delay={0.08 + index * 0.05} className="flex items-start gap-3 text-ink">
+              <BlurIn as="li" key={benefit} delay={0.08 + index * 0.05} className="flex items-start gap-3 text-ink">
                 <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent/25 text-primary">
                   <Check className="size-3.5" />
                 </span>
                 {benefit}
-              </BlurInItem>
+              </BlurIn>
             ))}
           </ul>
           <BlurIn delay={0.3} className="mt-8 rounded-lg border border-border bg-white p-5 sm:p-6">

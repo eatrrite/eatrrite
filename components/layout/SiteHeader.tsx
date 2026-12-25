@@ -7,14 +7,16 @@ import { AnimatePresence, m } from "framer-motion";
 import { useScrolled } from "@/hooks/useScrolled";
 import { BRAND } from "@/constants/brand";
 import { BookButton } from "./header/BookButton";
+import { DesktopNav } from "./header/DesktopNav";
 import { MenuToggle } from "./header/MenuToggle";
-import { NavLinks } from "./header/NavLinks";
+import { MobileNav } from "./header/MobileNav";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const transition = { duration: 0.45, ease };
 
 // Full-width bar at the top. Once the page scrolls it shrinks into a floating
-// rounded pill with blur, border and shadow, the way the Pico header does.
+// rounded pill with blur, border and shadow. Framer
+// Motion animates every value here, the background included.
 const BAR = {
   maxWidth: 1240,
   marginTop: 0,
@@ -52,7 +54,7 @@ export function SiteHeader() {
         transition={transition}
       />
       <m.nav
-        className={`mx-auto w-full border px-4 sm:px-5 bg-transparent ${scrolled ? "bg-white backdrop-blur-xl backdrop-saturate-150" : "bg-transparent"}`}
+        className={`mx-auto w-full border px-4 sm:px-5 ${scrolled ? "backdrop-blur-xl backdrop-saturate-150" : ""}`}
         initial={false}
         animate={scrolled ? (open ? PILL_OPEN : PILL) : BAR}
         transition={transition}
@@ -70,7 +72,7 @@ export function SiteHeader() {
             />
           </Link>
           <div className="hidden lg:block">
-            <NavLinks />
+            <DesktopNav />
           </div>
           <div className="hidden lg:block">
             <BookButton />
@@ -88,7 +90,7 @@ export function SiteHeader() {
               transition={transition}
             >
               <div className="mt-3 flex flex-col gap-3 border-t border-border pt-3 pb-1">
-                <NavLinks mobile onNavigate={close} />
+                <MobileNav onNavigate={close} />
                 <BookButton className="w-full" onClick={close} />
               </div>
             </m.div>

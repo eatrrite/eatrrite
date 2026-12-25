@@ -11,7 +11,7 @@ import { TestimonialCard } from "./TestimonialCard";
 
 type Testimonial = CmsPage<"home-page">["testimonials"]["items"][number];
 
-// Copies ReviewsCarousel from reference design: looping, autoplay, focused centre card.
+// The client stories: looping, autoplay, focused centre card.
 export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] }) {
   const [selected, setSelected] = useState(0);
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center" }, [Autoplay({ delay: 4500, stopOnInteraction: true })]);

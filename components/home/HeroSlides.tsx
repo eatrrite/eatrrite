@@ -15,11 +15,8 @@ const SWIPE_PX = 40;
 const arrow =
   "flex size-11 cursor-pointer items-center justify-center rounded-full bg-accent text-ink transition-[background-color,color,scale] duration-300 outline-none hover:bg-transparent hover:text-white active:scale-95 focus-visible:ring-2 focus-visible:ring-white";
 
-// Background slides, stacked: the current one fades in and sharpens while the last one fades
-// out and blurs. Previous and next arrows on the right edge and a swipe on phones. The slide
-// clock lives in HeroSlideProvider, so the headline changes with the picture. Only the first
-// picture is in the page at load (it is the largest paint); the others are added once the page
-// has finished loading, so they never compete with it.
+// The background slides, with arrows and a swipe on phones. Only the first picture is in the page at
+// load (it is the largest paint); the others are added once the page has finished loading.
 /** One background picture. `mobileFocus` is the left-right point kept in view on phones, e.g. "90%". */
 type HeroSlideImage = { image: string; mobileFocus: string };
 

@@ -9,7 +9,7 @@ import { PageSection } from "@/components/shared/section/PageSection";
 import { LinkButton } from "@/components/shared/section/LinkButton";
 import { SectionIntro } from "@/components/shared/section/SectionIntro";
 
-// Founder spotlight in the reference design about layout (3fr text, 2fr side).
+// The founder: text beside a photo (3 to 2).
 export async function AboutSection() {
   const home = await getPage("home-page");
   const { about } = home;

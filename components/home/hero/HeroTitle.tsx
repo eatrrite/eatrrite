@@ -1,29 +1,24 @@
 "use client";
 
 import { Fragment } from "react";
-import { useHeroSlide } from "@/components/home/hero/HeroSlideContext";
-import { BrushMark } from "./BrushMark";
 import { cn } from "cn";
+import { useHeroSlide } from "@/components/home/hero/HeroSlideContext";
+import { letterStarts } from "@/utils/letterStarts";
+import { BrushMark } from "./BrushMark";
 
 type HeroSlideCopy = { title: string; highlight: string };
 
 /** Gap between one letter's reveal and the next; a full headline writes in about 2 seconds. */
 const LETTER_STEP_MS = 15;
 
-// One size for every slide, so the headlines look alike and nothing below moves. The width is in
-// ch (it grows with the font), set so each headline wraps to three lines on tablets and up. Slide 1
-// is shorter copy, so it uses a tighter max-w to fill those three lines instead of leaving a gap.
-// Size classes come before leading-*: tailwind-merge drops a leading-* that comes before a text-* size.
-// All headlines share one grid cell, so the tallest sets the height (nothing below jumps when the
-// slide changes). From sm up every headline is three lines. Phones scale the size with the screen
-// (24px to 25.6px) so the longest stays at four lines, and the shorter ones sit at the bottom of the
-// cell (see self-end below), so any spare line is space under the pill, not a gap above the text.
+// One size for every slide. All headlines share one grid cell, so the tallest sets the height and
+// nothing below moves. They wrap to three lines from sm up, and at most four on phones.
+// Size classes come before leading-*, or tailwind-merge drops the leading.
 const TITLE =
   "text-[clamp(1.5rem,6.7vw,1.6rem)] sm:text-[2.25rem] lg:text-[2.35rem] xl:text-[2.5rem] m-0 font-heading leading-[1.12] font-bold tracking-tight text-white";
 
 // The hero headline for the current slide: white words, then the gold words with the brush mark.
-// Each letter reveals in turn (slide up, fade in, blur clears, as the site's headings do), so the
-// line seems to write itself. All headlines share one grid cell; only the current one is the H1.
+// Each letter reveals in turn, so the line seems to write itself. Only the current one is the H1.
 export function HeroTitle({ slides }: { slides: HeroSlideCopy[] }) {
   const { active } = useHeroSlide();
   return (
@@ -57,31 +52,28 @@ export function HeroTitle({ slides }: { slides: HeroSlideCopy[] }) {
   );
 }
 
-// Splits a line into words (never broken inside, hyphens included) and letters, each letter with
-// its own delay. `start` is the letter count before this line, so the gold part follows the white.
+// A line as words (never broken inside) and letters, each letter with its own delay. `start` is the
+// number of letters before this line, so the gold part follows the white.
 function Letters({ text, start, brush = false }: { text: string; start: number; brush?: boolean }) {
-  let index = start;
   const words = text.split(" ");
-  return words.map((word, w) => {
-    const last = brush && w === words.length - 1;
-    const letters = [...word].map((char, c) => (
-      <span key={c} className="hero-letter inline-block" style={{ animationDelay: `${index++ * LETTER_STEP_MS}ms` }}>
-        {char}
+  const starts = letterStarts(words, start);
+  return words.map((word, wordIndex) => (
+    <Fragment key={`${word}-${wordIndex}`}>
+      {wordIndex > 0 ? " " : null}
+      <span className="inline-block whitespace-nowrap">
+        {[...word].map((letter, letterIndex) => (
+          <span key={letterIndex} className="hero-letter inline-block" style={delayFor(starts[wordIndex] + letterIndex)}>
+            {letter}
+          </span>
+        ))}
+        {brush && wordIndex === words.length - 1 ? (
+          <span className="hero-letter ml-3 inline-block" style={delayFor(start + text.length + 1)}>
+            <BrushMark width={56} className="inline-block h-[0.8em] w-auto align-[-0.05em] text-accent" />
+          </span>
+        ) : null}
       </span>
-    ));
-    index++; // the space after the word
-    return (
-      <Fragment key={`${word}-${w}`}>
-        {w > 0 ? " " : null}
-        <span className="inline-block whitespace-nowrap">
-          {letters}
-          {last ? (
-            <span className="hero-letter ml-3 inline-block" style={{ animationDelay: `${index * LETTER_STEP_MS}ms` }}>
-              <BrushMark width={56} className="inline-block h-[0.8em] w-auto align-[-0.05em] text-accent" />
-            </span>
-          ) : null}
-        </span>
-      </Fragment>
-    );
-  });
+    </Fragment>
+  ));
 }
+
+const delayFor = (letterNumber: number) => ({ animationDelay: `${letterNumber * LETTER_STEP_MS}ms` });

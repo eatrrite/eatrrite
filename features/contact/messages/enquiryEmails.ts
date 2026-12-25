@@ -33,7 +33,7 @@ export async function sendEnquiryReceivedEmail(data: EnquiryInput): Promise<bool
       sectionTitle("Your enquiry") +
       detailsCard(enquiryRows(data)) +
       note("Ready to begin? You can book a 30-minute online consultation at a time that suits you.") +
-      button(`${env.siteUrl()}${ROUTES.appointment}`, "Book a consultation"),
+      button(`${env.siteUrl()}${ROUTES.book}`, "Book a consultation"),
   });
   const subject = `We have received your enquiry, ${firstName(data.name) || "thank you"}`;
   return sendMail({ to: data.email, subject, html });

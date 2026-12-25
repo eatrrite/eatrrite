@@ -2,7 +2,7 @@ import { cn } from "cn";
 import type { FloatingFoodItem } from "@/constants/home/floatingFood";
 import { FloatingFood } from "@/components/shared/section/FloatingFood";
 
-// One home section in the reference design pattern: alternating background,
+// One page section: alternating background,
 // bottom border, faint floating images behind the content.
 export function PageSection({
   id,

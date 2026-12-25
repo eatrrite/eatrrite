@@ -1,4 +1,4 @@
-import { CalendarPage } from "@/components/admin/calendar/CalendarPage";
+import { CalendarPage } from "@/features/admin/components/calendar/CalendarPage";
 import { getBookingConfig, listAppointments, listHiddenSlots, listLeads } from "@/features/admin/services/adminQueries";
 import { requireAdmin } from "@/features/auth/services/session";
 

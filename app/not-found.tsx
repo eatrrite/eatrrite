@@ -29,7 +29,7 @@ export default async function NotFound() {
           <SectionIntro eyebrow="Error 404" title="This page has moved" lead="Find what you need in our programs, book a consultation, or message us on WhatsApp." count={404} center />
           <BlurIn delay={0.2} className="mt-8 flex flex-wrap justify-center gap-3">
             <LinkButton href={ROUTES.programs} variant="outline" size="xl">Programs</LinkButton>
-            <LinkButton href={ROUTES.appointment} size="xl">Book a Consultation</LinkButton>
+            <LinkButton href={ROUTES.book} size="xl">Book a Consultation</LinkButton>
             <Button variant="outline" size="xl" nativeButton={false} render={<a href={whatsappLink("Hi, I followed a link to your website that has moved.")} target="_blank" rel="noopener" />}>
               WhatsApp
             </Button>

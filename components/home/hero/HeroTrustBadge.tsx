@@ -3,7 +3,7 @@ import { Plus, Star } from "lucide-react";
 import { cn } from "cn";
 import { getPage } from "@/features/cms/services/cmsContent";
 
-// reference design "Trusted by" badge, using the testimonial photos and the
+// The "Trusted by" badge, using the testimonial photos and the
 // "Lives Transformed" stat already on the site.
 export async function HeroTrustBadge({ className }: { className?: string }) {
   const home = await getPage("home-page");

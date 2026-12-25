@@ -1,4 +1,4 @@
-import { BlurIn, BlurInItem } from "@/components/motion/BlurIn";
+import { BlurIn } from "@/components/motion/BlurIn";
 import { CredentialHighlights } from "@/components/shared/media/CredentialHighlights";
 import { CredentialLists } from "@/components/shared/media/CredentialLists";
 import { ReadCards } from "@/components/shared/media/ReadCards";
@@ -30,10 +30,10 @@ export async function CredentialsSection() {
 
         <ol className="m-0 grid gap-6 border-l border-primary/15 p-0 pl-6 sm:pl-8">
           {credentials.paragraphs.map((paragraph, index) => (
-            <BlurInItem key={paragraph} delay={0.05 + index * 0.04} className="relative list-none">
+            <BlurIn as="li" key={paragraph} delay={0.05 + index * 0.04} className="relative list-none">
               <span aria-hidden className={index === last ? "absolute top-1.5 -left-[1.95rem] size-3.5 rounded-full border-2 border-white bg-accent shadow-xs sm:-left-[2.45rem]" : "absolute top-1.5 -left-[1.85rem] size-3 rounded-full border-2 border-white bg-primary sm:-left-[2.35rem]"} />
               <p className={index === last ? "m-0 font-heading text-lg leading-relaxed text-primary italic" : "m-0 leading-relaxed text-text"}>{paragraph}</p>
-            </BlurInItem>
+            </BlurIn>
           ))}
         </ol>
       </div>

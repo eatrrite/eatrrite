@@ -10,8 +10,7 @@ import { HeroSlideProvider } from "./hero/HeroSlideContext";
 import { HeroTitle } from "./hero/HeroTitle";
 import { HeroSlides } from "./HeroSlides";
 
-// Background slides and overlay are unchanged. The left side copies the reference
-// Dentics hero: eyebrow, headline, lead, buttons, features and trust badge.
+// The home hero: photo slides behind an eyebrow, headline, lead, buttons, features and trust badge.
 export async function Hero() {
   const home = await getPage("home-page");
   const { hero } = home;

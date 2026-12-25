@@ -6,7 +6,7 @@ import { twoDigits } from "@/utils/twoDigits";
 
 type Program = { slug: string; short: string; image: string; imageAlt: string; summary: string };
 
-// One program card in the reference design card style.
+// One program card.
 export function ProgramTile({ program, index, linkLabel = "Learn More" }: { program: Program; index: number; linkLabel?: string }) {
   return (
     <Link href={programPath(program.slug)} aria-label={`${linkLabel} about ${program.short}`} className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-card">

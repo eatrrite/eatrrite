@@ -1,10 +1,10 @@
-import { AdminPage } from "@/components/admin/AdminPage";
-import { AppointmentsChart } from "@/components/admin/dashboard/AppointmentsChart";
-import { DashboardStats } from "@/components/admin/dashboard/DashboardStats";
-import { DashboardWelcome } from "@/components/admin/dashboard/DashboardWelcome";
-import { RecentLeads } from "@/components/admin/dashboard/RecentLeads";
-import { TodayAppointments } from "@/components/admin/dashboard/TodayAppointments";
-import { TodoCard } from "@/components/admin/dashboard/TodoCard";
+import { AdminPage } from "@/features/admin/components/AdminPage";
+import { AppointmentsChart } from "@/features/admin/components/dashboard/AppointmentsChart";
+import { DashboardStats } from "@/features/admin/components/dashboard/DashboardStats";
+import { DashboardWelcome } from "@/features/admin/components/dashboard/DashboardWelcome";
+import { RecentLeads } from "@/features/admin/components/dashboard/RecentLeads";
+import { TodayAppointments } from "@/features/admin/components/dashboard/TodayAppointments";
+import { TodoCard } from "@/features/admin/components/dashboard/TodoCard";
 import { listAppointments, listRecentLeads, listTodos } from "@/features/admin/services/adminQueries";
 import { getBookingSettings } from "@/features/appointment/services/bookingConfig";
 import { ensureProfile } from "@/features/auth/services/profiles";

@@ -25,8 +25,7 @@ Short, binding rules for the Eat Rrite Next.js site. Clarity beats cleverness.
 | `components/shared/` | Parts used by several pages |
 | `components/ui/` | shadcn components |
 | `components/shared/form/` | `TextField`, `TextAreaField`, `SelectField`, `SubmitButton`: every form uses these |
-| `components/admin/` | Admin panel, by page (`components/admin/calendar/`) |
-| `features/<feature>/` | Everything one feature needs: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `messages/`. Today: `appointment/`, `contact/`, `auth/`, `admin/` (all admin logic), `blog/`, `cms/` |
+| `features/<feature>/` | Everything one feature needs: `components/`, `hooks/`, `services/`, `constants/`, `types/`, `utils/`, `messages/`. Today: `appointment/`, `contact/`, `auth/`, `admin/` (the admin panel; its components are by page, `components/calendar/`), `blog/`, `cms/` |
 | `emails/` | The shared email look; each message lives in its feature's `messages/` folder |
 | `constants/<page>/` | Copy for one page: the fallback for Cosmic |
 | `constants/` | Brand manifest, motion values, and the address maps: `routes.ts` (every page: `ROUTES`, `ADMIN_ROUTES`, `adminAppointmentPath(id)`), `api.ts` (every API route: `API_URL.slots.url`, `API_URL.slots.method`), `admin/nav.ts` (the admin sidebar) |

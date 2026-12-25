@@ -17,7 +17,7 @@ export function ProgramAbout({ program, pill }: { program: Program; pill: string
           {/* "About the Program" is the H2; the program name under it is a styled subtitle, since the H1 already names it (brief §5.1). */}
           <SectionIntro eyebrow={pill} title={program.name} lead={program.about} eyebrowHeading />
           <BlurIn delay={0.2} className="mt-8">
-            <LinkButton href={ROUTES.appointment} size="xl">Get Consultation</LinkButton>
+            <LinkButton href={ROUTES.book} size="xl">Get Consultation</LinkButton>
           </BlurIn>
         </div>
         <BlurIn delay={0.12} className="relative">

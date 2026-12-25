@@ -20,10 +20,8 @@ type DateFilterProps<T extends string> = {
 };
 
 // One control for a list's date filter: the presets (All dates, Today, …) and "Custom range…",
-// which opens a range calendar in the same menu. The button always shows the one filter in use,
-// a preset's name or the picked dates, so two date filters can never disagree. While a custom
-// range is in use, an X on the button's left (behind a thin divider) clears it back to the first
-// preset (All dates), as the old separate range picker did.
+// which opens a range calendar in the same menu. The button shows the filter in use, and
+// while that is a custom range, an X clears it back to the first preset.
 export function DateFilter<T extends string>({
   presets,
   preset,

@@ -34,7 +34,7 @@ export async function PackageCards({ badge = false }: { badge?: boolean }) {
             <p className="m-0 flex-1 text-sm leading-relaxed text-text">{pack.blurb}</p>
             {/* The outline buttons turn into the primary button while their card is hovered. */}
             <LinkButton
-              href={ROUTES.appointment}
+              href={ROUTES.book}
               variant={pack.featured ? "default" : "outline"}
               className={cn("mt-3 self-start px-5", !pack.featured && "group-hover:btn-primary")}
             >

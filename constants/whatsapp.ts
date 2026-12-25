@@ -16,7 +16,7 @@ const PAGE_MESSAGES: Record<string, string> = {
   [ROUTES.about]: "Hi, I'd like to know more about working with Mukta.",
   [ROUTES.programs]: "Hi, I'd like to know about your programs.",
   [ROUTES.pricing]: "Hi, I'd like to know about the program plans.",
-  [ROUTES.appointment]: "Hi, I'd like help booking a consultation.",
+  [ROUTES.book]: "Hi, I'd like help booking a consultation.",
   [ROUTES.contact]: "Hi, I'd like to know more about Eat Rrite.",
   [ROUTES.blog]: "Hi, I read your blog and have a question.",
   [ROUTES.media]: "Hi, I saw Mukta in the media and would like to know more.",

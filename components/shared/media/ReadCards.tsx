@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { BlurInItem } from "@/components/motion/BlurIn";
+import { BlurIn } from "@/components/motion/BlurIn";
 import type { IconProps } from "@/components/svg/HandIcon";
 import { ChilliIcon, EarIcon, NewspaperIcon, PlateIcon, WomanHealthIcon, YogaScienceIcon } from "@/components/svg/articles";
 import { getPage } from "@/features/cms/services/cmsContent";
@@ -27,7 +27,7 @@ export async function ReadCards() {
         const date = rest.join(", ");
         const Icon = iconFor(article.title);
         return (
-          <BlurInItem key={article.href} delay={0.05 + index * 0.05} className="list-none">
+          <BlurIn as="li" key={article.href} delay={0.05 + index * 0.05} className="list-none">
             <a
               href={article.href}
               target="_blank"
@@ -52,7 +52,7 @@ export async function ReadCards() {
                 <span className="font-semibold text-primary">Read<span className="sr-only"> (opens in a new tab)</span></span>
               </span>
             </a>
-          </BlurInItem>
+          </BlurIn>
         );
       })}
     </ul>

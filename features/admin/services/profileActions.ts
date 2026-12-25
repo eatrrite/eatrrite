@@ -7,7 +7,7 @@ import { db } from "@/services/database";
 import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
 import { isPhoneNumber } from "@/utils/phone";
 
-export type ProfileInput = { name: string; mobile?: string; address?: string };
+type ProfileInput = { name: string; mobile?: string; address?: string };
 
 const optionalText = (value: string | undefined, max: number) => {
   const text = (value ?? "").trim();

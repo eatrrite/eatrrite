@@ -12,8 +12,7 @@ const initials = (name: string) =>
     .map((part) => part[0])
     .join("");
 
-// Copies ReviewCard from reference design, with the client photo as the avatar,
-// or their initials when there is no photo.
+// One client story, with their photo or their initials.
 export function TestimonialCard({ item, index, focused }: { item: Testimonial; index: number; focused: boolean }) {
   return (
     <article

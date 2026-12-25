@@ -1,4 +1,4 @@
-import { SchedulePage } from "@/components/admin/schedule/SchedulePage";
+import { SchedulePage } from "@/features/admin/components/schedule/SchedulePage";
 import { getScheduleDays } from "@/features/appointment/services/bookingConfig";
 import { requireAdmin } from "@/features/auth/services/session";
 

@@ -4,7 +4,7 @@ import { env } from "@/config/env";
 import { BRAND } from "@/constants/brand";
 import "./globals.css";
 
-// Same three families as the reference design site: Libre Baskerville for
+// The site's three fonts: Libre Baskerville for
 // headings, Merriweather for body text, Caveat for handwritten accents.
 const libreBaskerville = Libre_Baskerville({
   variable: "--font-libre-baskerville",

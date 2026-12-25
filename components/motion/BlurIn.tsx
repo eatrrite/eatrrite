@@ -1,24 +1,41 @@
-import type { HTMLAttributes } from "react";
-import { Appear } from "@/components/motion/Appear";
+"use client";
 
-// reference design reveal (same ease and trigger point), plus a blur that clears
-// as the element slides up and fades in. Trigger point: revealViewport in constants/motion.ts
-// (pass `viewport` to override).
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes } from "react";
+import { cn } from "cn";
+import { REVEAL_MARGIN } from "@/constants/motion";
 
-type BlurInProps = HTMLAttributes<HTMLDivElement> & {
+type BlurInProps = Omit<HTMLAttributes<HTMLElement>, "style"> & {
+  /** The tag to draw, such as "li" inside a list. */
+  as?: ElementType;
+  /** Seconds to wait once on screen. */
   delay?: number;
-  duration?: number;
-  y?: number;
-  viewport?: { margin?: string };
+  /** How far into the screen the element must be (an IntersectionObserver margin). */
+  margin?: string;
 };
 
-export function BlurIn({ delay = 0, duration = 0.7, y = 24, ...props }: BlurInProps) {
-  return <Appear delay={delay} duration={duration} y={y} blur={8} {...props} />;
-}
+// The site's scroll reveal: once on screen, the element rises, fades in and sharpens. With
+// "reduce motion" on, the .appear rule in globals.css shows it at once.
+export function BlurIn({ as: Tag = "div", delay = 0, margin = REVEAL_MARGIN, className, ...props }: BlurInProps) {
+  const ref = useRef<HTMLElement>(null);
+  const [shown, setShown] = useState(false);
 
-type BlurInItemProps = HTMLAttributes<HTMLLIElement> & { delay?: number };
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setShown(true);
+        observer.disconnect();
+      },
+      { rootMargin: margin },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [margin]);
 
-// Same reveal for list items, so lists keep valid <ul>/<ol> markup.
-export function BlurInItem({ delay = 0, ...props }: BlurInItemProps) {
-  return <Appear as="li" delay={delay} duration={0.7} y={24} blur={8} {...props} />;
+  const look: CSSProperties = shown
+    ? { opacity: 1, transform: "none", filter: "blur(0px)" }
+    : { opacity: 0, transform: "translateY(24px)", filter: "blur(8px)" };
+
+  return <Tag ref={ref} className={cn("appear", className)} style={{ ...look, transitionDelay: `${delay}s` }} {...props} />;
 }
