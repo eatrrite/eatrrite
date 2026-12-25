@@ -64,7 +64,7 @@ In this order:
 - [ ] Cosmic: edit a page and publish a post, check both live; show Mukta how; confirm the plan limits
 - [ ] Cosmic: fix "Our Storyy" on the About page
 - [ ] Replace the Cosmic write key (it was pasted in a chat)
-- [ ] Move the Apps Script to Mukta's account (`README.md`, Accounts)
+- [x] Move the Apps Script to Mukta's account (`README.md`, Accounts)
 - [ ] Keep a backup of the old PHP site until the new one is stable
 - [ ] **Mukta approves:** the design and colours (the brief asked for no redesign), the 24×7 support and program-length copy (she said 30, 60 and 90 days; the site sells 30, 90 and 180), the articles and their photos of people (no model release), the PMOS image (it looks rendered), and the live site
 

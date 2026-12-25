@@ -33,9 +33,24 @@ Checks: `bun run lint`, `bun test` and `bun run build` in `client/`; `bun run te
 
 ## Accounts
 
-Mukta's account for everything is marketing.eatrrite@gmail.com: admin login, Cosmic (bucket `eatrrite-production`), email sender and Google tools. Keys are only in `server/.env` and on Render. The Apps Script still runs on Farhan's Google account.
+Every account uses the same login email: **marketing.eatrrite@gmail.com**. Passwords and keys are never in the docs: keys are only in the git-ignored env files, on Render and on Vercel.
 
-**Move the Apps Script:** new project on the marketing account, paste `server/apps-script/Code.gs`, add the Google Calendar API service and the Script Property `SECRET`, deploy as a web app (execute as me, anyone can access). Put the new `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` on Render and in `server/.env`, test one Meet link, then remove the old deployment.
+| Account | Used for |
+| --- | --- |
+| GitHub | The code: `eatrrite/eatrrite` |
+| Vercel | Hosts `client/`, the website |
+| Render | Hosts `server/`, the API |
+| Neon | Database and admin sign-in |
+| Cosmic | Site copy and blog, bucket `eatrrite-production` |
+| Google Search Console, Bing Webmaster Tools | Search results |
+| Razorpay | The consultation payment |
+| Google Apps Script | Google Meet links |
+| Kapso | WhatsApp messages |
+| Eat Rrite admin | `/admin/login` on the website |
+
+The site's emails are sent from this Gmail address too.
+
+**Set up the Apps Script again:** new project on this account, paste `server/apps-script/Code.gs`, add the Google Calendar API service and the Script Property `SECRET`, deploy as a web app (execute as me, anyone can access). Put the new `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET` on Render and in `server/.env`, test one Meet link, then remove the old deployment.
 
 **Change the admin email:** add the new one to `ADMIN_EMAILS`, sign up at `/admin/signup`, then remove the old one.
 
