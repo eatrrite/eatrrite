@@ -6,7 +6,7 @@ What is left, as of 25 Dec 2026. "§" points to Mukta's brief (`blogs/eatrrite-d
 
 ## 1. Deploy the new client and server
 
-The code is now `client/` (Next.js, stays on Vercel) and `server/` (Express, goes on Render). Nothing is pushed yet. The live site keeps running on the old version until the push.
+The code is now `client/` (Next.js, stays on Vercel) and `server/` (Express, goes on Render). Both are live since 25 Dec 2026.
 
 Before the push:
 
@@ -16,23 +16,23 @@ Before the push:
 
 Render (Mukta's own account):
 
-- [x] Web Service `eatrrite-api`: branch `main`, Root Directory `server`, region Singapore, build `bun install --frozen-lockfile`, start `bun run start`, Health Check Path `/health`. Its first deploy failed because `server/` was not on GitHub yet
+- [x] Web Service `eatrrite-api`: branch `main`, Root Directory `server`, region Singapore, build `bun install --frozen-lockfile`, start `bun run start`, Health Check Path `/health`. Root Directory must stay `server`: with an empty field the deploy fails
 - [x] `CLIENT_ORIGIN` and `BUN_VERSION`
-- [ ] Add the other names: Environment → Edit → Add from .env → paste `server/.env.render` (a local file, never committed). Fill in the three `RAZORPAY_` values the live site uses, because `server/.env` holds test keys. Leave out the WhatsApp names until section 2 is done. Never add `PORT`, `COSMIC_WRITE_KEY` or `WHATSAPP_TOKEN`
-- [ ] Push to `main`, only after the names are set on Render **and** Vercel. Both deploy by themselves, and the live site changes over
-- [ ] Open `https://eatrrite-api.onrender.com/health`: it answers `{"status":"ok"}`
+- [x] Add the other names: Environment → Edit → Add from .env → paste `server/.env.render` (a local file, never committed). Fill in the three `RAZORPAY_` values the live site uses, because `server/.env` holds test keys. Leave out the WhatsApp names until section 2 is done. Never add `PORT`, `COSMIC_WRITE_KEY` or `WHATSAPP_TOKEN`
+- [x] Push to `main`, only after the names are set on Render **and** Vercel. Both deploy by themselves, and the live site changes over
+- [x] Open `https://eatrrite-api.onrender.com/health`: it answers `{"status":"ok"}`
 
 Vercel (the existing project):
 
 - [x] Root Directory: `client`
 - [x] `NEXT_PUBLIC_API_URL` = `https://eatrrite-api.onrender.com`
-- [ ] Add `EMAIL_SECRET` with the value in `client/.env.vercel`: the same as on Render
+- [x] Add `EMAIL_SECRET` with the value in `client/.env.vercel`: the same as on Render
 - [ ] After the push, check the site, a booking up to the payment window, and the admin login, and that the contact form's emails arrive. Everyone in the admin signs in again once
 - [ ] When all of it works, keep `NEXT_PUBLIC_API_URL`, `EMAIL_SECRET` and all that start with `SMTP_` and `MAIL_`, and delete the rest: `SITE_URL`, `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, `ADMIN_EMAILS`, `CRON_SECRET`, `GA_MEASUREMENT_ID`, and all that start with `RAZORPAY_`, `APPS_SCRIPT_`, `ADMIN_NOTIFY_`, `KAPSO_`, `WHATSAPP_` and `COSMIC_`
 
 Right after the new site is live:
 
-- [ ] Razorpay → Webhooks: change the address to `https://eatrrite-api.onrender.com/payments/webhook` (same secret and events)
+- [x] Razorpay → Webhooks: change the address to `https://eatrrite-api.onrender.com/payments/webhook` (same secret and events)
 - [ ] Cosmic → Webhooks: delete the old webhook. Edits now show within about 5 minutes without it
 - [x] UptimeRobot: HTTP(s) monitor on `https://eatrrite-api.onrender.com/health`, every 5 minutes. It keeps a free server awake, and warns when any server is down
 - [ ] cron-job.org: `GET https://eatrrite-api.onrender.com/reminders/questionnaire` every 15 minutes with the header `Authorization: Bearer <CRON_SECRET>`. UptimeRobot's free plan is only for the health check
