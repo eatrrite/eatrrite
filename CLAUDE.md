@@ -1,55 +1,39 @@
 # Eat Rrite
 
-Client work for Mukta Patil on www.eatrrite.com: fixes, SEO, speed and automation, not a redesign.
+Next.js site and admin for www.eatrrite.com, the nutrition practice of Mukta Patil. Client work: fixes, SEO, speed and automation, not a redesign.
 
-- Client brief: `docs/blogs/eatrrite-developer-brief.pdf` (source of truth, with exact copy-paste text)
-- Blog article text: `docs/blogs/Eat Rrite Blogs - Set 1.pdf` (10 articles, source of truth for blog copy)
-- The Next.js app is the project root (the PHP site was removed; it lives on in git history).
-- Tick items off in `docs/tasks.md` as they are done, and wait for approval between phases.
-- Where we stand and the handover steps: `docs/tasks.md`. Keep docs short and current, with no temporary plan files.
+## Commands
 
-## Rules
+`bun run dev` · `bun run lint` · `bun test` · `bun run build`
+
+## Client rules
 
 - Do not change design, fonts, colours, logo, layout or existing text, except fixes in the brief. Use the brief's wording exactly.
 - Keep the ₹800 fee. Do not publish program fees. Keep "PMOS". Never mention the product line.
 - Client names, photos and stories only with written consent; never WhatsApp screenshots.
-- No health information or personal data in tracking events or URLs.
-- Eat Rrite is online, pan-India and abroad. Pages show only "Head operations: Hyderabad, Mumbai, Dehradun" (`BRAND.headOperations`), never street addresses; the addresses (primary Sainikpuri, Secunderabad, plus Sus Road Pune and Sahastradhara Road Dehradun) go only in structured data and the Google Business Profile.
-- Work on staging, keep a backup, and show Mukta before going live. Mukta owns every account.
-- Every change serves Visibility, Trust or Client turnover.
-- Code follows `docs/RULES.md` strictly: plain code a beginner can read and debug, one job per function, flat logic, every edge case handled.
+- No health information or personal data in URLs, logs or tracking events.
+- Eat Rrite is online, pan-India and abroad. Pages show only `BRAND.headOperations`, never a street address.
+- The GitHub repo is public: no passwords, keys or private phone numbers in code or docs.
+- `.env.local` may point at the live database: never run tests, seeds or write queries against it.
+- Show Mukta before going live. Mukta owns every account.
 
 ## Docs
 
-Code rules and folders:
+Code rules, always in force:
 @docs/RULES.md
 
-Stack, accounts, pages, booking flow, environment and design:
-@docs/requirements.md
+Read the one you need before you change that part, and update it in the same commit:
 
-What is done and what is left:
-@docs/tasks.md
+| File | Read it for |
+| --- | --- |
+| `README.md` | Setup, stack, accounts, environment, database |
+| `docs/features.md` | How booking, questionnaire, contact, admin, copy and SEO work, with every edge case |
+| `docs/whatsapp.md` | Message templates (exact wording), WhatsApp setup, error codes |
+| `docs/tasks.md` | What is left; tick items off as they are done |
+| `docs/blogs/eatrrite-developer-brief.pdf` | The client brief: source of truth for scope and text |
+| `docs/blogs/Eat Rrite Blogs - Set 1.pdf` | Source of truth for the 10 blog articles |
 
-Booking times, slot rules and the booking flow in code:
-@docs/appointment-rules.md
-
-Database tables and setup:
-@docs/database.md
-
-SEO decisions and owner steps:
-@docs/seo.md
-
-Site copy in Cosmic (CMS):
-@docs/cosmic.md
-
-Every email and WhatsApp message: templates, triggers, code and edge cases (source of truth):
-@docs/messages.md
-
-WhatsApp setup: phone numbers and who holds them, Meta IDs, connecting Kapso:
-@docs/meta_whatsapp_flow.md
-
-Blog images and their licences:
-@docs/blogs/image-credits.md
+Do not add a doc when a section in one of these will do. No plan files.
 
 Next.js version notes:
 @AGENTS.md

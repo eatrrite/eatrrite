@@ -5,7 +5,7 @@ import { sendWhatsAppMessage, sendWhatsAppToTeam } from "@/services/whatsapp";
 import { firstName } from "@/utils/name";
 
 // The contact-form WhatsApp messages, twins of enquiryEmails.ts.
-// `bodyParams` fill the template's {{1}}, {{2}}… in order (wording: docs/messages.md).
+// `bodyParams` fill the template's {{1}}, {{2}}… in order (wording: docs/whatsapp.md).
 // The free-text message never goes on WhatsApp: it may hold health details, so it stays in
 // the team email. Returns true when Meta accepted it, false (with a log line) otherwise.
 

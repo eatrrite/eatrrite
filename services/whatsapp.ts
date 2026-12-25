@@ -60,7 +60,7 @@ async function postToKapso(to: string, message: WhatsAppMessage): Promise<Respon
   }
 }
 
-// Logs Kapso/Meta's error code and text (never the phone number). Codes: docs/messages.md.
+// Logs Kapso/Meta's error code and text (never the phone number). Codes: docs/whatsapp.md.
 async function logSendError(template: string, response: Response): Promise<void> {
   const body = (await response.json().catch(() => null)) as MetaError | null;
   const code = body?.error?.code ?? "none";

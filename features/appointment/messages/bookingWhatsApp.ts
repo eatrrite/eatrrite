@@ -6,7 +6,7 @@ import { firstName } from "@/utils/name";
 
 // The booking WhatsApp messages, twins of the booking emails. Each function sends one Meta template. `bodyParams` fill the
 // template's {{1}}, {{2}}… in order; a button's text is the end of its address. Wording:
-// docs/messages.md. Returns true when Meta accepted it, false (with a log line) otherwise.
+// docs/whatsapp.md. Returns true when Meta accepted it, false (with a log line) otherwise.
 
 const MEET_PREFIX = "https://meet.google.com/";
 

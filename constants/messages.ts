@@ -1,5 +1,5 @@
 // Each WhatsApp template's name, exactly as created in Meta (a different name or language gives
-// Meta error 132001). When each message goes out and its wording: docs/messages.md.
+// Meta error 132001). When each message goes out and its wording: docs/whatsapp.md.
 export const WHATSAPP_TEMPLATES = {
   bookingConfirmed: "booking_confirmed",
   questionnaireReminder: "questionnaire_reminder",

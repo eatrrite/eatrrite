@@ -2,7 +2,7 @@ import type { Slot, SlotError, SlotOptions, SlotSource } from "@/features/appoin
 import { weekdayName } from "@/features/appointment/utils/hours";
 import { addDays, isValidDate, nowIst, toMinutes, toTime } from "@/utils/dateTime";
 
-// The booking rules (docs/appointment-rules.md), for the website and the admin. slotError() holds
+// The booking rules (docs/features.md), for the website and the admin. slotError() holds
 // every rule; openTimes() lists the start times it accepts.
 
 export const SLOT_TAKEN = "That slot was just booked. Please pick another time.";

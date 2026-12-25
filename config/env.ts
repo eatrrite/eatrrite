@@ -27,7 +27,7 @@ export const env = {
   mailFromName: () => optional("MAIL_FROM_NAME") || "Eat Rrite",
   adminNotifyEmail: () => optional("ADMIN_NOTIFY_EMAIL"),
   cronSecret: () => optional("CRON_SECRET"),
-  // WhatsApp via Kapso (docs/meta_whatsapp_flow.md). When the key or number ID is missing, messages are skipped.
+  // WhatsApp via Kapso (docs/whatsapp.md). When the key or number ID is missing, messages are skipped.
   kapsoApiKey: () => optional("KAPSO_API_KEY"),
   whatsappPhoneNumberId: () => optional("WHATSAPP_PHONE_NUMBER_ID"),
   // Meta system-user token: only for `bun run whatsapp:templates` (copy between Messaging accounts).

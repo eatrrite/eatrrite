@@ -1,7 +1,7 @@
 -- 002: Sample leads and appointments for trying the admin (dashboard, calendar, lists).
 -- Run once, on a database with 001: bun run db:migrate db/migrations/002_dashboard_seed.sql
 --
--- Every appointment follows the booking rules (docs/appointment-rules.md), read from the
+-- Every appointment follows the booking rules (docs/features.md), read from the
 -- database itself, so the sample matches whatever the Schedule page says:
 --   * only inside the weekly hours in er_schedule_slots (none on a closed day, Friday today);
 --   * a start every block (call + prep, 45 minutes) from each window's opening time, so starts

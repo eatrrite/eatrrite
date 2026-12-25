@@ -1,5 +1,5 @@
 // The lines above the questionnaire on the confirmation page. Kept in code, not Cosmic: the
-// questionnaire belongs to the booking flow (docs/cosmic.md, "Not in Cosmic, on purpose").
+// questionnaire belongs to the booking flow (docs/features.md, "Not in Cosmic, on purpose").
 export const QUESTIONNAIRE_INTRO = {
   kicker: "Eat Rrite — Transformation Consultation",
   title: "You've taken the first step.",

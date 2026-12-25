@@ -1,5 +1,5 @@
 // Copies the site's WhatsApp templates from one Meta Messaging account to another, exactly as
-// approved. Used at go-live, because templates do not move between accounts (docs/meta_whatsapp_flow.md).
+// approved. Used at go-live, because templates do not move between accounts (docs/whatsapp.md).
 // Usage: bun run whatsapp:templates <from account id>                    (lists them, changes nothing)
 //        bun run whatsapp:templates <from account id> <to account id>    (creates them on the second)
 import { WHATSAPP_TEMPLATES, WHATSAPP_GRAPH_VERSION, WHATSAPP_LANGUAGE } from "../constants/messages";

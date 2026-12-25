@@ -16,7 +16,7 @@ const optionalText = (value: string | undefined, max: number) => {
 };
 
 // Saves the admin's own name, mobile and address. The email is the login and is not changed here
-// (it is also the ADMIN_EMAILS key); see docs/requirements.md, Admin profile.
+// (it is also the ADMIN_EMAILS key); see README.md, Accounts.
 export async function updateProfileAction(input: ProfileInput): Promise<ActionResult> {
   return attempt(async () => {
     const admin = await assertAdmin();
