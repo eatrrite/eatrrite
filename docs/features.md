@@ -30,6 +30,7 @@ The order never changes: slot, payment, questionnaire, Meet link.
 | Paid after the slot was freed | Booked if still free (details stay 7 days), else as below |
 | Paid, but someone else has the slot | No appointment; the customer sees the payment id, the team gets an "Action needed" email |
 | Order this site did not create | Ignored, with a log line |
+| Mobile number already on a lead | Booked on that lead; its email becomes the one just typed, and all messages go there |
 | Page and webhook both confirm | One appointment, one set of messages |
 | Questionnaire sent twice, even together | First answers stay, messages go out once |
 | Meet link fails | Nothing saved; the customer can submit again |

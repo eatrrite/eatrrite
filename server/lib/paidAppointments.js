@@ -8,14 +8,15 @@ export async function getAppointmentForPayment(paymentId) {
 }
 
 // Saves the customer as a lead, unless a lead has this mobile number already. Leads are matched by the
-// last 10 digits, because the admin may type a number with spaces or +91
+// last 10 digits, because the admin may type a number with spaces or +91. A known lead gets the email typed
+// in this booking, because every message goes to the email on the lead
 async function saveLead(client, { name, email, phone }) {
   const { rows } = await client.query(
     `SELECT id FROM er_leads WHERE right(regexp_replace(phone, '\\D', '', 'g'), 10) = $1 ORDER BY created_at LIMIT 1`,
     [phone],
   );
   if (rows.length) {
-    await client.query("UPDATE er_leads SET email = $1 WHERE id = $2 AND email IS NULL", [email, rows[0].id]);
+    await client.query("UPDATE er_leads SET email = $1 WHERE id = $2", [email, rows[0].id]);
     return rows[0].id;
   }
 
