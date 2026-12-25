@@ -39,7 +39,6 @@ async function BookingSection() {
   );
 }
 
-// Copies appointment.php, in the reference design contact-form layout.
 export default function AppointmentPage() {
   return (
     <>

@@ -3,7 +3,7 @@ import { displayDate, displayTime } from "@/features/appointment/utils/time";
 
 type ConfirmedDetails = { name: string; service: string; date: string; time: string };
 
-// Left column of appointment-confirmed.php: status line and booking details.
+// Left column of the confirmation page: status line and booking details.
 // "Payment received" only once the fee is paid (payment_status 'paid'); an admin booking may still owe it.
 export function ConfirmedSummary({ details, done, paid }: { details: ConfirmedDetails; done: boolean; paid: boolean }) {
   const rows = [

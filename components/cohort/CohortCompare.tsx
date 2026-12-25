@@ -14,7 +14,7 @@ const MARKS = {
   dash: { icon: faMinus, className: "text-muted-foreground", label: "Not comparable" },
 };
 
-// cohort-compare.php: Eat Rrite vs diet apps vs Instagram advice, one card per column.
+// Eat Rrite vs diet apps vs Instagram advice, one card per column.
 export async function CohortCompare() {
   const copy = await getPage("cohort-page");
   const { compare } = copy;

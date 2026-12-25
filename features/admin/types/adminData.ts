@@ -1,7 +1,6 @@
 import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
 import type { BookingSettings, OccupiedSlot } from "@/features/appointment/types/slots";
 import type { Profile } from "@/features/auth/types";
-import type { AdminSettings } from "@/features/admin/types/settings";
 import type { Todo } from "@/features/admin/types/todos";
 import type { Appointment } from "@/types/appointment";
 import type { Lead } from "@/types/lead";
@@ -14,7 +13,6 @@ export type AdminData = {
   appointments: Appointment[];
   days: DaySchedule[];
   todos: Todo[];
-  preferences: AdminSettings;
   settings: BookingSettings;
   services: string[];
   questions: QuestionnaireQuestion[];

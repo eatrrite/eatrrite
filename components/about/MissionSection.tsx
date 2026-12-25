@@ -28,7 +28,7 @@ export async function MissionSection() {
                 <h3 className="m-0 font-heading text-xl font-bold text-ink">{card.title}</h3>
               </div>
             </div>
-            {/* PHP uses nl2br with pre-line, which doubles each line break. */}
+            {/* Each line break is doubled for a wider gap between paragraphs. */}
             <p className="mt-4 mb-0 text-sm leading-relaxed whitespace-pre-line text-text">{card.text.replaceAll("\n", "\n\n")}</p>
           </BlurInItem>
         ))}

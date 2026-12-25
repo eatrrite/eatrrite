@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { cn } from "cn";
-import { HeroMotion } from "@/components/motion/FadeIn";
+import { HeroMotion } from "@/components/motion/HeroMotion";
 
 type AdminPageProps = {
   children: ReactNode;

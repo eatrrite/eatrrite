@@ -1,8 +1,8 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-common-types";
 import { cn } from "cn";
 
-// Draws Font Awesome 6.5.2 glyphs, the same version the PHP site loads, as
-// inline SVG. Size it with a text-* class, as with the PHP <i> icons.
+// Draws Font Awesome 6.5.2 glyphs as inline SVG.
+// Size it with a text-* class.
 export function Icon({ icon, className }: { icon: IconDefinition; className?: string }) {
   const [width, height, , , path] = icon.icon;
   return (

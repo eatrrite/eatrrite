@@ -7,7 +7,7 @@ const matches = (given: string, expected: string) =>
   given.length === expected.length && timingSafeEqual(Buffer.from(given), Buffer.from(expected));
 
 // GET /api/cron/questionnaire-reminders, called every 15 minutes by the host's scheduler with
-// "Authorization: Bearer <CRON_SECRET>". Replaces appointment-form/cron/questionnaire-reminders.php.
+// "Authorization: Bearer <CRON_SECRET>".
 export async function GET(request: Request) {
   const secret = env.cronSecret();
   const given = (request.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");

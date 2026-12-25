@@ -41,7 +41,7 @@ export const MESSAGES = {
   },
 } as const;
 
-/** Hours after payment when a reminder goes out while the questionnaire is empty (as on the PHP site). */
+/** Hours after payment when a reminder goes out while the questionnaire is empty. */
 export const REMINDER_HOURS = [1, 3, 6, 12, 24, 30, 36];
 
 /** The reminder hours that also go out on WhatsApp; the rest are email only. */

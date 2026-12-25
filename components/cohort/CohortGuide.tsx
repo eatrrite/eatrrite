@@ -7,7 +7,7 @@ import { SectionIntro } from "@/components/shared/section/SectionIntro";
 import { getPage } from "@/features/cms/services/cmsContent";
 import { pageFood } from "@/constants/home/floatingFood";
 
-// cohort-guide.php: Mukta's photo beside her story and four checked points.
+// Mukta's photo beside her story and four checked points.
 export async function CohortGuide() {
   const copy = await getPage("cohort-page");
   const { guide } = copy;

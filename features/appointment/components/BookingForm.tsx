@@ -15,7 +15,7 @@ import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 
 const EMPTY = { service: "", name: "", email: "", phone: "" };
 
-// Copies appointment-form/views/form.php. The details are checked here, then useBooking runs the payment.
+// The details are checked here, then useBooking runs the payment.
 type BookingFormProps = {
   feeRupees: number;
   meetingMinutes: number;

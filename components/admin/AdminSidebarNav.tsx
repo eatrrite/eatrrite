@@ -7,7 +7,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ADMIN_NAV } from "@/constants/admin/nav";
+import { ADMIN_NAV, isCurrentNavItem } from "@/constants/admin/nav";
 import { cn } from "cn";
 
 type AdminSidebarNavProps = {
@@ -31,7 +31,7 @@ export function AdminSidebarNav({
     >
       {ADMIN_NAV.map((item) => {
         const Icon = item.icon;
-        const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
+        const active = isCurrentNavItem(item, pathname);
 
         const link = (
           <Link

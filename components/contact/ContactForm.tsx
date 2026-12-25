@@ -14,7 +14,7 @@ interface ContactFormProps {
   programs: readonly string[];
 }
 
-// The enquiry form with the fields PHP asks for (name, phone, city, program), plus an optional
+// The enquiry form (name, phone, city, program), plus an optional
 // email for the "we have received your enquiry" email. Sending: features/contact/.
 export function ContactForm({ copy, programs }: ContactFormProps) {
   const { consent, setConsent, pending, submit } = useEnquiryForm();

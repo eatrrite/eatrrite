@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Same breakpoints as the PHP style.css media queries */
+/* Breakpoints, largest first */
 @custom-variant er-lg (@media (max-width: 1100px));
 @custom-variant er-md (@media (max-width: 980px));
 @custom-variant er-900 (@media (max-width: 900px));
@@ -13,20 +13,17 @@
 
 /*
  * Eat Rrite design tokens.
- * Source of truth: assets/css/style.css :root in the PHP site.
- * The --er-* block mirrors the PHP variables 1:1 (--color-primary => --er-color-primary).
  * shadcn tokens below only point at these values. Change a colour here, nowhere else.
- * The PHP site has no dark mode, so no .dark theme is defined.
+ * The site has no dark mode, so no .dark theme is defined.
  */
 :root {
-  /* PHP :root, unchanged values */
   --er-color-primary: #014e4e;
   --er-color-primary-dark: #003636;
   --er-color-accent: #e5b858;
   --er-color-accent-green: #52c834;
   --er-color-cream: #f8f5f0;
-  /* Palette from Mukta's LinkedIn banner (Nov 2026): warm beige with gold, in place of the PHP
-     mint (#f1f7f4), on the website and the admin. accent-deep is the gold dark enough to read
+  /* Palette from Mukta's LinkedIn banner (Nov 2026): warm beige with gold,
+     on the website and the admin. accent-deep is the gold dark enough to read
      as text. */
   --er-color-beige-light: #fdf9f2;
   --er-color-beige: #f8f2e7;
@@ -44,7 +41,7 @@
   --er-shadow: 0 18px 50px rgba(1, 78, 78, 0.06);
   --er-container: 1200px;
 
-  /* Hard-coded in PHP rules, named here so they stay in one place */
+  /* Single-use colours, named here so they stay in one place */
   --er-color-accent-hover: #f0c96a;
   --er-color-pill: #eee8de;
   --er-color-chevron: #f3ead9;
@@ -200,7 +197,7 @@
   }
 }
 
-/* PHP radius scale and 1.7 line height (body inherits 1.7 on the PHP site). */
+/* Radius scale and 1.7 line height. */
 @theme {
   --radius-2xs: 4px;
   --radius-xs: 6px;
@@ -274,7 +271,7 @@
   }
 }
 
-/* PHP base rules (style.css lines 26-62) */
+/* Base rules */
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -314,7 +311,7 @@
   padding-block: 100px;
 }
 
-/* Type rules: named after the PHP selector they copy. Size, weight and line height only. */
+/* Type rules. Size, weight and line height only. */
 @utility type-hero {
   font-family: var(--font-heading);
   font-size: clamp(32px, 4.6vw, 56px);

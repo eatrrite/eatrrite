@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { parseISO } from "date-fns";
 import { motion } from "framer-motion";
 import { CalendarCheck, CalendarDays, Clock3, Leaf, Salad, Sprout } from "lucide-react";
-import { HeroMotion } from "@/components/motion/FadeIn";
+import { HeroMotion } from "@/components/motion/HeroMotion";
 import { DashboardFiltersBar } from "@/components/admin/dashboard/DashboardFiltersBar";
 import { useAdminProfile } from "@/features/admin/hooks/useAdminProfile";
 import { adminNow, formatTimeLabel } from "@/features/admin/utils/dates";

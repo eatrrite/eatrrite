@@ -3,7 +3,7 @@ import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { BRAND } from "@/constants/brand";
 import { Icon } from "@/components/shared/Icon";
 
-// Copies .topbar from the PHP style.css. Shown from tablet width (768px) up.
+// Shown from tablet width (768px) up.
 export function TopBar() {
   const link = "inline-flex items-center gap-2 whitespace-nowrap text-white/88 transition-colors duration-300 hover:text-accent";
   return (

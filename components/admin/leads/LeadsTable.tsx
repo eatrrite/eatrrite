@@ -18,7 +18,6 @@ import { DETAILS_PANEL_CLASS, useDetailsPanel } from "@/features/admin/hooks/use
 import { LEAD_LIST_DEFAULT_FILTERS } from "@/features/admin/constants/leads";
 import { useAdminStore } from "@/features/admin/stores/useAdminStore";
 import type { Lead, LeadInput } from "@/types/lead";
-import { leadSaveToast } from "@/features/admin/utils/toasts";
 import { filterLeads } from "@/features/admin/utils/leads";
 
 export function LeadsTable() {
@@ -49,9 +48,8 @@ export function LeadsTable() {
   };
 
   const save = (input: LeadInput) => {
-    const { title, description } = leadSaveToast(editing, input);
-    if (editing) updateLead(editing.id, input, { title, description });
-    else addLead(input, { title, description });
+    if (editing) updateLead(editing.id, input, { title: "Lead saved" });
+    else addLead(input, { title: "Lead saved" });
   };
 
   const remove = (lead: Lead) => {

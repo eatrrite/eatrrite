@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalendarDays, LayoutGrid } from "lucide-react";
-import { HeroMotion } from "@/components/motion/FadeIn";
+import { HeroMotion } from "@/components/motion/HeroMotion";
 import { Button } from "@/components/ui/button";
 import { getPage } from "@/features/cms/services/cmsContent";
 import { HeroEyebrow } from "./hero/HeroEyebrow";

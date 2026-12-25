@@ -1,4 +1,4 @@
-import { Calendar, CalendarDays, Clock3, LayoutDashboard, Settings, UserRound, Users, type LucideIcon } from "lucide-react";
+import { Calendar, CalendarDays, Clock3, LayoutDashboard, UserRound, Users, type LucideIcon } from "lucide-react";
 import { ADMIN_ROUTES } from "@/constants/routes";
 
 export type AdminNavItem = { href: string; label: string; icon: LucideIcon; exact?: boolean };
@@ -11,5 +11,9 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { href: ADMIN_ROUTES.appointments, label: "Appointments", icon: CalendarDays },
   { href: ADMIN_ROUTES.calendar, label: "Calendar", icon: Calendar },
   { href: ADMIN_ROUTES.account, label: "Account", icon: UserRound },
-  { href: ADMIN_ROUTES.settings, label: "Settings", icon: Settings },
 ];
+
+/** Whether this menu link is the page being shown. */
+export function isCurrentNavItem(item: AdminNavItem, pathname: string): boolean {
+  return item.exact ? pathname === item.href : pathname.startsWith(item.href);
+}

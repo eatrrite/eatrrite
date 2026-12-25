@@ -1,6 +1,6 @@
 import type { QuestionnaireQuestion } from "@/features/appointment/types/questionnaire";
 
-/** Same questions as PHP constants/questionnaire.php (core + symptoms + ready). */
+/** The starting questions of er_questions (core, symptoms, ready). */
 export const QUESTIONNAIRE_QUESTIONS: QuestionnaireQuestion[] = [
   {
     "key": "name",

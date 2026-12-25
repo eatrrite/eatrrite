@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ADMIN_ROUTES } from "@/constants/routes";
-import { ArrowRight, CalendarDays, Clock3, Settings, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock3, Link2, Users } from "lucide-react";
 import {
   DashboardCard,
   DashboardCardHeader,
@@ -15,14 +15,13 @@ const LINKS = [
   { href: ADMIN_ROUTES.leads, label: "Leads", icon: Users, tone: "coral" },
   { href: ADMIN_ROUTES.appointments, label: "Appointments", icon: CalendarDays, tone: "gold" },
   { href: ADMIN_ROUTES.schedule, label: "Schedule", icon: Clock3, tone: "teal" },
-  { href: ADMIN_ROUTES.settings, label: "Settings", icon: Settings, tone: "leaf" },
 ] as const;
 
 export function ProfileQuickLinks() {
   return (
     <DashboardCard>
       <DashboardCardHeader
-        icon={<Settings className="size-4" />}
+        icon={<Link2 className="size-4" />}
         tone="leaf"
         title="Quick links"
         subtitle="Jump back into admin work"

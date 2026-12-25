@@ -7,7 +7,7 @@ import { ROUTES } from "@/constants/routes";
 
 type CtaCopy = { pill: string; title: string; text: string; cta: string };
 
-// cohort-investment.php and cohort-cta.php: a boxed message with the booking button.
+// A boxed message with the booking button.
 export function CohortCta({ copy, id, food }: { copy: CtaCopy; id?: string; food: number }) {
   return (
     <PageSection id={id} tone="beige" food={pageFood(food)}>

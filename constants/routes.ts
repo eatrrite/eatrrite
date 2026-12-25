@@ -32,7 +32,6 @@ export const ADMIN_ROUTES = {
   appointments: "/admin/appointments",
   calendar: "/admin/calendar",
   account: "/admin/account",
-  settings: "/admin/settings",
 } as const;
 
 // Addresses that need a slug or id.

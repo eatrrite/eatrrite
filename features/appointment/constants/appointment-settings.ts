@@ -6,7 +6,7 @@ export const APPOINTMENT_SETTINGS = {
   currency: "INR",
 } as const;
 
-// The PHP site's booking rules. They are the starting row of er_settings, which the app reads at
+// The booking rules: the starting row of er_settings, which the app reads at
 // run time (the admin may change them). These values are used only by the check scripts and as
 // the shape for a settings row.
 const meetingMinutes = 30;

@@ -11,7 +11,7 @@ import { TimeGrid } from "./TimeGrid";
 const iconButton =
   "size-9 cursor-pointer rounded-xs bg-slot-icon text-xl leading-none text-primary disabled:cursor-default disabled:opacity-35";
 
-// Date and time picker, copying calendar-modal.php.
+// Date and time picker.
 export function SlotDialog({
   open,
   onOpenChange,

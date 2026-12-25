@@ -4,7 +4,7 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { Mail, MapPin, Pencil, Phone, Trash2 } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { Button } from "@/components/ui/button";
-import { HeroMotion } from "@/components/motion/FadeIn";
+import { HeroMotion } from "@/components/motion/HeroMotion";
 import type { Lead } from "@/types/lead";
 import { getInitials } from "@/features/admin/utils/display";
 

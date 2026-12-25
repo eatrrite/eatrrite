@@ -6,7 +6,6 @@ import { SectionIntro } from "@/components/shared/section/SectionIntro";
 import { getPage } from "@/features/cms/services/cmsContent";
 import { pageFood } from "@/constants/home/floatingFood";
 
-// cohort-faq.php, in the home FAQ layout.
 export async function CohortFaq() {
   const copy = await getPage("cohort-page");
   const { faq } = copy;

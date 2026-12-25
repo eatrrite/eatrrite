@@ -7,7 +7,7 @@ import { pageFood } from "@/constants/home/floatingFood";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-// cohort-fit.php: the eight symptoms the cohort is built for.
+// The eight symptoms the cohort is built for.
 export async function CohortFit() {
   const copy = await getPage("cohort-page");
   const { fit } = copy;

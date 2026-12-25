@@ -17,7 +17,7 @@ export function isBookableDate(date: string, today = nowIst().date, daysAhead = 
   return date >= today && date <= addDays(today, daysAhead);
 }
 
-// Why a slot cannot be booked, or null when it can. Checks run in the PHP order:
+// Why a slot cannot be booked, or null when it can. Checks run in this order:
 // valid date, offered and not hidden, inside the booking window, not past, not taken.
 export function bookingError(date: string, time: string, context: SlotContext = {}): BookingError | null {
   const { now = nowIst(), weekly, settings = DEFAULT_BOOKING_SETTINGS, disabled = [] } = context;

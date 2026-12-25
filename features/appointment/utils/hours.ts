@@ -6,7 +6,7 @@ import { displayTime, parseClock, toMinutes, weekdayOf } from "@/features/appoin
 
 // Working hours: which windows a day has, the hours note, and the admin schedule's shape.
 
-// Monday first, as in the PHP site.
+// Monday first.
 export const WEEKDAYS: Weekday[] = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 
 // Date.getUTCDay() order: Sunday is 0.

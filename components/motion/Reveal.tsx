@@ -2,9 +2,9 @@ import { Appear } from "@/components/motion/Appear";
 import { footerViewport, revealPresets, type RevealPreset } from "@/constants/motion";
 import { cn } from "cn";
 
-// revealOnEnter() from the PHP main.js (rise and fade, eased like GSAP power3.out).
+// Rises and fades in on scroll (eased like GSAP power3.out).
 // It animates this wrapper, so hover transforms on the child keep working.
-// `immediate` runs on load instead of on scroll, as the PHP hero does.
+// `immediate` runs on load instead of on scroll.
 const EASE = "cubic-bezier(0.215, 0.61, 0.355, 1)";
 
 export function Reveal({

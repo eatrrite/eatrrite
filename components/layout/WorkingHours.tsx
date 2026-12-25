@@ -4,7 +4,7 @@ import { EATRRITE_AVAILABLE_TIMES } from "@/features/appointment/constants/eatrr
 import { getWeeklyHours } from "@/features/appointment/services/bookingConfig";
 import { hoursNote } from "@/features/appointment/utils/hours";
 
-// The PHP hours, the same as the starting rows in er_schedule_slots. Shown while the database is read.
+// The same as the starting rows in er_schedule_slots. Shown while the database is read.
 const STARTING_HOURS = hoursNote(EATRRITE_AVAILABLE_TIMES);
 
 // Read per request (the schedule itself is cached), so a change on the admin Schedule page shows here.

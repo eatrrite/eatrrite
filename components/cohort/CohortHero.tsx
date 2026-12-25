@@ -4,7 +4,7 @@ import { LinkButton } from "@/components/shared/section/LinkButton";
 import { getPage } from "@/features/cms/services/cmsContent";
 import { ROUTES } from "@/constants/routes";
 
-// cohort-hero.php: pill, heading, text, booking button and stats beside the hormone photo.
+// Pill, heading, text, booking button and stats beside the hormone photo.
 export async function CohortHero() {
   const copy = await getPage("cohort-page");
   const { hero } = copy;

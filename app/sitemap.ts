@@ -3,7 +3,7 @@ import { BRAND } from "@/constants/brand";
 import { getCollection, getPosts } from "@/features/cms/services/cmsContent";
 import { blogPath, programPath, ROUTES } from "@/constants/routes";
 
-// Only live, final pages (brief §6.5): no old .php addresses, no thank-you or confirmation page,
+// Only live, final pages (brief §6.5): no old addresses, no thank-you or confirmation page,
 // no admin or API. New pages, program slugs and blog articles appear here automatically.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const programs = await getCollection("programs");

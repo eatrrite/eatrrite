@@ -4,7 +4,7 @@ import { SectionIntro } from "@/components/shared/section/SectionIntro";
 import { getPage } from "@/features/cms/services/cmsContent";
 import { pageFood } from "@/constants/home/floatingFood";
 
-// cohort-videos.php: three client video stories. Each loads only its first frame until played.
+// Three client video stories. Each loads only its first frame until played.
 export async function CohortVideos() {
   const copy = await getPage("cohort-page");
   const { videos } = copy;

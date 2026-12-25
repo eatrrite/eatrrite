@@ -23,8 +23,7 @@ function FooterTitle({ children }: { children: React.ReactNode }) {
 }
 
 // Light footer in the reference design layout, on the deeper brand beige (so it still stands
-// apart after a beige section) with gold icons. Copy and
-// links match the PHP footer.
+// apart after a beige section) with gold icons.
 export async function SiteFooter() {
   const [year, programs] = await Promise.all([currentYear(), getCollection("programs")]);
   return (

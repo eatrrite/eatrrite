@@ -4,9 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   ChevronDown,
-  CircleHelp,
   LogOut,
-  Settings,
   UserRound,
 } from "lucide-react";
 import { ConfirmationModal } from "@/components/admin/ConfirmationModal";
@@ -20,13 +18,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAdminProfile } from "@/features/admin/hooks/useAdminProfile";
+import { signOutAction } from "@/features/auth/services/authActions";
 import { ADMIN_ROUTES } from "@/constants/routes";
 
-type AdminUserMenuProps = {
-  onLogout: () => Promise<void>;
-};
-
-export function AdminUserMenu({ onLogout }: AdminUserMenuProps) {
+export function AdminUserMenu() {
   const router = useRouter();
   const profile = useAdminProfile();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -77,14 +72,6 @@ export function AdminUserMenu({ onLogout }: AdminUserMenuProps) {
               <UserRound />
               Profile
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => go(ADMIN_ROUTES.settings)}>
-              <Settings />
-              Preferences
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={(event) => event.preventDefault()}>
-              <CircleHelp />
-              Help & support
-            </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
@@ -113,7 +100,7 @@ export function AdminUserMenu({ onLogout }: AdminUserMenuProps) {
         closeOnConfirm={false}
         pending={loggingOut}
         pendingLabel="Logging out…"
-        onConfirm={() => startLogout(onLogout)}
+        onConfirm={() => startLogout(signOutAction)}
       />
     </>
   );

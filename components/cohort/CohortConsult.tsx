@@ -8,7 +8,7 @@ import { getPage } from "@/features/cms/services/cmsContent";
 import { pageFood } from "@/constants/home/floatingFood";
 import { ROUTES } from "@/constants/routes";
 
-// cohort-consult.php: what the ₹800 consultation gives, the four steps, the fee note and a button.
+// What the ₹800 consultation gives, the four steps, the fee note and a button.
 export async function CohortConsult() {
   const copy = await getPage("cohort-page");
   const { get, steps } = copy;

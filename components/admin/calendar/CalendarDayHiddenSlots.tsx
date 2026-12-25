@@ -10,7 +10,7 @@ import { formatTimeLabel } from "@/features/admin/utils/dates";
 import { cn } from "cn";
 
 // The website's start times for one day. Tap a time to hide it from customers or show it again
-// (the PHP admin's hide and show slots). Booked times are not listed: they are already taken.
+// Booked times are not listed: they are already taken.
 export function CalendarDayHiddenSlots({ date }: { date: string }) {
   const days = useAdminStore((s) => s.days);
   const settings = useAdminStore((s) => s.settings);

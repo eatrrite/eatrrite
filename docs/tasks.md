@@ -46,7 +46,7 @@ Setup details, IDs and numbers: `meta_whatsapp_flow.md`. Wording: `messages.md`.
 - [x] Next.js site with every page, the old `.php` addresses redirected, HTTPS and one main address (www)
 - [x] Booking: slots, 15-minute hold, ₹800 Razorpay payment, questionnaire, Google Meet link
 - [x] Emails: questionnaire link, reminders, Meet link, team booking, contact form
-- [x] Admin: sign-in, dashboard, leads, appointments, calendar, schedule, to-dos, settings, account
+- [x] Admin: sign-in, dashboard, leads, appointments, calendar, schedule, to-dos, account
 - [x] Site copy and blog posts in Cosmic, with a copy in the code as fallback
 - [x] 10 blog articles (Set 1), with written consent for the client stories
 - [x] SEO basics, structured data, sitemap, Search Console (19 Nov 2026), Google Business Profile, GA4 tag

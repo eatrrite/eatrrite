@@ -5,7 +5,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-common-types";
 
-// The Font Awesome names used in constants/cohort/content.json, as on cohort.php.
+// The Font Awesome names used in constants/cohort/content.json.
 const ICONS: Record<string, IconDefinition> = {
   "fa-weight-scale": faWeightScale,
   "fa-battery-quarter": faBatteryQuarter,

@@ -17,7 +17,6 @@ export const metadata: Metadata = pageMetadata({
   path: ROUTES.contact,
 });
 
-// Copies contact.php in the reference design contact section layout.
 export default async function ContactPage() {
   const [copy, programs] = await Promise.all([getPage("contact-page"), getCollection("programs")]);
   return (

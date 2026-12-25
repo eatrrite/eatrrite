@@ -4,28 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Home, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ADMIN_NAV } from "@/constants/admin/nav";
+import { ADMIN_NAV, isCurrentNavItem } from "@/constants/admin/nav";
 import { ADMIN_ROUTES } from "@/constants/routes";
 
-type AdminHeaderBreadcrumbsProps = {
-  title: string;
-  onMobileMenuClick: () => void;
-};
-
-function currentNavLabel(pathname: string, fallback: string) {
-  const match = [...ADMIN_NAV]
-    .reverse()
-    .find((item) => (item.exact ? pathname === item.href : pathname.startsWith(item.href)));
-  return match?.label ?? fallback;
-}
-
-export function AdminHeaderBreadcrumbs({
-  title,
-  onMobileMenuClick,
-}: AdminHeaderBreadcrumbsProps) {
+export function AdminHeaderBreadcrumbs({ onMobileMenuClick }: { onMobileMenuClick: () => void }) {
   const pathname = usePathname();
   const isDashboard = pathname === ADMIN_ROUTES.dashboard || pathname === ADMIN_ROUTES.root;
-  const pageLabel = currentNavLabel(pathname, title);
+  const pageLabel = ADMIN_NAV.find((item) => isCurrentNavItem(item, pathname))?.label ?? "Admin";
 
   return (
     <div className="flex min-w-0 items-center gap-2">

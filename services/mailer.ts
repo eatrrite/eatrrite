@@ -5,7 +5,7 @@ import { LOGO_CID, LOGO_PNG_BASE64 } from "@/emails/logo";
 
 export type Mail = { to: string; subject: string; html: string; replyTo?: string };
 
-// Sends one email over the SMTP account the PHP site used (PHPMailer settings).
+// Sends one email over SMTP.
 // Returns false, with a log line, when mail is not set up or sending fails, so a booking
 // never fails because of an email.
 // A readable plain-text copy for mail apps that do not show HTML.

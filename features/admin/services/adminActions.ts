@@ -13,7 +13,6 @@ import { db } from "@/services/database";
 import type { Appointment, AppointmentInput } from "@/types/appointment";
 import type { Lead } from "@/types/lead";
 import type { DaySchedule } from "@/types/schedule";
-import type { AdminSettings } from "@/features/admin/types/settings";
 import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
 import { isUuid } from "@/utils/validate";
 import { weekHasProblems } from "@/features/admin/utils/schedule";
@@ -107,17 +106,4 @@ export async function saveScheduleAction(days: DaySchedule[]): Promise<ActionRes
     updateTag(BOOKING_CONFIG_TAG);
     return {};
   }, "Could not save the schedule.");
-}
-
-export async function savePreferencesAction(preferences: AdminSettings): Promise<ActionResult> {
-  return attempt(async () => {
-    await assertAdmin();
-    await db()`
-      update er_settings set
-        email_reminders = ${preferences.emailReminders}, sms_reminders = ${preferences.smsReminders},
-        appointment_emails = ${preferences.appointmentEmails}, marketing_emails = ${preferences.marketingEmails},
-        desktop_notifications = ${preferences.desktopNotifications}, weekly_digest = ${preferences.weeklyDigest}
-      where id`;
-    return {};
-  }, "Could not save the setting.");
 }

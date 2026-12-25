@@ -1,4 +1,4 @@
-// Checks the appointment rules against the PHP behaviour. Run: bun run check:rules
+// Checks the appointment rules. Run: bun run check:rules
 import assert from "node:assert/strict";
 import { DEFAULT_BOOKING_SETTINGS as S } from "@/features/appointment/constants/appointment-settings";
 import { EATRRITE_AVAILABLE_TIMES } from "@/features/appointment/constants/eatrrite-available-times";
@@ -77,7 +77,7 @@ check("booking window is today through 30 days ahead", () => {
   assert.ok(!isBookableDate("2026-02-31", MON));
 });
 
-check("bookingError follows the PHP order and messages", () => {
+check("bookingError follows the fixed order and messages", () => {
   const ctx = { now: morning };
   assert.equal(bookingError(MON, "12:00", ctx), null);
   assert.equal(bookingError(MON, "12:15 PM", ctx), null);
@@ -104,7 +104,7 @@ check("clock parsing", () => {
   assert.equal(parseClock("noon"), null);
 });
 
-check("public hours note matches the PHP wording", () => {
+check("public hours note keeps its wording", () => {
   assert.equal(
     hoursNote(),
     "Mon–Thu 11:30 AM–2:00 PM, 3:30 PM–5:30 PM, 8:30 PM–9:30 PM · Fri unavailable · Sat 11:30 AM–2:30 PM · Sun 11:30 AM–1:00 PM",

@@ -1,12 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { HeroMotion } from "@/components/motion/FadeIn";
+import { HeroMotion } from "@/components/motion/HeroMotion";
 import { cn } from "cn";
 
 type AdminPageHeaderProps = {
   eyebrow?: string;
-  lead?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
@@ -20,7 +19,6 @@ type AdminPageHeaderProps = {
 /** Shared admin page title row; pass actions (an "Add …" button, a note) as `children`. */
 export function AdminPageHeader({
   eyebrow,
-  lead,
   title,
   description,
   children,
@@ -41,20 +39,13 @@ export function AdminPageHeader({
             </p>
           </HeroMotion>
         ) : null}
-        {lead ? (
-          <HeroMotion delay={eyebrow ? 0.12 : 0.05}>
-            <div className="font-heading text-lg text-muted-foreground sm:text-xl">
-              {lead}
-            </div>
-          </HeroMotion>
-        ) : null}
-        <HeroMotion delay={eyebrow || lead ? 0.18 : 0.05}>
+        <HeroMotion delay={eyebrow ? 0.18 : 0.05}>
           <h2 className="mt-1 font-heading text-[1.75rem] leading-tight font-bold tracking-tight text-ink sm:text-[2.15rem]">
             {title}
           </h2>
         </HeroMotion>
         {/* The gold rule the website and emails put under a heading. */}
-        <HeroMotion delay={eyebrow || lead ? 0.24 : 0.1}>
+        <HeroMotion delay={eyebrow ? 0.24 : 0.1}>
           <span aria-hidden className="mt-3 block h-[3px] w-12 rounded-full bg-accent" />
         </HeroMotion>
         {description ? (

@@ -25,7 +25,7 @@ async function Confirmed({ searchParams }: Props) {
   return <ConfirmedBooking booking={booking} questions={questions} />;
 }
 
-// Copies appointment-confirmed.php: summary on the left, questionnaire then Meet link on the right.
+// Summary on the left, questionnaire then Meet link on the right.
 export default function AppointmentConfirmedPage(props: Props) {
   return (
     <section className="border-b border-border bg-card py-20">

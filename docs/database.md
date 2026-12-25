@@ -24,7 +24,7 @@ If old sample bookings are dated in the future, run: `update er_appointments set
 | Table | Holds |
 | --- | --- |
 | `er_profiles` | Admin profile; `id` is the Neon Auth user id |
-| `er_settings` | One row: call length, buffer, hold time, booking window, fee, notification toggles |
+| `er_settings` | One row: call length, buffer, hold time, booking window, fee (the notification columns are not used) |
 | `er_schedule_slots` | Working hours per weekday (no rows means closed) |
 | `er_services` | Services a booking can choose |
 | `er_questions` | The questionnaire, in order |

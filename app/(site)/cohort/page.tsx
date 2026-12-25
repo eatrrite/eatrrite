@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
   path: ROUTES.cohort,
 });
 
-// Copies cohort.php: a landing page (not in the menu) that books the ₹800 consultation.
+// A landing page (not in the menu) that books the ₹800 consultation.
 // The booking buttons open the normal booking page instead of a modal.
 export default async function CohortPage() {
   const copy = await getPage("cohort-page");
