@@ -94,10 +94,6 @@ export const QUESTIONNAIRE_QUESTIONS: QuestionnaireQuestion[] = [
     "label": "What have you already tried?",
     "type": "checkbox",
     "required": true,
-    "follow_key": "missing_piece",
-    "follow_label": "What do you believe has been missing until now?",
-    "follow_type": "textarea",
-    "follow_required": false,
     "options": [
       "Diet plans",
       "Intermittent fasting",

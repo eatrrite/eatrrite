@@ -3,14 +3,25 @@
 import { assertAdmin } from "@/features/auth/services/session";
 import { db } from "@/services/database";
 import type { Todo } from "@/features/admin/types/todos";
-import { attempt, type ActionResult } from "@/utils/actionResult";
+import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
+import { cleanText } from "@/utils/validate";
+import { isValidDate } from "@/features/appointment/utils/time";
+
+const MAX_LABEL = 200;
+
+function checkLabel(value: string): string {
+  const label = cleanText(value);
+  if (!label) throw new UserError("Write what needs doing.");
+  if (label.length > MAX_LABEL) throw new UserError(`Keep the to-do under ${MAX_LABEL} characters.`);
+  return label;
+}
 
 // The dashboard to-do list. Each action checks the session first.
 export async function addTodoAction(todo: Todo): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
-    const label = todo.label.trim();
-    if (!label) throw new Error("Write what needs doing.");
+    const label = checkLabel(todo.label);
+    if (!isValidDate(todo.date)) throw new UserError("Choose a valid date.");
     await db()`insert into er_todos (id, label, done, date) values (${todo.id}, ${label}, ${todo.done}, ${todo.date}::date)`;
     return {};
   }, "Could not add the to-do.");
@@ -19,8 +30,7 @@ export async function addTodoAction(todo: Todo): Promise<ActionResult> {
 export async function updateTodoAction(id: string, label: string): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
-    if (!label.trim()) throw new Error("Write what needs doing.");
-    await db()`update er_todos set label = ${label.trim()} where id = ${id}`;
+    await db()`update er_todos set label = ${checkLabel(label)} where id = ${id}`;
     return {};
   }, "Could not update the to-do.");
 }

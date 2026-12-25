@@ -4,7 +4,7 @@ The source of truth for every message the site sends: when, to whom, the exact t
 
 ## Rules
 
-- Every email has a WhatsApp twin with the same news. The two are sent separately, so one failing never stops the other, and neither ever blocks or changes a booking step.
+- Every email has a WhatsApp twin with the same news, except the rare "Paid, but not booked" alert to the team. The two are sent separately, so one failing never stops the other, and neither ever blocks or changes a booking step.
 - WhatsApp carries only first name, program, date, time, mobile and links. Never questionnaire answers, and never the contact form's free-text message (it may hold health details): those stay in the admin and the team email.
 - WhatsApp templates are **Utility**, language **English** (code `en`). Plain wording only: anything that reads like an offer can be moved to Marketing by Meta (about 7 times the price).
 - A URL button can hold one variable, only at the end of the address.
@@ -20,6 +20,7 @@ The source of truth for every message the site sends: when, to whom, the exact t
 | 4 | Questionnaire submitted (first time only) | Team | `sendAdminBookingEmail` | `admin_booking_alert_v2` (`sendAdminBookingWhatsApp`) |
 | 5 | Contact form sent | Team | `sendAdminEnquiryEmail` | `admin_new_enquiry` (`sendAdminEnquiryWhatsApp`) |
 | 6 | Contact form reached the team | Customer | `sendEnquiryReceivedEmail`, only if they gave an email | `enquiry_received` (`sendEnquiryReceivedWhatsApp`) |
+| 7 | Paid, but the slot was already taken | Team | `sendPaidNotBookedEmail` | none (rare; no template) |
 
 ## The booking flow
 
@@ -172,6 +173,7 @@ All share one look (`emails/layout.ts`: logo, teal band, white card, beige foote
 | `sendReminderEmail` | Reminder: your questionnaire for {date, time} | Fill in the questionnaire |
 | `sendMeetLinkEmail` | Your Google Meet link for {date, time} | Join Google Meet |
 | `sendAdminBookingEmail` | New consultation: {name}, {date, time} | Join Google Meet; View appointment |
+| `sendPaidNotBookedEmail` | Action needed: {name} paid, but the slot was taken | none |
 | `sendAdminEnquiryEmail` | New enquiry: {name}, {program} | Reply on WhatsApp; Call |
 | `sendEnquiryReceivedEmail` | We have received your enquiry, {first name} | Book a consultation |
 

@@ -20,8 +20,9 @@ export async function submitEnquiryAction(form: Record<string, unknown>): Promis
     console.warn("Enquiry ignored (hidden spam field filled)");
     return { ok: true };
   }
-  const input = validateEnquiry(form);
-  if (typeof input === "string") return { ok: false, error: input };
+  const checked = validateEnquiry(form);
+  if (!checked.ok) return checked;
+  const input = checked.data;
   // A sales pitch: nobody is messaged. The visitor is told, so a genuine person can still reach us.
   if (isPromotionalMessage(input.message)) {
     console.warn("Enquiry blocked (promotional message)");

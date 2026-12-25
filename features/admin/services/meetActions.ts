@@ -4,11 +4,10 @@ import { getBookingSettings } from "@/features/appointment/services/bookingConfi
 import { createMeetLink } from "@/features/appointment/services/meetLink";
 import { isValidDate } from "@/features/appointment/utils/time";
 import { assertAdmin } from "@/features/auth/services/session";
-import { attempt, type ActionResult } from "@/utils/actionResult";
+import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
+import { isUuid } from "@/utils/validate";
 
 type AdminMeetInput = { key: string; name: string; service: string; date: string; time: string };
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // The admin's "Generate Meet link": the same Apps Script as the website. `key` is the
 // appointment's id (or a fresh id for a new link), which becomes the calendar event id, so a
@@ -16,8 +15,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function createMeetLinkAction(input: AdminMeetInput): Promise<ActionResult<{ meetLink: string }>> {
   return attempt(async () => {
     await assertAdmin();
-    if (!UUID.test(input.key) || !isValidDate(input.date) || !/^\d{2}:\d{2}$/.test(input.time)) {
-      throw new Error("Fill in the date and time first.");
+    if (!isUuid(input.key) || !isValidDate(input.date) || !/^\d{2}:\d{2}$/.test(input.time)) {
+      throw new UserError("Fill in the date and time first.");
     }
     const { meetingMinutes } = await getBookingSettings();
     const meetLink = await createMeetLink({

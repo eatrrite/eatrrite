@@ -1,9 +1,6 @@
 import "server-only";
-import { getBookingSettings, getQuestions } from "@/features/appointment/services/bookingConfig";
-import { createMeetLink } from "@/features/appointment/services/meetLink";
 import type { QuestionnaireAnswers } from "@/features/appointment/types/questionnaire";
-import type { Lead, LeadGender } from "@/types/lead";
-import { applyLeadToQuestionnaire, isAdminQuestionnaireComplete } from "@/features/appointment/utils/questionnaire";
+import type { LeadGender } from "@/types/lead";
 import { db } from "@/services/database";
 
 /** What the confirmation page shows. */
@@ -21,8 +18,6 @@ export type ConfirmedBooking = {
   /** The fee is paid (payment_status 'paid'); false while due or after a refund. */
   paid: boolean;
 };
-
-export type QuestionnaireInput = { name: string; age: number; gender: LeadGender; answers: QuestionnaireAnswers };
 
 export async function getConfirmedBooking(id: string): Promise<ConfirmedBooking | null> {
   const [row] = await db()`
@@ -46,42 +41,32 @@ export async function getConfirmedBooking(id: string): Promise<ConfirmedBooking 
   };
 }
 
-// Creates the Meet link (Apps Script, as on the PHP site), then saves the answers on the
-// appointment and the name, age and gender on the lead. If the link cannot be made nothing is
-// saved, so the customer can submit again. Answers are saved once: a second submit keeps the first
-// and returns firstSubmit false, so the Meet link emails and WhatsApp messages go out only once.
-export async function saveQuestionnaire(appointmentId: string, input: QuestionnaireInput): Promise<{ meetLink: string; firstSubmit: boolean }> {
-  const sql = db();
-  const [row] = await sql`
-    select a.lead_id, a.meet_link, jsonb_array_length(a.questionnaire) as answered, a.service,
-      to_char(a.date, 'YYYY-MM-DD') as date, to_char(a.time, 'HH24:MI') as time
-    from er_appointments a
-    where a.id = ${appointmentId} and a.status <> 'cancelled'`;
-  if (!row) throw new Error("We could not find this booking.");
-  if (row.answered > 0 && row.meet_link) return { meetLink: row.meet_link, firstSubmit: false };
+/** One questionnaire, checked and ready to save. */
+type QuestionnaireRow = { name: string; age: number; gender: LeadGender; answers: QuestionnaireAnswers; meetLink: string };
 
-  const questions = await getQuestions();
-  const ageRule = questions.find((question) => question.key === "age");
-  const name = input.name.trim();
-  if (name.length < 2) throw new Error("Please enter your full name.");
-  if (!Number.isInteger(input.age) || input.age < (ageRule?.min ?? 1) || input.age > (ageRule?.max ?? 120)) {
-    throw new Error(`Please enter an age between ${ageRule?.min ?? 1} and ${ageRule?.max ?? 120}.`);
-  }
-  const profile = { name, age: input.age, gender: input.gender } as Lead;
-  const answers = applyLeadToQuestionnaire(input.answers, profile);
-  if (!isAdminQuestionnaireComplete(answers, profile, questions)) throw new Error("Please answer every required question.");
+// Saves the answers and the Meet link on the appointment, and the name, age and gender on the
+// lead, in one statement. False when the questionnaire was already submitted: the first answers
+// stay, even when two submits arrive at the same moment.
+export async function saveAnswers(appointmentId: string, row: QuestionnaireRow): Promise<boolean> {
+  const rows = await db()`
+    with saved as (
+      update er_appointments set questionnaire = ${JSON.stringify(row.answers)}::jsonb, meet_link = ${row.meetLink}
+      where id = ${appointmentId} and status <> 'cancelled' and (jsonb_array_length(questionnaire) = 0 or meet_link is null)
+      returning lead_id
+    )
+    update er_leads set name = ${row.name}, age = ${row.age}, gender = ${row.gender}
+    where id = (select lead_id from saved)
+    returning id`;
+  return rows.length > 0;
+}
 
-  // The admin may have made the Meet link already (questionnaire left for the lead): keep it.
-  const { meetingMinutes } = await getBookingSettings();
-  const meetLink = row.meet_link || await createMeetLink({
-    appointmentId, name, service: row.service, date: row.date, time: row.time, minutes: meetingMinutes,
-  }).catch((error) => {
-    console.error("Meet link failed", error);
-    throw new Error("We could not create your Google Meet link. Please submit again in a moment.");
-  });
-  await sql.transaction([
-    sql`update er_leads set name = ${name}, age = ${input.age}, gender = ${input.gender} where id = ${row.lead_id}`,
-    sql`update er_appointments set questionnaire = ${JSON.stringify(answers)}::jsonb, meet_link = ${meetLink} where id = ${appointmentId}`,
-  ]);
-  return { meetLink, firstSubmit: true };
+/** What submitting the questionnaire needs to know about the appointment. */
+type BookedSlot = { service: string; date: string; time: string; meetLink: string; answered: boolean };
+
+export async function getBookedSlot(appointmentId: string): Promise<BookedSlot | null> {
+  const [row] = await db()`
+    select service, to_char(date, 'YYYY-MM-DD') as date, to_char(time, 'HH24:MI') as time,
+      coalesce(meet_link, '') as "meetLink", jsonb_array_length(questionnaire) > 0 as answered
+    from er_appointments where id = ${appointmentId} and status <> 'cancelled'`;
+  return row ? (row as BookedSlot) : null;
 }

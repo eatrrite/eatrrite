@@ -1,3 +1,5 @@
+import type { Lead, LeadGender } from "@/types/lead";
+
 export type QuestionnaireAnswerValue = string | string[];
 
 /** One answered question on an appointment. */
@@ -26,8 +28,10 @@ export type QuestionnaireQuestion = {
   max?: number;
   options?: string[];
   groups?: Record<string, string[]>;
-  follow_key?: string;
-  follow_label?: string;
-  follow_type?: string;
-  follow_required?: boolean;
 };
+
+/** Name, age and gender: asked on the questionnaire, stored on the lead. */
+export type QuestionnaireProfile = Pick<Lead, "name" | "age" | "gender">;
+
+/** What the customer's questionnaire form sends. */
+export type QuestionnaireInput = { name: string; age: number; gender: LeadGender; answers: QuestionnaireAnswers };

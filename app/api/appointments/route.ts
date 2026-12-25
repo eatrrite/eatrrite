@@ -3,23 +3,39 @@ import { env } from "@/config/env";
 import { getServices } from "@/features/appointment/services/bookingConfig";
 import { attachOrder, createHold, releaseHold, slotSource } from "@/features/appointment/services/bookingDb";
 import { createOrder } from "@/features/appointment/services/razorpay";
-import { customerSlotError, validateBooking } from "@/features/appointment/utils/bookingRules";
-import { fail, ok } from "@/utils/apiResponse";
+import type { BookingInput } from "@/features/appointment/types/booking";
+import type { BookingSettings } from "@/features/appointment/types/slots";
+import { customerSlotError, SLOT_TAKEN, validateBooking } from "@/features/appointment/utils/bookingRules";
+import { fail, ok, readJson } from "@/utils/apiResponse";
+
+// Creates the Razorpay order for a held slot. If that fails the slot is freed again.
+async function startPayment(holdId: string, booking: BookingInput, settings: BookingSettings) {
+  try {
+    const order = await createOrder(settings.feeRupees, `er_${randomUUID().slice(0, 12)}`, { purpose: "consultation" });
+    await attachOrder(holdId, order.id, booking);
+    return order;
+  } catch (error) {
+    await releaseHold(holdId);
+    throw error;
+  }
+}
 
 // POST /api/appointments → checks the details and the slot, holds the slot, then creates the
 // Razorpay order for the fee in er_settings. No personal details go into the order notes.
 export async function POST(request: Request) {
-  const input = validateBooking(await request.json().catch(() => ({})), await getServices());
-  if (typeof input === "string") return fail(input);
-
-  const source = await slotSource();
-  const problem = customerSlotError(input.date, input.time, source);
-  if (problem) return fail(problem.message, problem.code === "taken" ? 409 : 400);
-
-  const holdId = await createHold(input.date, input.time, source.settings.holdMinutes);
   try {
-    const order = await createOrder(source.settings.feeRupees, `er_${randomUUID().slice(0, 12)}`, { purpose: "consultation" });
-    await attachOrder(holdId, order.id, input);
+    const checked = validateBooking(await readJson(request), await getServices());
+    if (!checked.ok) return fail(checked.error);
+    const booking = checked.data;
+
+    const source = await slotSource();
+    const problem = customerSlotError(booking.date, booking.time, source);
+    if (problem) return fail(problem.message, problem.code === "taken" ? 409 : 400);
+
+    const holdId = await createHold(booking.date, booking.time, source.settings);
+    if (!holdId) return fail(SLOT_TAKEN, 409);
+
+    const order = await startPayment(holdId, booking, source.settings);
     return ok({
       orderId: order.id,
       amount: order.amount,
@@ -29,8 +45,7 @@ export async function POST(request: Request) {
       holdMinutes: source.settings.holdMinutes,
     });
   } catch (error) {
-    console.error("Create order failed", error);
-    await releaseHold(holdId);
+    console.error("Start booking failed", error);
     return fail("We could not start the payment. Please try again.", 500);
   }
 }

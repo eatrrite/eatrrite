@@ -1,12 +1,13 @@
 import "server-only";
 import type { BookingInput } from "@/features/appointment/types/booking";
-import type { OccupiedSlot, SlotSource } from "@/features/appointment/types/slots";
+import type { BookingSettings, OccupiedSlot, SlotSource } from "@/features/appointment/types/slots";
 import { getBookingSettings, getWeeklyHours } from "@/features/appointment/services/bookingConfig";
-import { hasSlotConflict } from "@/features/appointment/utils/appointmentSlots";
 import { addDays, todayIst } from "@/features/appointment/utils/time";
 import { db } from "@/services/database";
 
-const formatPhone = (phone: string) => `${phone.slice(0, 5)} ${phone.slice(5)}`;
+// Every step that takes a slot waits for this database lock first, so two visitors can never pass
+// the "is it free?" check at the same moment.
+export const BOOKING_LOCK = 7301;
 
 // Slots taken from today to the end of the booking window: booked appointments
 // (not cancelled) and payment holds that have not run out.
@@ -37,72 +38,49 @@ async function hiddenSlots(): Promise<OccupiedSlot[]> {
   return rows as OccupiedSlot[];
 }
 
-export async function createHold(date: string, time: string, holdMinutes: number): Promise<string> {
-  const [row] = await db()`
-    insert into er_slot_holds (date, time, expires_at)
-    values (${date}, ${time}, now() + make_interval(mins => ${holdMinutes}))
-    returning id`;
-  return String(row.id);
+// Holds the slot while the customer pays. Null when a booking or another hold already uses it.
+// Holds older than a week are removed here, because they contain customer details.
+export async function createHold(date: string, time: string, settings: BookingSettings): Promise<string | null> {
+  const sql = db();
+  const block = settings.blockMinutes * 60;
+  const [, , rows] = await sql.transaction([
+    sql`select pg_advisory_xact_lock(${BOOKING_LOCK})`,
+    sql`delete from er_slot_holds where expires_at < now() - interval '7 days'`,
+    sql`
+      insert into er_slot_holds (date, time, expires_at)
+      select ${date}::date, ${time}::time, now() + make_interval(mins => ${settings.holdMinutes}::int)
+      where not exists (
+        select 1 from er_appointments where date = ${date}::date and status <> 'cancelled'
+          and abs(extract(epoch from time - ${time}::time)) < ${block}::int
+      ) and not exists (
+        select 1 from er_slot_holds where date = ${date}::date and expires_at > now()
+          and abs(extract(epoch from time - ${time}::time)) < ${block}::int
+      )
+      returning id`,
+  ]);
+  if (rows.length === 0) return null;
+  return String(rows[0].id);
 }
 
-// Keeps the Razorpay order and the customer's details with the hold, for the webhook.
-export async function attachOrder(holdId: string, orderId: string, input: BookingInput) {
-  await db()`update er_slot_holds set order_id = ${orderId}, booking = ${JSON.stringify(input)}::jsonb where id = ${holdId}`;
+// Keeps the Razorpay order and the customer's details with the hold. Paying confirms this booking.
+export async function attachOrder(holdId: string, orderId: string, booking: BookingInput) {
+  await db()`update er_slot_holds set order_id = ${orderId}, booking = ${JSON.stringify(booking)}::jsonb where id = ${holdId}`;
 }
 
-// The hold for a Razorpay order, even after it ran out (a payment can finish late).
-export async function holdForOrder(orderId: string): Promise<{ id: string; booking: BookingInput } | null> {
-  const [row] = await db()`select id, booking from er_slot_holds where order_id = ${orderId} and booking is not null`;
-  return row ? { id: String(row.id), booking: row.booking as BookingInput } : null;
+// The booking a Razorpay order pays for, or null. Found even after the hold was released or ran
+// out, because a payment can finish late.
+export async function bookingForOrder(orderId: string): Promise<BookingInput | null> {
+  const [row] = await db()`select booking from er_slot_holds where order_id = ${orderId}`;
+  return row?.booking ?? null;
 }
 
+// Frees the slot at once. The row stays for a late payment (bookingForOrder).
 export async function releaseHold(id: string) {
-  await db()`delete from er_slot_holds where id = ${id}`;
+  await db()`update er_slot_holds set expires_at = now() where id = ${id} and expires_at > now()`;
 }
 
-// An existing lead with the same 10-digit phone, or a new one. Fills a missing email.
-async function leadFor(input: BookingInput): Promise<string> {
-  const sql = db();
-  const [known] = await sql`
-    select id from er_leads where right(regexp_replace(phone, '\\D', '', 'g'), 10) = ${input.phone} limit 1`;
-  if (known) {
-    await sql`update er_leads set email = coalesce(email, ${input.email}) where id = ${known.id}`;
-    return String(known.id);
-  }
-  const [created] = await sql`
-    insert into er_leads (name, phone, email) values (${input.name}, ${formatPhone(input.phone)}, ${input.email})
-    returning id`;
-  return String(created.id);
-}
-
-/** `created` is false when this payment was already saved (the page and the webhook both confirm). */
-type ConfirmOutcome = { ok: true; appointmentId: string; created: boolean } | { ok: false; error: string };
-
-// Saves the lead and the appointment after a verified payment, then frees the hold. Safe to
-// call twice for the same payment: payment_id is unique, so the second call returns the first.
-export async function confirmBooking(input: BookingInput, holdId: string, paymentId: string): Promise<ConfirmOutcome> {
-  const sql = db();
-  const [existing] = await sql`select id from er_appointments where payment_id = ${paymentId}`;
-  if (existing) {
-    await releaseHold(holdId);
-    return { ok: true, appointmentId: String(existing.id), created: false };
-  }
-
-  const { blockMinutes } = await getBookingSettings();
-  const sameDay = await sql`
-    select id, to_char(date, 'YYYY-MM-DD') as date, to_char(time, 'HH24:MI') as time, status
-    from er_appointments where date = ${input.date}::date`;
-  if (hasSlotConflict(input.date, input.time, sameDay as { id: string; date: string; time: string; status: "upcoming" }[], blockMinutes)) {
-    await releaseHold(holdId);
-    return { ok: false, error: `Payment ${paymentId} went through, but this slot was taken. Please contact us to rebook.` };
-  }
-
-  const leadId = await leadFor(input);
-  const [row] = await sql`
-    insert into er_appointments (lead_id, date, time, service, status, payment_id, payment_status, paid_at)
-    values (${leadId}, ${input.date}, ${input.time}, ${input.service}, 'upcoming', ${paymentId}, 'paid', now())
-    on conflict (payment_id) do update set payment_id = excluded.payment_id
-    returning id, (xmax = 0) as created`;
-  await releaseHold(holdId);
-  return { ok: true, appointmentId: String(row.id), created: Boolean(row.created) };
+// Removes an order's hold once its payment is dealt with. True for the first call only.
+export async function deleteHold(orderId: string): Promise<boolean> {
+  const rows = await db()`delete from er_slot_holds where order_id = ${orderId} returning id`;
+  return rows.length > 0;
 }

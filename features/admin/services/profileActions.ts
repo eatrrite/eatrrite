@@ -5,13 +5,14 @@ import { neonAuth } from "@/features/auth/services/neonAuth";
 import { toProfile, type ProfileRow } from "@/features/auth/services/profiles";
 import type { Profile } from "@/features/auth/types";
 import { db } from "@/services/database";
-import { attempt, type ActionResult } from "@/utils/actionResult";
+import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
+import { isPhoneNumber } from "@/utils/phone";
 
 export type ProfileInput = { name: string; mobile?: string; address?: string };
 
 const optionalText = (value: string | undefined, max: number) => {
   const text = (value ?? "").trim();
-  if (text.length > max) throw new Error(`Keep it under ${max} characters.`);
+  if (text.length > max) throw new UserError(`Keep it under ${max} characters.`);
   return text || null;
 };
 
@@ -21,16 +22,16 @@ export async function updateProfileAction(input: ProfileInput): Promise<ActionRe
   return attempt(async () => {
     const admin = await assertAdmin();
     const name = (input.name ?? "").trim();
-    if (name.length < 2 || name.length > 80) throw new Error("Enter your full name.");
+    if (name.length < 2 || name.length > 80) throw new UserError("Enter your full name.");
     const mobile = optionalText(input.mobile, 20);
-    if (mobile && !/^\+?[\d\s()-]{7,20}$/.test(mobile)) throw new Error("Enter a valid mobile number.");
+    if (mobile && !isPhoneNumber(mobile)) throw new UserError("Enter a valid mobile number.");
     const address = optionalText(input.address, 200);
 
     const [row] = await db()`
       update er_profiles set name = ${name}, mobile = ${mobile}, address = ${address}
       where id = ${admin.id}
       returning id, name, email, mobile, address`;
-    if (!row) throw new Error("Your profile was not found. Sign in again.");
+    if (!row) throw new UserError("Your profile was not found. Sign in again.");
     // Keep the sign-in account's name in step; the profile row stays the source if this fails.
     await neonAuth().updateUser({ name }).catch(() => null);
     return { profile: toProfile(row as ProfileRow) };

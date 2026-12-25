@@ -12,6 +12,8 @@ export type BookingMessageData = {
   shortDate: string;
   /** "11:30 AM" */
   displayTime: string;
+  /** Length of the call, from the booking settings. */
+  meetingMinutes: number;
   /** Empty until the questionnaire is in. */
   meetLink: string;
   paymentId: string;

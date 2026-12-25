@@ -5,6 +5,8 @@ import type { AppointmentStatus, PaymentStatus } from "@/types/appointment";
 
 export const APPOINTMENT_STATUSES = ["upcoming", "completed", "not-attended", "cancelled"] as const satisfies readonly AppointmentStatus[];
 
+export const PAYMENT_STATUSES = ["paid", "due", "refunded"] as const satisfies readonly PaymentStatus[];
+
 export const APPOINTMENT_STATUS_LABELS: Record<AppointmentStatus, string> = {
   upcoming: "Upcoming",
   completed: "Completed",

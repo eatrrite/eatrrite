@@ -56,9 +56,9 @@ check("settings from the database change the slots", () => {
 
 check("booking details are checked against the database's services", () => {
   const ok = { name: "Asha Rao", email: "A@B.com", phone: "+91 98123 45670", service: DEFAULT_SERVICES[2], date: tuesday, time: "12:00" };
-  assert.deepEqual(validateBooking(ok, DEFAULT_SERVICES), { ...ok, email: "a@b.com", phone: "9812345670" });
-  assert.equal(validateBooking(ok, ["Another service"]), "Please select a service.");
-  assert.equal(validateBooking({ ...ok, phone: "12345" }, DEFAULT_SERVICES), "Please enter a valid 10-digit mobile number.");
+  assert.deepEqual(validateBooking(ok, DEFAULT_SERVICES), { ok: true, data: { ...ok, email: "a@b.com", phone: "9812345670" } });
+  assert.deepEqual(validateBooking(ok, ["Another service"]), { ok: false, error: "Please select a service." });
+  assert.deepEqual(validateBooking({ ...ok, phone: "12345" }, DEFAULT_SERVICES), { ok: false, error: "Please enter a valid 10-digit mobile number." });
 });
 
 const answers = (): QuestionnaireAnswers =>

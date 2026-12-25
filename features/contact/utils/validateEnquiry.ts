@@ -1,28 +1,23 @@
 import type { EnquiryInput } from "@/features/contact/types/enquiry";
 import { indianMobile } from "@/utils/phone";
+import { cleanText, isEmail, type Checked } from "@/utils/validate";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX = { name: 80, email: 120, city: 60, program: 80, message: 1000 };
 
-const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
-
-// Returns a clean enquiry, or an error message for the visitor. Runs on the server, even
-// though the form checks the same things first.
-export function validateEnquiry(body: Record<string, unknown>): EnquiryInput | string {
-  const input: EnquiryInput = {
-    name: text(body.name),
-    email: text(body.email).toLowerCase(),
-    phone: indianMobile(text(body.phone)),
-    city: text(body.city),
-    program: text(body.program),
-    message: text(body.message),
-  };
-  if (body.consent !== true) return "Please tick the consent box.";
-  if (input.name.length < 2 || input.name.length > MAX.name) return "Please enter your full name.";
-  if (!input.phone) return "Please enter a valid 10-digit mobile number.";
-  if (input.email && (!EMAIL.test(input.email) || input.email.length > MAX.email)) return "Please enter a valid email address, or leave it empty.";
-  if (input.city.length > MAX.city) return "Please shorten the city name.";
-  if (!input.program || input.program.length > MAX.program) return "Please choose a program.";
-  if (input.message.length > MAX.message) return `Please keep your message under ${MAX.message} characters.`;
-  return input;
+// Checks the contact form. Runs on the server, even though the form checks the same things first.
+export function validateEnquiry(body: Record<string, unknown>): Checked<EnquiryInput> {
+  const name = cleanText(body.name);
+  const email = cleanText(body.email).toLowerCase();
+  const phone = indianMobile(cleanText(body.phone));
+  const city = cleanText(body.city);
+  const program = cleanText(body.program);
+  const message = cleanText(body.message);
+  if (body.consent !== true) return { ok: false, error: "Please tick the consent box." };
+  if (name.length < 2 || name.length > MAX.name) return { ok: false, error: "Please enter your full name." };
+  if (!phone) return { ok: false, error: "Please enter a valid 10-digit mobile number." };
+  if (email && (!isEmail(email) || email.length > MAX.email)) return { ok: false, error: "Please enter a valid email address, or leave it empty." };
+  if (city.length > MAX.city) return { ok: false, error: "Please shorten the city name." };
+  if (!program || program.length > MAX.program) return { ok: false, error: "Please choose a program." };
+  if (message.length > MAX.message) return { ok: false, error: `Please keep your message under ${MAX.message} characters.` };
+  return { ok: true, data: { name, email, phone, city, program, message } };
 }

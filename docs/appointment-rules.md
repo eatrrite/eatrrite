@@ -34,20 +34,23 @@ How booking times work. Settings, hours, services and questions live in Neon; th
 ## Booking steps in code
 
 1. `GET /api/slots`: the open times.
-2. `POST /api/appointments`: checks the slot, holds it and creates the Razorpay order.
+2. `POST /api/appointments`: checks the slot, holds it in one locked database step (two visitors can never hold the same slot) and creates the Razorpay order. The booking is saved with the order.
 3. `POST /api/appointments/release`: frees the slot when payment is closed or fails.
-4. `POST /api/payments/verify` (or the Razorpay webhook): checks the signature, then `confirmBooking` saves the lead and the appointment.
+4. `POST /api/payments/verify` (or the Razorpay webhook): checks the signature, then `confirmPaidBooking` saves the lead and the appointment from the booking stored with the order, never from the browser.
 5. `submitQuestionnaireAction`: saves the answers once, creates the Meet link and sends the messages.
 
 | Situation | What happens |
 | --- | --- |
 | Payment closed or failed, or order not created | Slot freed, message shown |
-| Paid but the signature check failed, or the slot was taken | No appointment; message with the payment id |
+| Signature check failed | No appointment; message with the payment id |
+| Paid, but someone else has the slot | No appointment; the customer sees a message with the payment id, and the team gets a "Paid, but not booked" email |
+| Payment arrives after the slot was freed | Booked if the slot is still free, else as above. The booking details stay 7 days for this |
+| Payment for an order this site did not create | Ignored, with a log line |
 | Same payment confirmed twice | One appointment |
-| Questionnaire submitted twice | The first answers stay |
+| Questionnaire submitted twice, even at the same moment | The first answers stay and the messages go out once |
 | Meet link fails | Nothing saved; the customer can submit again |
 | `APPS_SCRIPT_URL` not set | Placeholder Meet link |
 
-Checks: `bun run check:rules`, `bun run check:booking`.
+Checks: `bun run check:rules`, `bun run check:booking`, and `bun test` for payments.
 
 Not built: admin screens for the settings, services and questions (edit them in Neon).

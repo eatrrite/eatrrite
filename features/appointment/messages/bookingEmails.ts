@@ -5,7 +5,9 @@ import { emailLayout } from "@/emails/layout";
 import { button, detailsCard, note, secondaryButton, sectionTitle, type DetailRow } from "@/emails/parts";
 import { escapeHtml } from "@/emails/theme";
 import { bookingMessageData } from "@/features/appointment/messages/bookingMessageData";
+import type { BookingInput } from "@/features/appointment/types/booking";
 import type { BookingMessageData } from "@/features/appointment/types/bookingMessage";
+import { displayDate, displayTime } from "@/features/appointment/utils/time";
 import { sendMail } from "@/services/mailer";
 import { firstName } from "@/utils/name";
 
@@ -17,7 +19,7 @@ const slotRows = (data: BookingMessageData): DetailRow[] => [
   ["Program", data.service],
   ["Date", data.displayDate],
   ["Time", `${data.displayTime} IST`],
-  ["Duration", "30 minutes"],
+  ["Duration", `${data.meetingMinutes} minutes`],
   ["Where", "Online, on Google Meet"],
 ];
 const when = (data: BookingMessageData) => `${data.shortDate}, ${data.displayTime} IST`;
@@ -107,4 +109,25 @@ export async function sendAdminBookingEmail(appointmentId: string): Promise<bool
   });
   const subject = `New consultation: ${data.name}, ${when(data)}`;
   return sendMail({ to: env.adminNotifyEmail(), replyTo: data.email || undefined, subject, html });
+}
+
+// Team, when a payment arrived but its slot was already taken: the customer needs a new time or
+// a refund. No WhatsApp twin, because it should almost never happen.
+export async function sendPaidNotBookedEmail(booking: BookingInput, paymentId: string): Promise<boolean> {
+  const slot = `${displayDate(booking.date)}, ${displayTime(booking.time)} IST`;
+  const html = emailLayout({
+    preheader: `${booking.name} paid, but ${slot} was already taken.`,
+    eyebrow: "Action needed",
+    heading: "Paid, but not booked",
+    intro: "This client paid, but someone else already has the slot. Please offer a new time, or refund the payment in Razorpay.",
+    signOff: false,
+    footerNote: "Sent to the team from the website booking flow.",
+    body:
+      sectionTitle("Client") +
+      detailsCard([
+        ["Name", booking.name], ["Mobile", `+91 ${booking.phone}`], ["Email", booking.email],
+        ["Program", booking.service], ["Slot they chose", slot], ["Payment ID", paymentId],
+      ]),
+  });
+  return sendMail({ to: env.adminNotifyEmail(), replyTo: booking.email, subject: `Action needed: ${booking.name} paid, but the slot was taken`, html });
 }

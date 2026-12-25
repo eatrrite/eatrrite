@@ -1,6 +1,7 @@
 import "server-only";
 import { env } from "@/config/env";
 import { adminAppointmentPath, confirmedPath } from "@/constants/routes";
+import { getBookingSettings } from "@/features/appointment/services/bookingConfig";
 import type { BookingMessageData } from "@/features/appointment/types/bookingMessage";
 import { displayTime } from "@/features/appointment/utils/time";
 import { db } from "@/services/database";
@@ -27,6 +28,7 @@ export async function bookingMessageData(appointmentId: string): Promise<Booking
     console.warn(`Message skipped (appointment not found): ${appointmentId}`);
     return null;
   }
+  const { meetingMinutes } = await getBookingSettings();
   return {
     appointmentId,
     name: row.name ?? "",
@@ -36,6 +38,7 @@ export async function bookingMessageData(appointmentId: string): Promise<Booking
     displayDate: displayDate(row.date),
     shortDate: shortDate(row.date),
     displayTime: displayTime(row.time),
+    meetingMinutes,
     meetLink: row.meet_link ?? "",
     paymentId: row.payment_id ?? "",
     questionnaireUrl: `${env.siteUrl()}${confirmedPath(appointmentId)}`,

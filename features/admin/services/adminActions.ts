@@ -3,27 +3,33 @@
 import { updateTag } from "next/cache";
 import { listAppointments } from "@/features/admin/services/adminQueries";
 import { toAppointment, toLead, type AppointmentRow, type LeadRow } from "@/features/admin/services/adminRows";
-import { BOOKING_CONFIG_TAG, getBookingSettings, getScheduleDays } from "@/features/appointment/services/bookingConfig";
+import { BOOKING_CONFIG_TAG, getBookingSettings, getQuestions, getScheduleDays, getServices } from "@/features/appointment/services/bookingConfig";
 import { adminSlotError } from "@/features/appointment/utils/appointmentSlots";
+import { ageLimits } from "@/features/appointment/utils/questionnaire";
+import { appointmentMistake } from "@/features/admin/utils/checkAppointment";
+import { checkLead } from "@/features/admin/utils/checkLead";
 import { assertAdmin } from "@/features/auth/services/session";
 import { db } from "@/services/database";
 import type { Appointment, AppointmentInput } from "@/types/appointment";
 import type { Lead } from "@/types/lead";
 import type { DaySchedule } from "@/types/schedule";
 import type { AdminSettings } from "@/features/admin/types/settings";
-import { attempt, type ActionResult } from "@/utils/actionResult";
+import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
+import { isUuid } from "@/utils/validate";
 import { weekHasProblems } from "@/features/admin/utils/schedule";
 
 // Every admin change goes through here. Each action checks the session first.
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 export async function saveLeadAction(lead: Lead): Promise<ActionResult<{ lead: Lead }>> {
   return attempt(async () => {
     await assertAdmin();
+    if (!isUuid(lead.id)) throw new UserError("This lead could not be found.");
+    const checked = checkLead(lead, ageLimits(await getQuestions()));
+    if (!checked.ok) throw new UserError(checked.error);
+    const { name, phone, email, age, gender, profession, address } = checked.data;
     const [row] = await db()`
       insert into er_leads (id, name, phone, email, age, gender, profession, address)
-      values (${lead.id}, ${lead.name}, ${lead.phone}, ${lead.email ?? null}, ${lead.age ?? null},
-              ${lead.gender ?? null}, ${lead.profession ?? null}, ${lead.address ?? null})
+      values (${lead.id}, ${name}, ${phone}, ${email ?? null}, ${age ?? null},
+              ${gender ?? null}, ${profession ?? null}, ${address ?? null})
       on conflict (id) do update set
         name = excluded.name, phone = excluded.phone, email = excluded.email, age = excluded.age,
         gender = excluded.gender, profession = excluded.profession, address = excluded.address
@@ -35,6 +41,7 @@ export async function saveLeadAction(lead: Lead): Promise<ActionResult<{ lead: L
 export async function deleteLeadAction(id: string): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
+    if (!isUuid(id)) throw new UserError("This lead could not be found.");
     await db()`delete from er_leads where id = ${id}`;
     return {};
   }, "Could not delete the lead.");
@@ -44,10 +51,14 @@ export async function deleteLeadAction(id: string): Promise<ActionResult> {
 export async function saveAppointmentAction(input: AppointmentInput, id?: string): Promise<ActionResult<{ appointment: Appointment }>> {
   return attempt(async () => {
     await assertAdmin();
-    const [days, settings, appointments] = await Promise.all([getScheduleDays(), getBookingSettings(), listAppointments()]);
-    const original = id ? appointments.find((item) => item.id === id) : null;
+    const [days, settings, services, appointments] = await Promise.all([getScheduleDays(), getBookingSettings(), getServices(), listAppointments()]);
+    const original = appointments.find((item) => item.id === id);
+    if (id && !original) throw new UserError("This appointment could not be found.");
+    // A renamed service stays valid on the appointments that already have it.
+    const mistake = appointmentMistake(input, original ? [...services, original.service] : services);
+    if (mistake) throw new UserError(mistake);
     const problem = adminSlotError(input, days, appointments, settings, original);
-    if (problem) throw new Error(problem);
+    if (problem) throw new UserError(problem);
 
     const answers = JSON.stringify(input.questionnaire);
     const [row] = await db()`
@@ -70,6 +81,7 @@ export async function saveAppointmentAction(input: AppointmentInput, id?: string
 export async function deleteAppointmentAction(id: string): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
+    if (!isUuid(id)) throw new UserError("This appointment could not be found.");
     await db()`delete from er_appointments where id = ${id}`;
     return {};
   }, "Could not delete the appointment.");
@@ -81,7 +93,7 @@ export async function deleteAppointmentAction(id: string): Promise<ActionResult>
 export async function saveScheduleAction(days: DaySchedule[]): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
-    if (weekHasProblems(days)) throw new Error("Some hours end before they start or overlap. Fix the highlighted times.");
+    if (weekHasProblems(days)) throw new UserError("Some hours end before they start or overlap. Fix the highlighted times.");
     const sql = db();
     const inserts = days
       .filter((day) => day.isOpen)
@@ -89,7 +101,7 @@ export async function saveScheduleAction(days: DaySchedule[]): Promise<ActionRes
         day.slots
           .map((slot) => sql`
             insert into er_schedule_slots (id, weekday, start_time, end_time)
-            values (${UUID.test(slot.id) ? slot.id : crypto.randomUUID()}, ${day.day}, ${slot.openTime}, ${slot.closeTime})`),
+            values (${isUuid(slot.id) ? slot.id : crypto.randomUUID()}, ${day.day}, ${slot.openTime}, ${slot.closeTime})`),
       );
     await sql.transaction([sql`delete from er_schedule_slots`, ...inserts]);
     updateTag(BOOKING_CONFIG_TAG);

@@ -3,12 +3,12 @@ import type { BookingInput } from "@/features/appointment/types/booking";
 import type { BookingError, SlotContext, SlotSource } from "@/features/appointment/types/slots";
 import { availableTimes, isDisabledSlot, isPastSlot, offeredTimes } from "@/features/appointment/utils/slots";
 import { addDays, isValidDate, nowIst, parseClock } from "@/features/appointment/utils/time";
+import { indianMobile } from "@/utils/phone";
+import { cleanText, isEmail, type Checked } from "@/utils/validate";
 
 // The customer's booking rules: which days and times they may book, and a clean booking form.
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE = /^[6-9]\d{9}$/;
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
+export const SLOT_TAKEN = "That slot was just booked. Please pick another time.";
 const TIME = /^\d{2}:\d{2}$/;
 
 // Today up to and including `daysAhead` days ahead.
@@ -32,7 +32,7 @@ export function bookingError(date: string, time: string, context: SlotContext = 
   }
   if (isPastSlot(date, normalized, now)) return { code: "past", message: "That time has already passed. Pick another slot." };
   if (!availableTimes(date, { ...context, settings, now }).includes(normalized)) {
-    return { code: "taken", message: "That slot was just booked. Please pick another time." };
+    return { code: "taken", message: SLOT_TAKEN };
   }
   return null;
 }
@@ -59,24 +59,18 @@ export function customerSlotError(date: string, time: string, source: SlotSource
   return bookingError(date, time, { weekly: source.weekly, settings: source.settings, occupied: source.occupied, disabled: source.hidden });
 }
 
-function text(value: unknown): string {
-  return typeof value === "string" ? value.trim() : "";
-}
-
-// Returns a clean booking, or an error message for the customer. `services` is er_services.
-export function validateBooking(body: Record<string, unknown>, services: string[]): BookingInput | string {
-  const input: BookingInput = {
-    name: text(body.name),
-    email: text(body.email).toLowerCase(),
-    phone: text(body.phone).replace(/\D/g, "").slice(-10),
-    service: text(body.service),
-    date: text(body.date),
-    time: text(body.time),
-  };
-  if (!services.includes(input.service)) return "Please select a service.";
-  if (input.name.length < 2 || input.name.length > 80) return "Please enter your full name.";
-  if (!EMAIL.test(input.email)) return "Please enter a valid email address.";
-  if (!PHONE.test(input.phone)) return "Please enter a valid 10-digit mobile number.";
-  if (!DATE.test(input.date) || !TIME.test(input.time)) return "Select an available date and time to continue.";
-  return input;
+// Checks the booking form. `services` is er_services.
+export function validateBooking(body: Record<string, unknown>, services: string[]): Checked<BookingInput> {
+  const name = cleanText(body.name);
+  const email = cleanText(body.email).toLowerCase();
+  const phone = indianMobile(cleanText(body.phone));
+  const service = cleanText(body.service);
+  const date = cleanText(body.date);
+  const time = cleanText(body.time);
+  if (!services.includes(service)) return { ok: false, error: "Please select a service." };
+  if (name.length < 2 || name.length > 80) return { ok: false, error: "Please enter your full name." };
+  if (!isEmail(email) || email.length > 120) return { ok: false, error: "Please enter a valid email address." };
+  if (!phone) return { ok: false, error: "Please enter a valid 10-digit mobile number." };
+  if (!isValidDate(date) || !TIME.test(time)) return { ok: false, error: "Select an available date and time to continue." };
+  return { ok: true, data: { name, email, phone, service, date, time } };
 }

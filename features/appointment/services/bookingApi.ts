@@ -28,8 +28,7 @@ export const startBooking = (input: BookingInput) => send<CheckoutOrder>(API_URL
 export const releaseHold = (holdId: string) => send<{ released: true }>(API_URL.releaseHold, { holdId });
 
 // Checks the payment signature and saves the booking. Returns the new appointment's id.
-export const verifyPayment = (payment: RazorpaySuccess, holdId: string, booking: BookingInput) =>
-  send<{ appointmentId: string }>(API_URL.verifyPayment, { ...payment, holdId, booking });
+export const verifyPayment = (payment: RazorpaySuccess) => send<{ appointmentId: string }>(API_URL.verifyPayment, payment);
 
 // Open start times for every bookable day, keyed by date.
 export async function fetchAvailability(): Promise<ApiResult<{ days: Record<string, string[]> }>> {

@@ -9,6 +9,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useAdminStore } from "@/features/admin/stores/useAdminStore";
+import { ageLimits } from "@/features/appointment/utils/questionnaire";
 import type { LeadGender, LeadInput } from "@/types/lead";
 
 const GENDERS: LeadGender[] = ["Female", "Male"];
@@ -19,6 +21,7 @@ type LeadFormFieldsProps = {
 };
 
 export function LeadFormFields({ value, onChange }: LeadFormFieldsProps) {
+  const { min, max } = ageLimits(useAdminStore((state) => state.questions));
   const set = <K extends keyof LeadInput>(key: K, next: LeadInput[K]) =>
     onChange({ ...value, [key]: next });
 
@@ -43,27 +46,26 @@ export function LeadFormFields({ value, onChange }: LeadFormFieldsProps) {
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="lead-age">Age</Label>
+        <Label htmlFor="lead-age">Age (optional)</Label>
         <Input
           id="lead-age"
           type="number"
-          min={1}
-          max={120}
-          value={value.age}
-          onChange={(e) => set("age", Number(e.target.value))}
-          required
+          min={min}
+          max={max}
+          value={value.age ?? ""}
+          onChange={(e) => set("age", e.target.value ? Number(e.target.value) : undefined)}
         />
       </div>
       <div className="space-y-2">
-        <Label>Gender</Label>
+        <Label htmlFor="lead-gender">Gender (optional)</Label>
         <Select
-          value={value.gender}
+          value={value.gender ?? null}
           onValueChange={(gender) => {
             if (gender) set("gender", gender as LeadGender);
           }}
         >
-          <SelectTrigger className="w-full">
-            <SelectValue>{value.gender}</SelectValue>
+          <SelectTrigger id="lead-gender" className="w-full">
+            <SelectValue placeholder="Not given" />
           </SelectTrigger>
           <SelectContent>
             {GENDERS.map((gender) => (

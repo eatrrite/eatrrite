@@ -1,19 +1,20 @@
 const INDIAN_MOBILE = /^[6-9]\d{9}$/;
+// Any phone number, Indian or not, as the admin types it: "+44 20 7946 0958".
+const PHONE = /^\+?[\d\s()-]{7,20}$/;
 
-// A phone number as WhatsApp needs it: country code and digits, no "+" or spaces.
-// Only Indian mobiles for now (the forms take 10 digits). Anything else gives null.
-//   "98765 43210" → "919876543210"   "098765 43210" → "919876543210"   "+91 98765 43210" → "919876543210"
-export function whatsAppNumber(phone: string): string | null {
-  const digits = phone.replace(/\D/g, "");
-  if (INDIAN_MOBILE.test(digits)) return `91${digits}`;
-  if (digits.length === 11 && digits.startsWith("0") && INDIAN_MOBILE.test(digits.slice(1))) return `91${digits.slice(1)}`;
-  if (digits.length === 12 && digits.startsWith("91") && INDIAN_MOBILE.test(digits.slice(2))) return digits;
-  return null;
+// The 10-digit Indian mobile in what a person typed, or null when there is none.
+//   "98765 43210", "098765 43210" and "+91 98765 43210" → "9876543210"
+export function indianMobile(phone: string): string | null {
+  const digits = phone.replace(/\D/g, "").replace(/^(0|91)(?=\d{10}$)/, "");
+  return INDIAN_MOBILE.test(digits) ? digits : null;
 }
 
-// The 10-digit mobile from what a person typed, or "" when it is not one.
-export function indianMobile(phone: string): string {
-  const number = whatsAppNumber(phone);
-  if (!number) return "";
-  return number.slice(2);
+// A number as WhatsApp needs it: country code and digits, no "+" or spaces. Only Indian mobiles for now.
+export function whatsAppNumber(phone: string): string | null {
+  const mobile = indianMobile(phone);
+  return mobile ? `91${mobile}` : null;
+}
+
+export function isPhoneNumber(phone: string): boolean {
+  return PHONE.test(phone);
 }

@@ -45,11 +45,11 @@ export function BookingForm({ feeRupees, meetingMinutes, hours, services }: Book
       return;
     }
     const checked = validateBooking({ ...fields, ...slot }, services);
-    if (typeof checked === "string") {
-      showToast({ title: "Please check your details", description: checked, type: "error" });
+    if (!checked.ok) {
+      showToast({ title: "Please check your details", description: checked.error, type: "error" });
       return;
     }
-    book(checked);
+    book(checked.data);
   }
 
   return (

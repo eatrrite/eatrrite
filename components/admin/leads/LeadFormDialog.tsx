@@ -15,8 +15,6 @@ import type { Lead, LeadInput } from "@/types/lead";
 const EMPTY: LeadInput = {
   name: "",
   phone: "",
-  age: 30,
-  gender: "Female",
 };
 
 function toInput(lead?: Lead | null): LeadInput {
@@ -24,8 +22,8 @@ function toInput(lead?: Lead | null): LeadInput {
   return {
     name: lead.name,
     phone: lead.phone,
-    age: lead.age ?? 30,
-    gender: lead.gender ?? "Female",
+    age: lead.age,
+    gender: lead.gender,
     profession: lead.profession,
     email: lead.email,
     address: lead.address,

@@ -7,18 +7,20 @@ import { APPOINTMENT_SETTINGS } from "@/features/appointment/constants/appointme
 // The browser checkout is in razorpayCheckout.ts.
 
 const ORDERS_URL = "https://api.razorpay.com/v1/orders";
+const TIMEOUT_MS = 10_000;
 
 type RazorpayOrder = { id: string; amount: number; currency: string };
 
 type OrderResponse = { id?: string; amount?: number; currency?: string; error?: { description?: string } };
 
 // Creates an order on Razorpay, as the official guide recommends. The amount always comes
-// from the server, never from the browser. Throws when Razorpay refuses or cannot be reached.
+// from the server, never from the browser. Throws when Razorpay refuses or does not answer in 10 seconds.
 export async function createOrder(feeRupees: number, receipt: string, notes: Record<string, string>): Promise<RazorpayOrder> {
   const auth = Buffer.from(`${env.razorpayKeyId()}:${env.razorpayKeySecret()}`).toString("base64");
   const response = await fetch(ORDERS_URL, {
     method: "POST",
     headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/json" },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     body: JSON.stringify({ amount: feeRupees * 100, currency: APPOINTMENT_SETTINGS.currency, receipt, notes }),
   });
   const data: OrderResponse = await response.json();

@@ -1,20 +1,21 @@
 "use server";
 
 import { assertAdmin } from "@/features/auth/services/session";
+import { PAYMENT_STATUSES } from "@/features/admin/constants/appointments";
 import { db } from "@/services/database";
 import type { PaymentStatus } from "@/types/appointment";
-import { attempt, type ActionResult } from "@/utils/actionResult";
+import { attempt, UserError, type ActionResult } from "@/utils/actionResult";
+import { isUuid } from "@/utils/validate";
 
 // Bulk changes from the Leads and Appointments lists. Each checks the session, accepts only
 // well-formed ids, and runs as one statement, so it all saves or nothing does.
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_IDS = 1000;
 
 function cleanIds(ids: unknown): string[] {
-  if (!Array.isArray(ids)) throw new Error("Nothing selected.");
-  const unique = [...new Set(ids.filter((id): id is string => typeof id === "string" && UUID.test(id)))];
-  if (unique.length === 0) throw new Error("Nothing selected.");
-  if (unique.length > MAX_IDS) throw new Error(`Select at most ${MAX_IDS} at a time.`);
+  if (!Array.isArray(ids)) throw new UserError("Nothing selected.");
+  const unique = [...new Set(ids.filter(isUuid))];
+  if (unique.length === 0) throw new UserError("Nothing selected.");
+  if (unique.length > MAX_IDS) throw new UserError(`Select at most ${MAX_IDS} at a time.`);
   return unique;
 }
 
@@ -46,14 +47,12 @@ export async function completeAppointmentsAction(ids: string[]): Promise<ActionR
   }, "Could not update the appointments.");
 }
 
-const PAYMENT_STATUSES: readonly PaymentStatus[] = ["paid", "due", "refunded"];
-
 // Sets the payment: "paid" once the fee is received (paid_at keeps the first time), "refunded"
 // once it is given back (paid_at kept), "due" again (paid_at cleared).
 export async function setAppointmentsPaymentAction(ids: string[], status: PaymentStatus): Promise<ActionResult> {
   return attempt(async () => {
     await assertAdmin();
-    if (!PAYMENT_STATUSES.includes(status)) throw new Error("Unknown payment status.");
+    if (!PAYMENT_STATUSES.includes(status)) throw new UserError("Unknown payment status.");
     await db()`
       update er_appointments
       set payment_status = ${status},

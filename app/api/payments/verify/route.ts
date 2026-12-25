@@ -1,43 +1,24 @@
-import { after } from "next/server";
 import { env } from "@/config/env";
-import { sendQuestionnaireEmail } from "@/features/appointment/messages/bookingEmails";
-import { sendBookingConfirmedWhatsApp } from "@/features/appointment/messages/bookingWhatsApp";
-import { getServices } from "@/features/appointment/services/bookingConfig";
-import { confirmBooking } from "@/features/appointment/services/bookingDb";
+import { confirmPaidBooking } from "@/features/appointment/services/confirmPaidBooking";
 import { isValidPaymentSignature } from "@/features/appointment/services/razorpay";
-import { validateBooking } from "@/features/appointment/utils/bookingRules";
-import { fail, ok } from "@/utils/apiResponse";
+import { fail, ok, readJson } from "@/utils/apiResponse";
+import { cleanText } from "@/utils/validate";
 
-type VerifyBody = {
-  razorpay_order_id?: string;
-  razorpay_payment_id?: string;
-  razorpay_signature?: string;
-  holdId?: string;
-  booking?: Record<string, unknown>;
-};
-
-// POST /api/payments/verify → checks the Razorpay signature with the secret key, then saves the
-// lead and the appointment. Calling it twice for one payment returns the same appointment.
+// POST /api/payments/verify → checks the Razorpay signature, then saves the booking that the order
+// was created for. Calling it twice for one payment returns the same appointment.
 export async function POST(request: Request) {
-  const body: VerifyBody = await request.json().catch(() => ({}));
-  const orderId = body.razorpay_order_id ?? "";
-  const paymentId = body.razorpay_payment_id ?? "";
-  const signature = body.razorpay_signature ?? "";
-  if (!orderId || !paymentId || !signature || !body.holdId) return fail("Payment details are incomplete.");
-  if (!isValidPaymentSignature(orderId, paymentId, signature, env.razorpayKeySecret())) {
-    return fail("Payment could not be verified.", 400);
-  }
-  const input = validateBooking(body.booking ?? {}, await getServices());
-  if (typeof input === "string") return fail(input);
+  const body = await readJson(request);
+  const orderId = cleanText(body.razorpay_order_id);
+  const paymentId = cleanText(body.razorpay_payment_id);
+  const signature = cleanText(body.razorpay_signature);
+  if (!orderId || !paymentId || !signature) return fail("Payment details are incomplete.");
   try {
-    const outcome = await confirmBooking(input, body.holdId, paymentId);
-    if (!outcome.ok) return fail(outcome.error, 409);
-    // Sent once per booking: a repeat confirm (page and webhook) has created = false.
-    if (outcome.created) after(() => sendQuestionnaireEmail(outcome.appointmentId));
-    if (outcome.created) after(() => sendBookingConfirmedWhatsApp(outcome.appointmentId));
-    return ok({ appointmentId: outcome.appointmentId });
+    if (!isValidPaymentSignature(orderId, paymentId, signature, env.razorpayKeySecret())) return fail("Payment could not be verified.");
+    const booking = await confirmPaidBooking(orderId, paymentId);
+    if (booking.status === "confirmed") return ok({ appointmentId: booking.appointmentId });
+    if (booking.status === "taken") return fail("Your payment went through, but this slot was taken. Please contact us to rebook.", 409);
   } catch (error) {
-    console.error("Confirm booking failed", error);
-    return fail(`Payment ${paymentId} was received, but we could not save the booking. Please contact us.`, 500);
+    console.error(`Could not save the booking for payment ${paymentId}`, error);
   }
+  return fail("Your payment was received, but we could not save the booking. Please contact us.", 500);
 }
