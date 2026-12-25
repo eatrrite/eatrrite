@@ -8,7 +8,7 @@ export function DetailsPanel({ ref, children }: { ref: Ref<HTMLDivElement>; chil
   return (
     <div
       ref={ref}
-      className="min-w-0 scroll-mt-4 self-start lg:sticky lg:top-20 lg:max-h-[calc(100dvh-11.5rem)] lg:overflow-y-auto lg:rounded-2xl xl:top-12 xl:max-h-[calc(100dvh-9.5rem)]"
+      className="min-w-0 scroll-mt-36 self-start lg:sticky lg:top-20 lg:max-h-[calc(100dvh-11.5rem)] lg:overflow-y-auto lg:rounded-2xl xl:top-12 xl:max-h-[calc(100dvh-9.5rem)]"
     >
       {children}
     </div>

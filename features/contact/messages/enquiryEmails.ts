@@ -36,7 +36,7 @@ export async function sendEnquiryReceivedEmail(data: EnquiryInput): Promise<bool
       button(`${env.siteUrl()}${ROUTES.book}`, "Book a consultation"),
   });
   const subject = `We have received your enquiry, ${firstName(data.name) || "thank you"}`;
-  return sendMail({ to: data.email, subject, html });
+  return sendMail({ label: "enquiry received", to: data.email, subject, html });
 }
 
 // Team: the full enquiry, message included, to every ADMIN_NOTIFY_EMAIL address. Replying to it
@@ -56,5 +56,5 @@ export async function sendAdminEnquiryEmail(data: EnquiryInput): Promise<boolean
       detailsCard([["Name", data.name], ["Mobile", `+91 ${data.phone}`], ["Email", data.email || "Not given"], ...enquiryRows(data)]),
   });
   const subject = `New enquiry: ${data.name}, ${data.program}`;
-  return sendMail({ to: env.adminNotifyEmail(), replyTo: data.email || undefined, subject, html });
+  return sendMail({ label: "team enquiry", to: env.adminNotifyEmail(), replyTo: data.email || undefined, subject, html });
 }

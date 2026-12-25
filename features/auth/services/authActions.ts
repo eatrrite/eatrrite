@@ -11,7 +11,7 @@ import { ADMIN_ROUTES } from "@/constants/routes";
 const text = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 
 // Signs in with email and password, then opens the page the visitor asked for, or the dashboard.
-// The admin layout makes the profile row on first sign-in (loadAdminData), so login does not wait for it twice.
+// The admin layout makes the profile row on first sign-in, so login does not wait for it twice.
 export async function signInAction(_state: AuthFormState, form: FormData): Promise<AuthFormState> {
   const email = text(form, "email").toLowerCase();
   const password = String(form.get("password") ?? "");

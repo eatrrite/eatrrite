@@ -29,7 +29,7 @@ export async function sendQuestionnaireEmail(data: BookingMessageData): Promise<
       detailsCard(bookingRows(data)) +
       note(`The questionnaire takes about 5 minutes. ${RESCHEDULE}`),
   });
-  return sendMail({ to: data.email, subject: `Booking confirmed for ${bookingWhen(data)}: one step left`, html });
+  return sendMail({ label: "questionnaire link", to: data.email, subject: `Booking confirmed for ${bookingWhen(data)}: one step left`, html });
 }
 
 // Customer, from the reminder job while the questionnaire is still empty.
@@ -46,7 +46,7 @@ export async function sendReminderEmail(data: BookingMessageData): Promise<boole
       detailsCard(bookingRows(data)) +
       note("These reminders stop as soon as you submit the questionnaire."),
   });
-  return sendMail({ to: data.email, subject: `Reminder: your questionnaire for ${bookingWhen(data)}`, html });
+  return sendMail({ label: "questionnaire reminder", to: data.email, subject: `Reminder: your questionnaire for ${bookingWhen(data)}`, html });
 }
 
 // Customer, after the questionnaire: the Meet link first, then the booking.
@@ -67,5 +67,5 @@ export async function sendMeetLinkEmail(data: BookingMessageData): Promise<boole
       detailsCard(bookingRows(data)) +
       note(`Join a couple of minutes early from a quiet place, with any recent reports nearby. ${RESCHEDULE}`),
   });
-  return sendMail({ to: data.email, subject: `Your Google Meet link for ${bookingWhen(data)}`, html });
+  return sendMail({ label: "Meet link", to: data.email, subject: `Your Google Meet link for ${bookingWhen(data)}`, html });
 }

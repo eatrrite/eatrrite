@@ -33,7 +33,7 @@ export async function sendAdminBookingEmail(data: BookingMessageData): Promise<b
       detailsCard([["Name", data.name], ["Email", data.email || "Not given"], ["Mobile", data.phone], ...bookingRows(data), ...paymentRow]),
   });
   const subject = `New consultation: ${data.name}, ${bookingWhen(data)}`;
-  return sendMail({ to: env.adminNotifyEmail(), replyTo: data.email || undefined, subject, html });
+  return sendMail({ label: "team booking", to: env.adminNotifyEmail(), replyTo: data.email || undefined, subject, html });
 }
 
 // Team, when a payment arrived but its slot was already taken: the customer needs a new time or
@@ -54,5 +54,5 @@ export async function sendPaidNotBookedEmail(booking: BookingInput, paymentId: s
         ["Program", booking.service], ["Slot they chose", slot], ["Payment ID", paymentId],
       ]),
   });
-  return sendMail({ to: env.adminNotifyEmail(), replyTo: booking.email, subject: `Action needed: ${booking.name} paid, but the slot was taken`, html });
+  return sendMail({ label: "paid, but not booked", to: env.adminNotifyEmail(), replyTo: booking.email, subject: `Action needed: ${booking.name} paid, but the slot was taken`, html });
 }
