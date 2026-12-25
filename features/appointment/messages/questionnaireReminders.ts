@@ -1,6 +1,7 @@
 import "server-only";
 import { REMINDER_HOURS, WHATSAPP_REMINDER_HOURS } from "@/constants/messages";
 import { sendReminderEmail } from "@/features/appointment/messages/bookingEmails";
+import { bookingMessageData } from "@/features/appointment/messages/bookingMessageData";
 import { sendReminderWhatsApp } from "@/features/appointment/messages/bookingWhatsApp";
 import { db } from "@/services/database";
 
@@ -25,9 +26,11 @@ async function pendingAppointments(): Promise<Pending[]> {
 // Email at every reminder hour; WhatsApp only at WHATSAPP_REMINDER_HOURS, so a customer is not
 // messaged seven times. False when nothing went out, so the hour is tried again on the next run.
 async function sendReminder(appointmentId: string, hour: number): Promise<boolean> {
-  const emailSent = await sendReminderEmail(appointmentId);
+  const data = await bookingMessageData(appointmentId);
+  if (!data) return false;
+  const emailSent = await sendReminderEmail(data);
   if (!WHATSAPP_REMINDER_HOURS.includes(hour)) return emailSent;
-  const whatsAppSent = await sendReminderWhatsApp(appointmentId);
+  const whatsAppSent = await sendReminderWhatsApp(data);
   return emailSent || whatsAppSent;
 }
 

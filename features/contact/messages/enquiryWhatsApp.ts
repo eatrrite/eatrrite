@@ -1,10 +1,10 @@
 import "server-only";
-import { MESSAGES } from "@/constants/messages";
+import { WHATSAPP_TEMPLATES } from "@/constants/messages";
 import type { EnquiryInput } from "@/features/contact/types/enquiry";
 import { sendWhatsAppMessage, sendWhatsAppToTeam } from "@/services/whatsapp";
 import { firstName } from "@/utils/name";
 
-// The contact-form WhatsApp messages (constants/messages.ts), twins of enquiryEmails.ts.
+// The contact-form WhatsApp messages, twins of enquiryEmails.ts.
 // `bodyParams` fill the template's {{1}}, {{2}}… in order (wording: docs/messages.md).
 // The free-text message never goes on WhatsApp: it may hold health details, so it stays in
 // the team email. Returns true when Meta accepted it, false (with a log line) otherwise.
@@ -13,7 +13,7 @@ import { firstName } from "@/utils/name";
 // {{1}} first name, {{2}} program. No buttons.
 export async function sendEnquiryReceivedWhatsApp(data: EnquiryInput): Promise<boolean> {
   return sendWhatsAppMessage(data.phone, {
-    template: MESSAGES.enquiryReceived.whatsappTemplate,
+    template: WHATSAPP_TEMPLATES.enquiryReceived,
     bodyParams: [firstName(data.name) || "there", data.program],
   });
 }
@@ -22,7 +22,7 @@ export async function sendEnquiryReceivedWhatsApp(data: EnquiryInput): Promise<b
 // not allow wa.me links in buttons, and WhatsApp makes the "+91 …" mobile tappable (chat or call).
 export async function sendAdminEnquiryWhatsApp(data: EnquiryInput): Promise<boolean> {
   return sendWhatsAppToTeam({
-    template: MESSAGES.adminEnquiry.whatsappTemplate,
+    template: WHATSAPP_TEMPLATES.adminEnquiry,
     bodyParams: [data.name, `+91 ${data.phone}`, data.city || "Not given", data.program],
   });
 }

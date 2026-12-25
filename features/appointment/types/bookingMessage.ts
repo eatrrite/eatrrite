@@ -7,11 +7,11 @@ export type BookingMessageData = {
   phone: string;
   service: string;
   /** "Tuesday, 10 November 2026" */
-  displayDate: string;
+  longDate: string;
   /** "Tue, 10 Nov", for subject lines. */
   shortDate: string;
   /** "11:30 AM" */
-  displayTime: string;
+  time: string;
   /** Length of the call, from the booking settings. */
   meetingMinutes: number;
   /** Empty until the questionnaire is in. */

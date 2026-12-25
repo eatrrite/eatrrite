@@ -2,8 +2,9 @@
 
 import { after } from "next/server";
 import { BRAND } from "@/constants/brand";
-import { sendAdminEnquiryEmail, sendEnquiryReceivedEmail } from "@/features/contact/messages/enquiryEmails";
-import { sendAdminEnquiryWhatsApp, sendEnquiryReceivedWhatsApp } from "@/features/contact/messages/enquiryWhatsApp";
+import { sendAdminEnquiryEmail } from "@/features/contact/messages/enquiryEmails";
+import { sendEnquiryReceivedMessages } from "@/features/contact/messages/enquiryEvents";
+import { sendAdminEnquiryWhatsApp } from "@/features/contact/messages/enquiryWhatsApp";
 import { isPromotionalMessage } from "@/features/contact/utils/isPromotionalMessage";
 import { validateEnquiry } from "@/features/contact/utils/validateEnquiry";
 import type { ActionResult } from "@/utils/actionResult";
@@ -34,7 +35,6 @@ export async function submitEnquiryAction(form: Record<string, unknown>): Promis
     console.error("Enquiry not delivered: the team email and WhatsApp both failed or are not set up");
     return { ok: false, error: NOT_DELIVERED };
   }
-  after(() => sendEnquiryReceivedEmail(input));
-  after(() => sendEnquiryReceivedWhatsApp(input));
+  after(() => sendEnquiryReceivedMessages(input));
   return { ok: true };
 }

@@ -9,7 +9,7 @@ import type { EnquiryInput } from "@/features/contact/types/enquiry";
 import { sendMail } from "@/services/mailer";
 import { firstName } from "@/utils/name";
 
-// The contact-form emails (constants/messages.ts). Each function writes one email and sends it.
+// The contact-form emails. Each function writes one email and sends it.
 // Each has a WhatsApp twin in enquiryWhatsApp.ts. Returns true when the mail server accepted
 // it, false (with a log line) otherwise.
 

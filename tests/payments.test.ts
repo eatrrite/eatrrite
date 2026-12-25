@@ -32,12 +32,11 @@ mock.module("@/features/appointment/services/paidAppointment", () => ({
     return { id: `appointment-${paymentId}`, created: true };
   },
 }));
-mock.module("@/features/appointment/messages/bookingEmails", () => ({
-  sendQuestionnaireEmail: async () => sent.push("questionnaire email"),
-  sendPaidNotBookedEmail: async () => sent.push("team alert"),
+mock.module("@/features/appointment/messages/bookingEvents", () => ({
+  sendBookingConfirmedMessages: async () => sent.push("booking messages"),
 }));
-mock.module("@/features/appointment/messages/bookingWhatsApp", () => ({
-  sendBookingConfirmedWhatsApp: async () => sent.push("booking whatsapp"),
+mock.module("@/features/appointment/messages/teamBookingEmails", () => ({
+  sendPaidNotBookedEmail: async () => sent.push("team alert"),
 }));
 
 const { POST: verifyRoute } = await import("@/app/api/payments/verify/route");
@@ -66,9 +65,9 @@ beforeEach(() => {
 });
 
 describe("verify", () => {
-  test("a paid order becomes an appointment and sends both messages once", async () => {
+  test("a paid order becomes an appointment and sends the booking messages once", async () => {
     expect(await verify("order_1", "pay_1")).toEqual({ status: 200, body: { ok: true, appointmentId: "appointment-pay_1" } });
-    expect(sent).toEqual(["questionnaire email", "booking whatsapp"]);
+    expect(sent).toEqual(["booking messages"]);
   });
 
   test("the slot comes from our booking, not from the browser", async () => {
@@ -86,7 +85,7 @@ describe("verify", () => {
 describe("webhook", () => {
   test("books when the customer closed the tab", async () => {
     expect((await webhook("order_1", "pay_1")).body).toEqual({ ok: true, status: "confirmed" });
-    expect(sent).toHaveLength(2);
+    expect(sent).toEqual(["booking messages"]);
   });
 
   test("a wrong signature is refused and other events are ignored", async () => {
@@ -106,7 +105,7 @@ test("page and webhook confirming the same payment make one appointment and one 
   await webhook("order_1", "pay_1", "order.paid");
   expect((await verify("order_1", "pay_1")).body.appointmentId).toBe("appointment-pay_1");
   expect(appointments.size).toBe(1);
-  expect(sent).toHaveLength(2);
+  expect(sent).toEqual(["booking messages"]);
 });
 
 test("a late payment for a slot someone else booked alerts the team once", async () => {

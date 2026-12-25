@@ -1,7 +1,7 @@
 import "server-only";
 import { after } from "next/server";
-import { sendPaidNotBookedEmail, sendQuestionnaireEmail } from "@/features/appointment/messages/bookingEmails";
-import { sendBookingConfirmedWhatsApp } from "@/features/appointment/messages/bookingWhatsApp";
+import { sendBookingConfirmedMessages } from "@/features/appointment/messages/bookingEvents";
+import { sendPaidNotBookedEmail } from "@/features/appointment/messages/teamBookingEmails";
 import { getBookingSettings } from "@/features/appointment/services/bookingConfig";
 import { bookingForOrder, deleteHold } from "@/features/appointment/services/bookingDb";
 import { appointmentForPayment, saveAppointment } from "@/features/appointment/services/paidAppointment";
@@ -30,8 +30,7 @@ export async function confirmPaidBooking(orderId: string, paymentId: string): Pr
     return { status: "taken" };
   }
   if (saved.created) {
-    after(() => sendQuestionnaireEmail(saved.id));
-    after(() => sendBookingConfirmedWhatsApp(saved.id));
+    after(() => sendBookingConfirmedMessages(saved.id));
   }
   return { status: "confirmed", appointmentId: saved.id };
 }

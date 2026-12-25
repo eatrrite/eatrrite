@@ -1,45 +1,13 @@
-// Every email and WhatsApp message the site sends: when, to whom, and the WhatsApp template
-// name exactly as created in Meta (a name or language that differs gives Meta error 132001).
-// Wording, buttons and variables: docs/messages.md. The code for each message is in
-// features/appointment/messages/ (booking) and features/contact/messages/ (contact form).
-export const MESSAGES = {
-  bookingConfirmed: {
-    when: "Payment confirmed (new booking only)",
-    to: "customer",
-    email: "sendQuestionnaireEmail",
-    whatsappTemplate: "booking_confirmed",
-  },
-  questionnaireReminder: {
-    when: "Questionnaire still empty, at each reminder hour",
-    to: "customer",
-    email: "sendReminderEmail",
-    whatsappTemplate: "questionnaire_reminder",
-  },
-  meetLink: {
-    when: "Questionnaire submitted (first time only)",
-    to: "customer",
-    email: "sendMeetLinkEmail",
-    whatsappTemplate: "consultation_meet_link",
-  },
-  adminBooking: {
-    when: "Questionnaire submitted (first time only)",
-    to: "team",
-    email: "sendAdminBookingEmail",
-    whatsappTemplate: "admin_booking_alert_v2",
-  },
-  adminEnquiry: {
-    when: "Contact form sent",
-    to: "team",
-    email: "sendAdminEnquiryEmail",
-    whatsappTemplate: "admin_new_enquiry",
-  },
-  enquiryReceived: {
-    when: "Contact form reached the team",
-    to: "customer",
-    email: "sendEnquiryReceivedEmail (only if they gave an email)",
-    whatsappTemplate: "enquiry_received",
-  },
-} as const;
+// Each WhatsApp template's name, exactly as created in Meta (a different name or language gives
+// Meta error 132001). When each message goes out and its wording: docs/messages.md.
+export const WHATSAPP_TEMPLATES = {
+  bookingConfirmed: "booking_confirmed",
+  questionnaireReminder: "questionnaire_reminder",
+  meetLink: "consultation_meet_link",
+  adminBooking: "admin_booking_alert_v2",
+  adminEnquiry: "admin_new_enquiry",
+  enquiryReceived: "enquiry_received",
+};
 
 /** Hours after payment when a reminder goes out while the questionnaire is empty. */
 export const REMINDER_HOURS = [1, 3, 6, 12, 24, 30, 36];

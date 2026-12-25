@@ -183,13 +183,13 @@ Team emails go to every `ADMIN_NOTIFY_EMAIL` address with Reply-To set to the cu
 
 | File | Holds |
 | --- | --- |
-| `constants/messages.ts` | `MESSAGES`: every message, when, to whom, its template; the reminder hours |
+| `constants/messages.ts` | `WHATSAPP_TEMPLATES`: the template names as created in Meta; the reminder hours |
 | `services/mailer.ts`, `services/whatsapp.ts` | The only code that talks to SMTP and to Kapso |
-| `features/appointment/messages/` | Booking emails and WhatsApp, their data, the reminder job |
-| `features/contact/messages/` | Contact form emails and WhatsApp |
-| `emails/` | The shared email look |
+| `features/appointment/messages/` | `bookingEvents.ts` (one function per event, sends every message on both channels), customer emails, team emails, WhatsApp, their data, the reminder job |
+| `features/contact/messages/` | `enquiryEvents.ts`, contact form emails and WhatsApp |
+| `emails/` | The shared email look, and `plainText.ts` for the plain-text copy |
 
-To add a message: write it here, create the template in Meta, add it to `MESSAGES`, write one send function per channel in the feature's `messages/` folder, and call each on its own `after()` line.
+To add a message: write it here, create the template in Meta, add it to `WHATSAPP_TEMPLATES`, write one send function per channel in the feature's `messages/` folder, and add both to that event's function in `bookingEvents.ts` or `enquiryEvents.ts`.
 
 ## Edge cases
 

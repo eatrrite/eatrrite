@@ -2,23 +2,13 @@ import "server-only";
 import nodemailer from "nodemailer";
 import { env } from "@/config/env";
 import { LOGO_CID, LOGO_PNG_BASE64 } from "@/emails/logo";
+import { plainText } from "@/emails/plainText";
 
-export type Mail = { to: string; subject: string; html: string; replyTo?: string };
+type Mail = { to: string; subject: string; html: string; replyTo?: string };
 
 // Sends one email over SMTP.
 // Returns false, with a log line, when mail is not set up or sending fails, so a booking
 // never fails because of an email.
-// A readable plain-text copy for mail apps that do not show HTML.
-function plainText(html: string): string {
-  return html
-    .replace(/<head>[\s\S]*?<\/head>/i, "")
-    .replace(/<div style="display:none[\s\S]*?<\/div>/i, "")
-    .replace(/<br\s*\/?>|<\/(p|tr|h1)>/gi, "\n")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&middot;|&copy;/g, "")
-    .replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-}
-
 export async function sendMail({ to, subject, html, replyTo }: Mail): Promise<boolean> {
   const host = env.smtpHost();
   const user = env.smtpUser();

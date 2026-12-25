@@ -4,7 +4,7 @@ import { adminAppointmentPath, confirmedPath } from "@/constants/routes";
 import { getBookingSettings } from "@/features/appointment/services/bookingConfig";
 import type { BookingMessageData } from "@/features/appointment/types/bookingMessage";
 import { db } from "@/services/database";
-import { formatTime, formatDate, formatLongDate } from "@/utils/dateTime";
+import { formatDate, formatLongDate, formatTime } from "@/utils/dateTime";
 
 // Everything an email or WhatsApp message about this appointment needs, or null when the
 // appointment does not exist. One query, shared by both channels.
@@ -24,9 +24,9 @@ export async function bookingMessageData(appointmentId: string): Promise<Booking
     email: row.email ?? "",
     phone: row.phone ?? "",
     service: row.service ?? "",
-    displayDate: formatLongDate(row.date),
+    longDate: formatLongDate(row.date),
     shortDate: formatDate(row.date),
-    displayTime: formatTime(row.time),
+    time: formatTime(row.time),
     meetingMinutes,
     meetLink: row.meet_link ?? "",
     paymentId: row.payment_id ?? "",
