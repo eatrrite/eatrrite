@@ -30,13 +30,9 @@ export const env = {
   // WhatsApp via Kapso (docs/whatsapp.md). When the key or number ID is missing, messages are skipped.
   kapsoApiKey: () => optional("KAPSO_API_KEY"),
   whatsappPhoneNumberId: () => optional("WHATSAPP_PHONE_NUMBER_ID"),
-  // Meta system-user token: only for `bun run whatsapp:templates` (copy between Messaging accounts).
-  whatsappToken: () => optional("WHATSAPP_TOKEN"),
   // Team numbers with country code, no "+" or spaces, comma-separated: "919876543210,919812345678".
   whatsappAdminNumbers: () => optional("WHATSAPP_ADMIN_NUMBERS").split(",").map((number) => number.trim()).filter(Boolean),
-  // Search tools. Each is empty until the owner copies the value from the tool's own screen.
-  googleSiteVerification: () => optional("GOOGLE_SITE_VERIFICATION"),
-  bingSiteVerification: () => optional("BING_SITE_VERIFICATION"),
+  // Google Analytics. When empty, no analytics script is added.
   gaMeasurementId: () => optional("GA_MEASUREMENT_ID"),
   // Cosmic (site copy). When not set, the site shows the JSON copy in constants/.
   cosmicBucketSlug: () => optional("COSMIC_BUCKET_SLUG"),

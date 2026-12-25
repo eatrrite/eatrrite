@@ -38,7 +38,7 @@ What is left, as of 25 Dec 2026. "§" points to Mukta's brief (`blogs/eatrrite-d
 ## 4. Left from the brief
 
 - [ ] **Pages (§3, §5):** remaining old addresses redirected; latest 3 articles on Home; About event photos; Media newspaper columns and article list; reviews widget, testimonial videos, Instagram feed, social links with UTM tags
-- [ ] **SEO (§6):** FAQ data and related articles on program pages; request indexing; link GA4 to Search Console; Bing Webmaster Tools; Google Alerts; profile links back to the site
+- [ ] **SEO (§6):** FAQ data and related articles on program pages; request indexing; link GA4 to Search Console; Bing Webmaster Tools (import from Search Console, no key needed); Google Alerts; profile links back to the site
 - [ ] **Speed and mobile (§7):** PageSpeed 80+ on Home, one program page and Booking; test on iPhone Safari and Android Chrome; tap targets 48px; contrast 4.5:1 (muted text is about 3.3:1)
 - [ ] **Booking (§9):** country code picker and the visitor's own time zone (numbers outside India get email only); `/thank-you` with "Add to calendar"; UTM values saved; guides `/guides/diwali`, `/guides/sugar-sense`, `/guides/midlife`
 - [ ] **Legal (§8, lawyer checks):** privacy policy; Terms, Cancellation & Reschedule and Disclaimer pages; DPDP notice at every form (main duties from May 2027); cookie banner with equal Accept and Reject (Consent Mode v2)

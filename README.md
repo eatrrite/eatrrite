@@ -36,7 +36,8 @@ Mukta's account for everything is marketing.eatrrite@gmail.com: admin login, Cos
 
 - Set the names in `.env.example` on Vercel (Production) too, then redeploy.
 - Never on Vercel: `COSMIC_WRITE_KEY` and `WHATSAPP_TOKEN`. Only scripts use them.
-- `CRON_SECRET` protects `GET /api/cron/questionnaire-reminders`. Something outside this repo must call it every 15 minutes with `Authorization: Bearer <CRON_SECRET>`.
+- Google Search Console is verified by the `google-site-verification` TXT record in DNS. Never delete that record.
+- Questionnaire reminders are off by default. To turn them on, set `CRON_SECRET` and have a scheduler call `GET /api/cron/questionnaire-reminders` every 15 minutes with `Authorization: Bearer <CRON_SECRET>`.
 - Razorpay webhook: `/api/payments/webhook`, events `payment.captured` and `order.paid`.
 - Cosmic webhook: `/api/cms/revalidate`, header `x-webhook-secret`, resource `objects`, events created, edited and deleted, payload off.
 

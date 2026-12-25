@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Libre_Baskerville, Merriweather } from "next/font/google";
-import { env } from "@/config/env";
 import { BRAND } from "@/constants/brand";
 import "./globals.css";
 
@@ -40,11 +39,6 @@ export const metadata: Metadata = {
     images: [{ url: BRAND.shareImage, width: 1200, height: 630, alt: BRAND.shareImageAlt }],
   },
   twitter: { card: "summary_large_image" },
-  // Search Console and Bing Webmaster Tools ownership tags, only once the owner sets the values.
-  verification: {
-    google: env.googleSiteVerification() || undefined,
-    other: env.bingSiteVerification() ? { "msvalidate.01": env.bingSiteVerification() } : undefined,
-  },
 };
 
 export const viewport: Viewport = { themeColor: BRAND.themeColor };
